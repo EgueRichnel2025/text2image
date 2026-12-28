@@ -1,0 +1,16 @@
+{
+  "id": "habiregue/text2image-flux2-klein-edit",
+  "title": "Text2Image Flux2 Klein Edit",
+  "code_file": "text2image-flux2-klein-edit.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "habiregue/text2image-eventlink-pilot"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
