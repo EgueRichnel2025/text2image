@@ -1,0 +1,359 @@
+"""Deterministic consistency checks for generated visual plans.
+
+These checks detect a narrow set of high-confidence contradictions. They do
+not establish factual accuracy or replace a human review against the source.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections import Counter
+from typing import Any
+
+_SEVERITY_ERROR = "error"
+_SEVERITY_WARNING = "warning"
+
+_SINGLE_ONLY_PHRASES = (
+    "une seule personne",
+    "une seule personne visible",
+    "une personne seule",
+    "un seul personnage",
+    "un seul individu",
+    "single person",
+    "only one person",
+    "one person only",
+    "single individual",
+    "one individual only",
+    "one character only",
+    "lone person",
+)
+_GROUP_PHRASES = (
+    "groupe",
+    "equipe",
+    "plusieurs personnes",
+    "groupe de",
+    "petit groupe",
+    "collectif",
+    "group",
+    "small group",
+    "group of",
+    "team",
+    "team of",
+    "small team",
+    "multiple people",
+    "several people",
+)
+_MALE_TERMS = (
+    "masculin",
+    "masculine",
+    "male",
+    "homme",
+    "hommes",
+    "man",
+    "men",
+    "garcon",
+    "garcons",
+    "boy",
+    "boys",
+)
+_FEMALE_TERMS = (
+    "feminin",
+    "feminine",
+    "female",
+    "femme",
+    "femmes",
+    "woman",
+    "women",
+    "fille",
+    "filles",
+    "girl",
+    "girls",
+)
+_LOGO_POSITIVE_PATTERNS = (
+    r"\binclude (the )?(official )?.{0,35}logo\b",
+    r"\bshow (the )?(official )?.{0,35}logo\b",
+    r"\bdepict (the )?(official )?.{0,35}logo\b",
+    r"\bdisplay (the )?(official )?.{0,35}logo\b",
+)
+_LIGHTING_TERMS = (
+    "lumiere",
+    "eclairage",
+    "lighting",
+    "daylight",
+    "soft light",
+    "natural light",
+    "harsh light",
+    "ombre",
+    "shadow",
+    "crue",
+    "diffuse",
+)
+_HARSH_LIGHT_TERMS = ("crue", "harsh light", "harsh lighting", "hard light", "hard lighting")
+_SOFT_LIGHT_TERMS = (
+    "soft light",
+    "soft daylight",
+    "natural light",
+    "natural daylight",
+    "lumiere douce",
+    "lumiere naturelle",
+    "diffuse",
+)
+_COMMON_BIGRAMS = {
+    "a wide",
+    "a specific",
+    "and a",
+    "as a",
+    "in a",
+    "in the",
+    "of a",
+    "of the",
+    "on a",
+    "on the",
+    "the scene",
+    "with a",
+    "with the",
+}
+
+
+def _normalize(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", " ", decomposed.casefold()).strip()
+
+
+def _contains_phrase(text: str, phrases: tuple[str, ...]) -> bool:
+    normalized = f" {_normalize(text)} "
+    return any(f" {_normalize(phrase)} " in normalized for phrase in phrases)
+
+
+def _explicit_gender_markers(text: str) -> set[str]:
+    tokens = set(_normalize(text).split())
+    markers: set[str] = set()
+    if tokens.intersection(_MALE_TERMS):
+        markers.add("male")
+    if tokens.intersection(_FEMALE_TERMS):
+        markers.add("female")
+    return markers
+
+
+def _issue(code: str, severity: str, message: str, *fields: str) -> dict[str, Any]:
+    return {
+        "code": code,
+        "severity": severity,
+        "message": message,
+        "fields": list(fields),
+    }
+
+
+def _as_text(value: Any) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return " ".join(item for item in value if isinstance(item, str))
+    return ""
+
+
+def validate_visual_plan_semantics(
+    value: Any,
+    *,
+    source: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Return deterministic semantic consistency issues for a visual plan.
+
+    Issues with severity ``error`` block the pipeline. ``warning`` issues are
+    persisted for human review but do not prevent the factual-review stage.
+    When supplied, ``source`` is used only to check whether explicit gender
+    attributes are supported by the source text; no factual verification is
+    inferred from it.
+    """
+    if not isinstance(value, dict):
+        return [_issue(
+            "semantic_input_must_be_object",
+            _SEVERITY_ERROR,
+            "Semantic validation requires a parsed visual-plan object.",
+        )]
+
+    brief = value.get("visual_brief")
+    rendering = value.get("rendering_constraints")
+    prompt = _as_text(value.get("generation_prompt"))
+    if not isinstance(brief, dict) or not isinstance(rendering, dict):
+        return []  # Structural validation reports these contract failures first.
+
+    issues: list[dict[str, Any]] = []
+    brief_text = {
+        "visual_brief.main_subject": _as_text(brief.get("main_subject")),
+        "visual_brief.scene": _as_text(brief.get("scene")),
+        "visual_brief.actors_and_objects": _as_text(brief.get("actors_and_objects")),
+        "visual_brief.action": _as_text(brief.get("action")),
+        "visual_brief.composition": _as_text(brief.get("composition")),
+        "visual_brief.must_include": _as_text(brief.get("must_include")),
+        "visual_brief.must_avoid": _as_text(brief.get("must_avoid")),
+        "visual_brief.mood_and_lighting": _as_text(brief.get("mood_and_lighting")),
+        "visual_brief.color_palette": _as_text(brief.get("color_palette")),
+    }
+
+    # A gender-specific depiction is an explicit demographic assertion.
+    # Keep it out of the image plan unless the source itself states it.
+    plan_gender_fields = {
+        field: _explicit_gender_markers(text)
+        for field, text in brief_text.items()
+        if text
+    }
+    plan_gender_fields["generation_prompt"] = _explicit_gender_markers(prompt)
+    plan_gender = set().union(*plan_gender_fields.values()) if plan_gender_fields else set()
+    if source is not None:
+        source_text = " ".join(
+            str(source.get(field, "") or "")
+            for field in ("title", "description", "target_audience", "location", "notes")
+        )
+        source_gender = _explicit_gender_markers(source_text)
+        unsupported_gender = sorted(plan_gender - source_gender)
+        if unsupported_gender:
+            affected_fields = [
+                field for field, markers in plan_gender_fields.items()
+                if markers.intersection(unsupported_gender)
+            ]
+            issues.append(_issue(
+                "unsupported_gender_attribute",
+                _SEVERITY_ERROR,
+                (
+                    "The plan assigns a gender not stated in the source; "
+                    "use a gender-neutral depiction."
+                ),
+                *affected_fields,
+            ))
+
+    # Required logos cannot be generated inside the image when the rendering
+    # contract reserves logos for a separate compositing step.
+    must_include = brief.get("must_include")
+    required_logo_items = [
+        item for item in must_include
+        if isinstance(item, str) and _contains_phrase(item, ("logo", "logotype", "embleme"))
+    ] if isinstance(must_include, list) else []
+    logo_policy = _as_text(rendering.get("logo_policy"))
+    text_policy = _as_text(rendering.get("text_policy"))
+    normalized_prompt = _normalize(prompt)
+    prompt_requests_logo = False
+    for pattern in _LOGO_POSITIVE_PATTERNS:
+        for match in re.finditer(pattern, normalized_prompt):
+            prefix = normalized_prompt[max(0, match.start() - 18):match.start()].strip()
+            if not re.search(r"(?:do not|dont|avoid|without|no)$", prefix):
+                prompt_requests_logo = True
+                break
+        if prompt_requests_logo:
+            break
+    policy_separates_logos = (
+        _contains_phrase(
+            logo_policy,
+            ("separately", "separate step", "separate compositing", "ajoute apres"),
+        )
+        or _contains_phrase(
+            text_policy,
+            ("no logos", "no logo", "sans logo", "aucun logo"),
+        )
+    )
+    if required_logo_items and policy_separates_logos:
+        issues.append(_issue(
+            "required_logo_conflicts_with_rendering_policy",
+            _SEVERITY_ERROR,
+            (
+                "A required logo conflicts with the rule that logos are excluded "
+                "from generation and added separately."
+            ),
+            "visual_brief.must_include",
+            "rendering_constraints.logo_policy",
+            "rendering_constraints.text_policy",
+        ))
+    elif prompt_requests_logo and policy_separates_logos:
+        issues.append(_issue(
+            "prompt_logo_conflicts_with_rendering_policy",
+            _SEVERITY_ERROR,
+            (
+                "The English prompt requests a logo although the rendering policy "
+                "excludes generated logos."
+            ),
+            "generation_prompt",
+            "rendering_constraints.logo_policy",
+            "rendering_constraints.text_policy",
+        ))
+
+    # Catch the most consequential scene mismatch: a one-person-only brief
+    # paired with a group prompt, or the reverse.
+    brief_single_only = any(
+        _contains_phrase(brief_text[field], _SINGLE_ONLY_PHRASES)
+        for field in (
+            "visual_brief.scene",
+            "visual_brief.actors_and_objects",
+            "visual_brief.composition",
+            "visual_brief.must_include",
+        )
+    )
+    brief_group = any(
+        _contains_phrase(brief_text[field], _GROUP_PHRASES)
+        for field in (
+            "visual_brief.scene",
+            "visual_brief.actors_and_objects",
+            "visual_brief.composition",
+            "visual_brief.must_include",
+        )
+    )
+    prompt_single_only = _contains_phrase(prompt, _SINGLE_ONLY_PHRASES)
+    prompt_group = _contains_phrase(prompt, _GROUP_PHRASES)
+    if (brief_single_only and prompt_group) or (brief_group and prompt_single_only):
+        issues.append(_issue(
+            "composition_prompt_cardinality_conflict",
+            _SEVERITY_ERROR,
+            (
+                "The brief and English prompt disagree on whether the scene shows "
+                "one person or a group."
+            ),
+            "visual_brief.scene",
+            "visual_brief.actors_and_objects",
+            "visual_brief.composition",
+            "generation_prompt",
+        ))
+
+    # Lighting descriptors belong in mood_and_lighting, not color_palette.
+    palette = brief_text["visual_brief.color_palette"]
+    if _contains_phrase(palette, _LIGHTING_TERMS):
+        issues.append(_issue(
+            "lighting_descriptor_in_color_palette",
+            _SEVERITY_WARNING,
+            "Move lighting descriptions from color_palette to mood_and_lighting.",
+            "visual_brief.color_palette",
+            "visual_brief.mood_and_lighting",
+        ))
+
+    brief_lighting = " ".join((
+        brief_text["visual_brief.mood_and_lighting"],
+        brief_text["visual_brief.color_palette"],
+    ))
+    brief_is_harsh = _contains_phrase(brief_lighting, _HARSH_LIGHT_TERMS)
+    brief_is_soft = _contains_phrase(brief_lighting, _SOFT_LIGHT_TERMS)
+    prompt_is_harsh = _contains_phrase(prompt, _HARSH_LIGHT_TERMS)
+    prompt_is_soft = _contains_phrase(prompt, _SOFT_LIGHT_TERMS)
+    if (brief_is_harsh and prompt_is_soft) or (brief_is_soft and prompt_is_harsh):
+        issues.append(_issue(
+            "lighting_description_conflict",
+            _SEVERITY_WARNING,
+            "The brief and English prompt use conflicting lighting directions.",
+            "visual_brief.mood_and_lighting",
+            "visual_brief.color_palette",
+            "generation_prompt",
+        ))
+
+    # Remove repetitive exact bigrams such as "readable text ... readable text".
+    prompt_tokens = _normalize(prompt).split()
+    bigrams = [" ".join(prompt_tokens[index:index + 2]) for index in range(len(prompt_tokens) - 1)]
+    repeated = sorted(
+        phrase for phrase, count in Counter(bigrams).items()
+        if count > 1 and phrase not in _COMMON_BIGRAMS
+    )
+    if repeated:
+        issues.append(_issue(
+            "repeated_prompt_phrases",
+            _SEVERITY_WARNING,
+            f"The English prompt repeats phrase(s): {', '.join(repeated[:5])}.",
+            "generation_prompt",
+        ))
+
+    return issues
