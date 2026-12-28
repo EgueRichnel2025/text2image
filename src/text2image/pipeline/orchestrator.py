@@ -1,0 +1,169 @@
+"""First executable Text2Image pipeline slice: source -> planner -> validated prompt."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Protocol
+
+from text2image.planner.contracts import validate_visual_plan
+
+from .source import build_planner_input, normalize_opportunity
+
+
+class PlannerRuntime(Protocol):
+    """Minimal interface required from the GPU-backed planner runtime."""
+
+    def generate_raw(self, user_input: str, **generation_kwargs: Any) -> str: ...
+
+
+class PipelineExecutionError(RuntimeError):
+    """A failed stage with a durable artifact directory for debugging."""
+
+    def __init__(self, message: str, artifact_dir: Path):
+        super().__init__(f"{message}. Artifacts: {artifact_dir}")
+        self.artifact_dir = artifact_dir
+
+
+@dataclass(frozen=True)
+class PlanningResult:
+    opportunity_id: str
+    artifact_dir: Path
+    visual_plan: dict[str, Any]
+    manifest: dict[str, Any]
+
+
+def _sha256_text(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def _write_text(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(content, encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def _write_json(path: Path, payload: Any) -> None:
+    _write_text(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+
+def _new_run_id() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+
+
+def plan_opportunity(
+    opportunity_record: dict[str, Any],
+    planner: PlannerRuntime,
+    *,
+    output_dir: str | Path = "outputs/pipeline",
+    max_new_tokens: int = 1200,
+    run_id: str | None = None,
+) -> PlanningResult:
+    """Generate and persist a structured visual plan for one source opportunity.
+
+    Structural validation is automated. Factual validation is deliberately
+    left pending for a separate review against the saved source record.
+    """
+    if max_new_tokens <= 0:
+        raise ValueError('max_new_tokens must be positive')
+    source = normalize_opportunity(opportunity_record)
+    planner_input = build_planner_input(source)
+    safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", source["opportunity_id"])
+    run_id = run_id or _new_run_id()
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", run_id):
+        raise ValueError("run_id_must_contain_only_letters_digits_dash_or_underscore")
+
+    artifact_dir = Path(output_dir).expanduser().resolve() / safe_id / run_id
+    artifact_dir.mkdir(parents=True, exist_ok=False)
+
+    source_json = json.dumps(source, ensure_ascii=False, indent=2) + "\n"
+    _write_text(artifact_dir / "source.json", source_json)
+    _write_text(artifact_dir / "planner_input.txt", planner_input + "\n")
+
+    manifest: dict[str, Any] = {
+        "pipeline_version": "0.1.0",
+        "opportunity_id": source["opportunity_id"],
+        "run_id": run_id,
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "running",
+        "source_sha256": _sha256_text(source_json),
+        "planner_input_sha256": _sha256_text(planner_input),
+        "planner": {
+            "model_id": getattr(planner, "model_id", None),
+            "adapter_dir": str(getattr(planner, "adapter_dir", "")) or None,
+        },
+        "stages": {
+            "source_ingestion": "completed",
+            "visual_planning": "running",
+            "structural_validation": "not_started",
+            "factual_review": "not_started",
+            "image_generation": "not_started",
+        },
+        "factual_review_required": True,
+    }
+    _write_json(artifact_dir / "manifest.json", manifest)
+
+    try:
+        raw_output = planner.generate_raw(
+            planner_input,
+            max_new_tokens=max_new_tokens,
+        )
+    except Exception as exc:
+        manifest["status"] = "failed_visual_planning"
+        manifest["stages"]["visual_planning"] = "failed"
+        manifest["error"] = {"type": type(exc).__name__, "message": str(exc)}
+        _write_json(artifact_dir / "manifest.json", manifest)
+        raise PipelineExecutionError("visual_planning_failed", artifact_dir) from exc
+
+    if not isinstance(raw_output, str):
+        raw_output = str(raw_output)
+    _write_text(artifact_dir / "planner_output_raw.txt", raw_output + "\n")
+    manifest["stages"]["visual_planning"] = "completed"
+    manifest["stages"]["structural_validation"] = "running"
+
+    errors = validate_visual_plan(raw_output)
+    if errors:
+        manifest["status"] = "blocked_invalid_planner_output"
+        manifest["stages"]["structural_validation"] = "failed"
+        manifest["validation_errors"] = errors
+        _write_json(artifact_dir / "manifest.json", manifest)
+        raise PipelineExecutionError(
+            "planner_output_did_not_satisfy_visual_plan_contract",
+            artifact_dir,
+        )
+
+    visual_plan = json.loads(raw_output)
+    _write_json(artifact_dir / "visual_plan.json", visual_plan)
+    _write_text(artifact_dir / "generation_prompt.txt", visual_plan["generation_prompt"] + "\n")
+    _write_json(
+        artifact_dir / "z_image_prompts.json",
+        {
+            "prompts": [
+                {
+                    "opportunity_id": source["opportunity_id"],
+                    "z_image_turbo_prompt": visual_plan["generation_prompt"],
+                }
+            ]
+        },
+    )
+
+    manifest["status"] = "ready_for_factual_review"
+    manifest["stages"]["structural_validation"] = "passed"
+    manifest["stages"]["factual_review"] = "pending"
+    manifest["stages"]["image_generation"] = "ready_after_factual_review"
+    manifest["visual_plan_sha256"] = _sha256_text(
+        json.dumps(visual_plan, ensure_ascii=False, sort_keys=True)
+    )
+    _write_json(artifact_dir / "manifest.json", manifest)
+
+    return PlanningResult(
+        opportunity_id=source["opportunity_id"],
+        artifact_dir=artifact_dir,
+        visual_plan=visual_plan,
+        manifest=manifest,
+    )
