@@ -7,6 +7,7 @@
 - Correction du manifeste : l'étape de validation structurelle est marquée `passed` avant la validation sémantique.
 - Ajout d'une revue factuelle explicite, liée par SHA-256 aux artefacts ; le mode de génération de production refuse les plans non approuvés ou modifiés.
 - Préparation d'un dataset candidat v0.2.2 corrigé sur les 40 cibles ; l'ancien v0.2.1 et son adaptateur restent inchangés.
+- Ajout du prompt système schema-first v0.3.1 et de son notebook T4 comparatif après le run v0.3 qui avait échoué au contrat JSON.
 
 ## 0.3.0 — restructuration du dépôt
 - Centralisation du code, des données, des notebooks, de la documentation et des artefacts v0.2.1.

@@ -171,6 +171,8 @@ Un notebook privé Kaggle exécute le pipeline sur trois fiches de développemen
 
 - Notebook historique : `notebooks/kaggle/inference/v0_1_0/`
 - Notebook de validation du prompt v0.3 : `notebooks/kaggle/inference/v0_2_0/`
+- Notebook de validation schema-first v0.3.1 : `notebooks/kaggle/inference/v0_3_1/`
 - Guide v0.1 : [docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md](docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md)
 - Guide du prompt v0.3 : [docs/prompting/SYSTEM_PROMPT_V0.3.md](docs/prompting/SYSTEM_PROMPT_V0.3.md)
-- Générateur reproductible : `scripts/notebooks/create_kaggle_inference_notebook_v0_2.py`
+- Guide du prompt v0.3.1 : [docs/prompting/SYSTEM_PROMPT_V0.3.1.md](docs/prompting/SYSTEM_PROMPT_V0.3.1.md)
+- Générateurs reproductibles : `scripts/notebooks/create_kaggle_inference_notebook_v0_2.py` et `scripts/notebooks/create_kaggle_inference_notebook_v0_3_1.py`

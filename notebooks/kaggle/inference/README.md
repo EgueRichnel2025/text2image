@@ -48,3 +48,25 @@ kaggle kernels push -p notebooks/kaggle/inference/v0_2_0
 ```
 
 Utiliser le numéro de version Kaggle retourné après la soumission pour interroger précisément le statut, les journaux et les sorties.
+
+
+## Validation prompt v0.3.1 — notebook v0.3.1
+
+Location: `v0_3_1/`
+
+Ce notebook utilise le prompt système compact `grounded_coherence_v0.3.1` avec le même adaptateur QLoRA v0.2.1. Il rejoue TI-OPP-001, TI-OPP-004 et TI-OPP-009 après l'échec structurel du prompt v0.3, dont les sorties avaient utilisé des types incorrects et des prompts parfois rédigés en français.
+
+- Types JSON rappelés explicitement champ par champ ; prompt final en anglais uniquement.
+- Détecteurs bloquants pour un prompt de génération rédigé en français ou une demande de texte lisible incompatible avec la politique.
+- Empreinte SHA-256 du prompt inscrite au résumé.
+- Archive de récupération créée et vérifiée automatiquement dans la dernière cellule.
+- Notebook privé, T4, aucun entraînement et aucun accès au holdout.
+
+Reproduction :
+
+```bash
+python3 scripts/notebooks/create_kaggle_inference_notebook_v0_3_1.py
+kaggle kernels push -p notebooks/kaggle/inference/v0_3_1
+```
+
+Utiliser la version Kaggle retournée par la soumission pour suivre statut, journaux et sorties ; ne pas supposer que le numéro de version reste constant.

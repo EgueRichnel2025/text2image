@@ -12,7 +12,7 @@ All repository-side scripts resolve the project root relative to their own file 
 
 The planner pipeline and Z-Image-Turbo generation both require a supported CUDA GPU for real model inference. Unit tests use a fake planner and do not download weights.
 
-- notebooks/create_kaggle_inference_notebook_v0_1.py / v0_2.py: deterministically generate private Kaggle inference notebooks.
+- notebooks/create_kaggle_inference_notebook_v0_1.py / v0_2.py / v0_3_1.py: deterministically generate private Kaggle inference notebooks.
 - data/build_dataset_v0_2_2_candidate.py: derive a semantic-cleanup candidate from v0.2.1 without overwriting the trained dataset or adapter; current semantic rules are applied to all 40 targets.
 
 For the production route, do not use the research `--opportunity-id` / `--all` generation mode. First run the planner, review its source-grounded artifacts, record the decision with `pipeline/record_factual_review.py`, then generate from the approved artifact directory.
