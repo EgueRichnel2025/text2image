@@ -1,0 +1,11 @@
+{
+  "title": "Text2Image Visual Planner Pilot v0.2.1 Candidate",
+  "id": "richnelegue/text2image-visual-planner-pilot-v021",
+  "subtitle": "Private training input for Text2Image visual planner v0.2.1",
+  "description": "Private internal training archive containing the validated 20-source / 40-example candidate corpus and its source records. Not intended for public redistribution.",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ]
+}

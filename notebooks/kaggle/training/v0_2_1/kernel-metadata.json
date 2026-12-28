@@ -1,0 +1,18 @@
+{
+  "id": "richnelegue/text2image-visual-planner-training-v0-2-1",
+  "title": "Text2Image Visual Planner Training v0.2.1",
+  "code_file": "Text2Image_Visual_Planner_Training_Kaggle_V0_2_1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "richnelegue/text2image-visual-planner-pilot-v021"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
