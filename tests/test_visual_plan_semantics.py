@@ -35,6 +35,41 @@ def valid_plan():
 
 
 class VisualPlanSemanticTests(unittest.TestCase):
+    def test_french_generation_prompt_is_blocking(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Créez une illustration éditoriale. Un candidat travaille dans un environnement "
+            "universitaire avec une équipe et une lumière douce. Évitez le texte lisible."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        self.assertIn("generation_prompt_must_be_english", {issue["code"] for issue in issues})
+
+    def test_negative_readable_text_instruction_is_not_a_conflict(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a wide editorial illustration. Show a small team in a neutral workspace. "
+            "Do not show an invented logo, title, caption, or readable text."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        self.assertNotIn(
+            "prompt_requests_readable_text_conflicts_with_policy",
+            {issue["code"] for issue in issues},
+        )
+
+
+    def test_positive_readable_caption_conflicts_with_no_text_policy(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a wide editorial illustration. Show a team and include a readable English caption. "
+            "Use natural daylight and a neutral room without added logos."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        self.assertIn(
+            "prompt_requests_readable_text_conflicts_with_policy",
+            {issue["code"] for issue in issues},
+        )
+
+
     def test_consistent_plan_has_no_issues(self):
         self.assertEqual(validate_visual_plan_semantics(valid_plan()), [])
 

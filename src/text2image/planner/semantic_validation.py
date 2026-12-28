@@ -228,6 +228,74 @@ def validate_visual_plan_semantics(
                 *affected_fields,
             ))
 
+    # The model contract requires an English-only generation prompt.
+    french_prompt_markers = (
+        "creez",
+        "creer",
+        "utilisez",
+        "utiliser",
+        "aucun",
+        "aucune",
+        "lumiere",
+        "equipe",
+        "candidat",
+        "candidature",
+        "environnement",
+        "evitez",
+        "sans logo",
+        "texte lisible",
+    )
+    normalized_prompt_for_language = _normalize(prompt)
+    language_markers = [
+        marker for marker in french_prompt_markers
+        if f" {_normalize(marker)} " in f" {normalized_prompt_for_language} "
+    ]
+    if len(language_markers) >= 2:
+        issues.append(_issue(
+            "generation_prompt_must_be_english",
+            _SEVERITY_ERROR,
+            "The generation_prompt must be written in English only.",
+            "generation_prompt",
+        ))
+
+    # Positive readable-text/caption instructions conflict with a no-text rendering policy.
+    text_policy = _as_text(rendering.get("text_policy"))
+    normalized_text_policy = _normalize(text_policy)
+    policy_forbids_readable_text = any(
+        phrase in normalized_text_policy
+        for phrase in ("no readable text", "no text", "aucun texte lisible", "sans texte lisible")
+    )
+    positive_text_patterns = (
+        r"\b(readable|legible|visible)\s+(?:[a-z]+\s+){0,2}(text|caption|label|words)\b",
+        r"\b(add|include|show|display)\s+(a\s+)?(caption|label|title)\b",
+    )
+    requests_readable_text = False
+    for pattern in positive_text_patterns:
+        for match in re.finditer(pattern, normalized_prompt_for_language):
+            prefix = normalized_prompt_for_language[:match.start()]
+            # Evaluate negation only in the current sentence/clause. This handles
+            # "Do not show X, a logo, or readable text" without masking a later
+            # positive instruction in another sentence.
+            clause = re.split(r"[.!?;]", prefix)[-1]
+            is_negative = bool(re.search(
+                r"\b(do not|dont|avoid|without|no|exclude|excluding)\b",
+                clause,
+            ))
+            if is_negative:
+                continue
+            requests_readable_text = True
+            break
+        if requests_readable_text:
+            break
+    if policy_forbids_readable_text and requests_readable_text:
+        issues.append(_issue(
+            "prompt_requests_readable_text_conflicts_with_policy",
+            _SEVERITY_ERROR,
+            "The English prompt requests readable text while the rendering policy forbids it.",
+            "generation_prompt",
+            "rendering_constraints.text_policy",
+        ))
+
     # Required logos cannot be generated inside the image when the rendering
     # contract reserves logos for a separate compositing step.
     must_include = brief.get("must_include")
