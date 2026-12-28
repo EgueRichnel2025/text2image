@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Ajout du prompt système `grounded_coherence_v0.3` pour renforcer l'ancrage démographique, la cohérence du nombre de personnes, la politique de logos et la séparation palette/lumière.
+- Renforcement des instructions de fidélité transmises avec chaque fiche source.
+- Nouveau notebook Kaggle v0.2 avec traçage du prompt système et archive de résultats vérifiée en fin d'exécution.
+- Correction du manifeste : l'étape de validation structurelle est marquée `passed` avant la validation sémantique.
+
 ## 0.3.0 — restructuration du dépôt
 - Centralisation du code, des données, des notebooks, de la documentation et des artefacts v0.2.1.
 - Séparation explicite du visual planner, du prompt engineering, du moteur d’image et de l’évaluation.

@@ -27,3 +27,24 @@ kaggle kernels output richnelegue/text2image-visual-planner-gpu-inference-v0-1 -
 ```
 
 The generator is `scripts/notebooks/create_kaggle_inference_notebook_v0_1.py`. It regenerates the notebook and metadata deterministically and refuses to overwrite existing generated files.
+
+
+## Validation prompt v0.3 — notebook v0.2
+
+Location: `v0_2_0/`
+
+Ce notebook utilise le prompt système `grounded_coherence_v0.3` avec le même adaptateur QLoRA v0.2.1. Il réexécute TI-OPP-001, TI-OPP-004 et TI-OPP-009 pour comparer les comportements avec le test sémantique précédent.
+
+- Il conserve les réponses brutes, les candidats, les rapports de validation sémantique et les manifestes.
+- Il inscrit la version et l'empreinte SHA-256 du prompt système dans `run_summary.json`.
+- Sa dernière cellule produit automatiquement `text2image_gpu_prompt_v0_3_artifacts.zip` et vérifie son intégrité.
+- Toujours privé, GPU Tesla T4, Internet activé ; aucun entraînement et aucun accès au holdout.
+
+Génération reproductible :
+
+```bash
+python3 scripts/notebooks/create_kaggle_inference_notebook_v0_2.py
+kaggle kernels push -p notebooks/kaggle/inference/v0_2_0
+```
+
+Utiliser le numéro de version Kaggle retourné après la soumission pour interroger précisément le statut, les journaux et les sorties.
