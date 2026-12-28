@@ -40,3 +40,5 @@ notebooks/generated/
 *.egg-info/
 build/
 dist/
+
+outputs/kaggle/
