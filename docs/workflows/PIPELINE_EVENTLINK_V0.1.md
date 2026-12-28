@@ -52,6 +52,8 @@ outputs/pipeline/<OPPORTUNITY_ID>/<RUN_ID>/
 ├── visual_plan.json              # présent si aucune erreur sémantique bloquante
 ├── generation_prompt.txt         # présent si aucune erreur sémantique bloquante
 ├── z_image_prompts.json           # présent si aucune erreur sémantique bloquante
+├── factual_review.json            # après décision explicite d'un relecteur
+├── images/                        # après génération approuvée
 └── manifest.json
 ```
 
@@ -70,25 +72,38 @@ Vérifier notamment :
 - que les incertitudes sont visibles dans `uncertainties` ;
 - que la scène représente le type réel d'opportunité, sans scène passe-partout.
 
-Le statut `ready_for_factual_review` signifie que la sortie respecte le schéma JSON et qu'aucune erreur sémantique bloquante n'a été détectée. Des avertissements peuvent rester présents dans `semantic_validation.json`. Ce statut ne signifie pas que les faits ont été vérifiés ni que l'image est approuvée.
+Le statut `ready_for_factual_review` signifie que la sortie respecte le schéma JSON et qu'aucune erreur sémantique bloquante n'a été détectée. Des avertissements peuvent rester présents dans `semantic_validation.json`. Ce statut ne signifie pas que les faits ont été vérifiés ni que l'image est approuvée. Après décision explicite, `ready_for_image_generation` signifie qu'une approbation liée aux empreintes des artefacts est valide ; `rejected_factual_review` bloque la génération ; `image_generated` indique que le rendu est terminé et tracé.
 
 ## Étape 3 — Générer l'image après approbation
 
-Après la revue factuelle, utiliser le prompt préparé par le pipeline avec le CLI Z-Image-Turbo existant :
+Après la revue factuelle, enregistrer explicitement la décision humaine. Le fichier est lié par empreintes SHA-256 à la source, au plan visuel et aux deux fichiers de prompt :
+
+```bash
+python scripts/pipeline/record_factual_review.py \
+  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
+  --decision approved \
+  --reviewer "Nom ou rôle du relecteur" \
+  --notes "Source officielle comparée au brief ; aucune affirmation visuelle non étayée." \
+  --evidence "https://source-officielle.example/appel"
+```
+
+Pour refuser le plan, utiliser `--decision rejected` avec les raisons dans `--notes`. Une décision existante ne peut pas être écrasée : il faut relancer la planification pour obtenir un nouveau dossier, ce qui préserve la traçabilité.
+
+Générer ensuite uniquement depuis l'artefact approuvé :
 
 ```bash
 python scripts/generation/generate_zimage_turbo.py \
-  --opportunity-id TI-OPP-001 \
-  --prompts outputs/pipeline/TI-OPP-001/<RUN_ID>/z_image_prompts.json \
-  --output-dir outputs/pipeline/TI-OPP-001/<RUN_ID>/images
+  --approved-artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID>
 ```
 
-Cette étape requiert elle aussi un GPU CUDA adapté. Elle sauvegarde une image et ses métadonnées. Le logo EventLink n'est pas ajouté par le générateur ; tout compositing doit rester déterministe et séparé.
+Dans ce mode, le CLI recharge le prompt lié à l'approbation, vérifie les empreintes et bloque si la source, le plan ou le prompt ont changé. Après génération, le manifeste passe à `image_generated` et enregistre les empreintes de l'image et de ses métadonnées. Cette étape requiert un GPU CUDA adapté.
+
+Le mode de recherche `--opportunity-id` / `--all` reste disponible pour les benchmarks de prompts historiques ; il affiche un avertissement et ne constitue pas le chemin de publication EventLink. Le logo EventLink n'est jamais dessiné par Z-Image ; tout compositing reste déterministe et séparé.
 
 ## Limites connues
 
 - la validation sémantique est heuristique et ne détecte qu'un sous-ensemble des contradictions possibles ;
 - aucune vérification factuelle automatique n'est présentée comme acquise ;
 - aucun appel direct à Z-Image-Turbo n'est encore intégré dans l'orchestrateur Python ;
-- aucun compositing ou contrôle qualité visuel automatique n'est encore déclenché ;
+- le compositing et le contrôle qualité visuel restent des étapes distinctes, après génération ;
 - le pipeline doit être exécuté sur un runtime GPU : la génération de tests utilise un faux planner et ne télécharge aucun modèle.

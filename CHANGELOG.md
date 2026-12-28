@@ -5,6 +5,7 @@
 - Renforcement des instructions de fidélité transmises avec chaque fiche source.
 - Nouveau notebook Kaggle v0.2 avec traçage du prompt système et archive de résultats vérifiée en fin d'exécution.
 - Correction du manifeste : l'étape de validation structurelle est marquée `passed` avant la validation sémantique.
+- Ajout d'une revue factuelle explicite, liée par SHA-256 aux artefacts ; le mode de génération de production refuse les plans non approuvés ou modifiés.
 
 ## 0.3.0 — restructuration du dépôt
 - Centralisation du code, des données, des notebooks, de la documentation et des artefacts v0.2.1.

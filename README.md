@@ -114,10 +114,17 @@ Détails : docs/workflows/INFERENCE_VISUAL_PLANNER_V0_2_1.md.
 ~~~bash
 make test
 make validate
-python scripts/generation/generate_zimage_turbo.py --opportunity-id TI-OPP-001
+# Après planification et revue factuelle explicite :
+python scripts/pipeline/record_factual_review.py \
+  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
+  --decision approved \
+  --reviewer "Nom ou rôle du relecteur" \
+  --notes "Source officielle comparée au brief."
+python scripts/generation/generate_zimage_turbo.py \
+  --approved-artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID>
 ~~~
 
-La génération Z-Image-Turbo exige CUDA. Le GPU local MX550 2GB n'est pas considéré suffisant pour cette baseline.
+La génération de production vérifie la décision de revue et les empreintes SHA-256 de la source, du plan et des prompts. Les modes directs `--opportunity-id` et `--all` restent réservés aux benchmarks/recherches et affichent un avertissement. Z-Image-Turbo exige CUDA ; le GPU local MX550 2GB n'est pas considéré suffisant pour cette baseline.
 
 ## Données et séparation du holdout
 
@@ -154,7 +161,7 @@ python scripts/pipeline/plan_opportunity.py --opportunity-id TI-OPP-001
 
 Elle charge la fiche EventLink, construit l'entrée contextualisée du planner Qwen3, sauvegarde sa sortie brute, valide le contrat JSON puis contrôle les contradictions sémantiques les plus détectables (genre non sourcé, conflit de logo, personne seule/groupe et consignes d'éclairage). Les erreurs bloquent l'export du prompt ; les avertissements sont conservés pour la revue humaine.
 
-Chaque exécution est conservée dans `outputs/pipeline/<OPPORTUNITY_ID>/<RUN_ID>/`. Le statut `ready_for_factual_review` ne vaut pas approbation factuelle : une revue humaine de la sortie reste obligatoire avant la génération d'image. Les règles sémantiques sont heuristiques et ne certifient pas l'exactitude des faits.
+Chaque exécution est conservée dans `outputs/pipeline/<OPPORTUNITY_ID>/<RUN_ID>/`. Le statut `ready_for_factual_review` ne vaut pas approbation factuelle. La revue humaine doit être enregistrée avec `record_factual_review.py` ; l'approbation est liée par empreintes aux fichiers exacts inspectés. Le CLI de production n'accepte que ce dossier approuvé et bloque toute modification ultérieure de la source, du plan ou du prompt. Les règles sémantiques restent heuristiques et ne certifient pas l'exactitude des faits.
 
 Guide détaillé : [docs/workflows/PIPELINE_EVENTLINK_V0.1.md](docs/workflows/PIPELINE_EVENTLINK_V0.1.md).
 
@@ -162,6 +169,8 @@ Guide détaillé : [docs/workflows/PIPELINE_EVENTLINK_V0.1.md](docs/workflows/PI
 
 Un notebook privé Kaggle exécute le pipeline sur trois fiches de développement avec l'adaptateur v0.2.1 et un accélérateur Tesla T4. Il ne réalise aucun entraînement et ne charge pas le holdout indépendant.
 
-- Notebook et métadonnées : `notebooks/kaggle/inference/v0_1_0/`
-- Guide d'exécution : [docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md](docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md)
-- Générateur reproductible : `scripts/notebooks/create_kaggle_inference_notebook_v0_1.py`
+- Notebook historique : `notebooks/kaggle/inference/v0_1_0/`
+- Notebook de validation du prompt v0.3 : `notebooks/kaggle/inference/v0_2_0/`
+- Guide v0.1 : [docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md](docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md)
+- Guide du prompt v0.3 : [docs/prompting/SYSTEM_PROMPT_V0.3.md](docs/prompting/SYSTEM_PROMPT_V0.3.md)
+- Générateur reproductible : `scripts/notebooks/create_kaggle_inference_notebook_v0_2.py`
