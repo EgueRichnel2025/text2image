@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.3.0 — restructuration du dépôt
+- Centralisation du code, des données, des notebooks, de la documentation et des artefacts v0.2.1.
+- Séparation explicite du visual planner, du prompt engineering, du moteur d’image et de l’évaluation.
+- Ajout des contrats JSON et des tests de cohérence.
+- Conservation des résultats d’entraînement QLoRA v0.2.1.
+
+## 0.2.1 — candidate dataset et entraînement
+- 20 fiches sources et 40 cibles supervisées.
+- Adaptateur Qwen3-1.7B QLoRA NF4 entraîné sur Kaggle.
+- Meilleure perte de validation : 1.345904678106308.

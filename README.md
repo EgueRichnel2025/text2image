@@ -1,2 +1,130 @@
-# text2image
+# Text2Image
+
 Pipeline de planification visuelle et de génération d’images pour les opportunités EventLink.
+
+Text2Image transforme une fiche d’opportunité (bourse, formation, hackathon, stage, prix, etc.) en une illustration éditoriale contextualisée, au format paysage 16:9. Le projet sépare la compréhension et la planification visuelle du moteur qui rend les pixels.
+
+## État technique
+
+| Stack | Technologie / version de référence | État |
+|---|---|---|
+| Données supervisées | 20 fiches sources, 40 paires v0.2.1 candidate | Préparées et auditées |
+| Visual planner | Qwen/Qwen3-1.7B + QLoRA NF4 / PEFT | Adaptateur v0.2.1 entraîné |
+| Adaptateur | models/visual_planner/v0.2.1/adapter | Récupéré et vérifié |
+| Prompt engineering | Brief JSON contrôlé puis prompt anglais | Méthode documentée |
+| Image generation | Tongyi-MAI/Z-Image-Turbo | Baseline retenue, poids non inclus |
+| Compositing | Pillow + OpenCV | Prototypes déterministes |
+| Évaluation | Contrôle de schéma, revue factuelle, holdout et revue visuelle | En cours de consolidation |
+
+Le modèle reste expérimental. Le corpus est petit et la conformité JSON ne prouve ni la fidélité factuelle ni la généralisation. Le holdout indépendant de cinq opportunités est séparé des données de développement.
+
+## Architecture fonctionnelle
+
+~~~text
+Fiche EventLink
+    |
+    v
+Données sources et normalisation
+    |
+    v
+Visual planner — Qwen3-1.7B + adaptateur QLoRA
+    |
+    v
+Brief visuel structuré (JSON, français)
+    |
+    v
+Contrôles de schéma et de fidélité factuelle
+    |
+    v
+Prompt engineering (prompt image en anglais)
+    |
+    v
+Z-Image-Turbo — rendu 16:9
+    |
+    v
+Compositing déterministe éventuel
+    |
+    v
+Évaluation structurelle, factuelle et visuelle
+~~~
+
+## Installation locale
+
+Python 3.10 ou plus récent est requis.
+
+~~~bash
+git clone https://github.com/EgueRichnel2025/text2image.git
+cd text2image
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,composition]"
+~~~
+
+Les dépendances lourdes sont séparées :
+
+~~~bash
+# Entraînement / inférence QLoRA (Linux + GPU NVIDIA recommandé)
+python -m pip install -e ".[planner-training]"
+
+# Génération Z-Image-Turbo (GPU NVIDIA recommandé)
+python -m pip install -e ".[image-generation]"
+~~~
+
+Les versions utilisées durant l’entraînement v0.2.1 sont aussi listées dans requirements/planner-training.txt. Les notebooks Colab/Kaggle conservent leurs propres contrôles de runtime.
+
+## Modèle v0.2.1
+
+L’adaptateur QLoRA et ses fichiers de tokenizer sont fournis dans :
+
+~~~text
+models/visual_planner/v0.2.1/
+├── adapter/
+│   ├── adapter_config.json
+│   ├── adapter_model.safetensors
+│   ├── tokenizer.json
+│   ├── tokenizer_config.json
+│   └── chat_template.jinja
+├── run_config.json
+├── training_history.json
+└── training_report.json
+~~~
+
+Le modèle de base Qwen/Qwen3-1.7B n’est pas copié dans le dépôt : il est téléchargé depuis Hugging Face à l’inférence. Les poids Z-Image-Turbo ne sont pas inclus non plus.
+
+Résultat d’entraînement vérifié : huit époques, meilleure perte de validation 1.345904678106308 (époque 7). Le diagnostic de format interne est passé de 0/4 à 4/4 sur les exemples TI-OPP-005 et TI-OPP-020. Ces exemples ont déjà servi au développement des prompts ; ils ne constituent pas un test indépendant.
+
+## Exécution et validation
+
+~~~bash
+make test
+make validate
+python scripts/generation/generate_zimage_turbo.py --opportunity-id TI-OPP-001
+~~~
+
+La génération Z-Image-Turbo exige CUDA. Le GPU local MX550 2GB n'est pas considéré suffisant pour cette baseline.
+
+## Données et séparation du holdout
+
+- data/training contient les datasets supervisés versionnés.
+- data/benchmark contient les briefs, prompts, exemples et cas de revue.
+- data/benchmark/holdout/v0.1/inputs contient uniquement les entrées destinées au modèle.
+- data/benchmark/holdout/v0.1/reviewer_reference contient le corrigé factuel réservé à l’évaluateur.
+
+Ne jamais joindre reviewer_reference à un notebook d’entraînement ou d’inférence avant d’avoir sauvegardé les prédictions brutes. Après consultation des résultats, ce holdout devient un jeu de développement ; un futur test final doit utiliser de nouvelles sources.
+
+## Structure du dépôt
+
+- src/ : contrats et composants Python réutilisables.
+- scripts/ : commandes de préparation, génération et validation.
+- configs/ : configurations explicites des stacks.
+- data/ : sources, données supervisées et benchmarks.
+- models/ : adaptateurs entraînés et rapports.
+- notebooks/ : notebooks Colab et Kaggle.
+- benchmark/ : protocoles, audits et rapports d’évaluation.
+- artifacts/ : exemples visuels sélectionnés et traces d’expériences.
+- docs/ : conception, décisions, recherche et procédures.
+
+## Licence et droits
+
+Aucune licence de redistribution n’est déclarée pour ce dépôt ou ses datasets. Les images et contenus sources doivent être utilisés selon leurs droits respectifs. Le modèle de base et les modèles téléchargés conservent leurs propres conditions d’utilisation.
