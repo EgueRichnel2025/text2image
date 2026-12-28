@@ -4,8 +4,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_DIR = ROOT / "notebooks/kaggle/inference/v0_3_1"
-NOTEBOOK_PATH = NOTEBOOK_DIR / "Text2Image_Visual_Planner_Inference_Kaggle_V0_3_1.ipynb"
+NOTEBOOK_DIR = ROOT / "notebooks/kaggle/inference/v0_4_0"
+NOTEBOOK_PATH = NOTEBOOK_DIR / "Text2Image_Visual_Planner_Inference_Kaggle_V0_4.ipynb"
 METADATA_PATH = NOTEBOOK_DIR / "kernel-metadata.json"
 
 
@@ -50,10 +50,10 @@ class KaggleInferenceNotebookTests(unittest.TestCase):
         self.assertIn("load_visual_planner", self.all_source)
         self.assertIn("plan_opportunity", self.all_source)
 
-    def test_notebook_uses_prompt_v03_and_records_its_fingerprint(self):
-        self.assertIn("grounded_coherence_v0.3.1", self.all_source)
+    def test_notebook_uses_training_matched_prompt_and_records_its_fingerprint(self):
+        self.assertIn("original_v0.2", self.all_source)
         self.assertIn("planner_system_prompt_sha256", self.all_source)
-        self.assertIn("text2image_gpu_prompt_v0_3_1", self.all_source)
+        self.assertIn("text2image_gpu_training_matched_v0_2", self.all_source)
 
     def test_final_cell_builds_and_verifies_recovery_archive(self):
         final_cell = "".join(self.notebook["cells"][-1]["source"])
