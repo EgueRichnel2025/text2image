@@ -1,6 +1,6 @@
 import unittest
 
-from text2image.planner.prompts import PROMPT_VERSIONS, SYSTEM_PROMPT_V0_2
+from text2image.planner.prompts import ACTIVE_SYSTEM_PROMPT, PROMPT_VERSIONS, SYSTEM_PROMPT_V0_2, SYSTEM_PROMPT_V0_3
 
 
 class PlannerRuntimeImportTests(unittest.TestCase):
@@ -18,6 +18,34 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertTrue(callable(load_visual_planner))
         self.assertTrue(hasattr(VisualPlannerRuntime, "generate_raw"))
         self.assertTrue(hasattr(VisualPlannerRuntime, "generate_plan"))
+
+
+class PlannerPromptVersionTests(unittest.TestCase):
+    def test_v0_3_is_the_active_system_prompt(self):
+        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_3)
+        self.assertIn("grounded_coherence_v0.3", PROMPT_VERSIONS)
+        self.assertIn("original_v0.2", PROMPT_VERSIONS)
+
+    def test_v0_3_explicitly_covers_observed_failure_modes(self):
+        prompt = SYSTEM_PROMPT_V0_3.casefold()
+        for required in (
+            "genre",
+            "nationalité",
+            "nombre de personnes",
+            "must_include",
+            "logo",
+            "compositing",
+            "color_palette",
+            "mood_and_lighting",
+            "répétitions",
+            "16:9",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required.casefold(), prompt)
+
+    def test_v0_2_remains_available_as_historical_prompt(self):
+        self.assertIn("exactement ces clés", SYSTEM_PROMPT_V0_2)
+        self.assertNotEqual(SYSTEM_PROMPT_V0_2, SYSTEM_PROMPT_V0_3)
 
 
 if __name__ == "__main__":

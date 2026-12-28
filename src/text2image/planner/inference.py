@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .contracts import require_valid_visual_plan
-from .prompts import SYSTEM_PROMPT_V0_2
+from .prompts import ACTIVE_SYSTEM_PROMPT
 
 
 @dataclass
@@ -40,7 +40,7 @@ class VisualPlannerRuntime:
             raise ValueError("max_new_tokens must be positive.")
 
         messages = [
-            {"role": "system", "content": SYSTEM_PROMPT_V0_2},
+            {"role": "system", "content": ACTIVE_SYSTEM_PROMPT},
             {"role": "user", "content": user_input},
         ]
         encoded = self.tokenizer.apply_chat_template(

@@ -95,7 +95,10 @@ class PipelineSourceTests(unittest.TestCase):
         self.assertIn("Concours d'innovation", text)
         self.assertIn("https://example.org/call", text)
         self.assertIn("Ne pas inventer de prix.", text)
-        self.assertIn("Ne complète pas les informations manquantes", text)
+        self.assertIn("choisis une seule scène", text)
+        self.assertIn("Ne déduis jamais le genre", text)
+        self.assertIn("aucun logo dans must_include", text)
+        self.assertIn("color_palette ne décrit que les couleurs", text)
         self.assertIn("Non indiqué dans la fiche source.", text)
 
     def test_dataset_loader_selects_exact_record(self):
@@ -156,6 +159,10 @@ class PipelineOrchestratorTests(unittest.TestCase):
                 valid_plan()["generation_prompt"],
             )
             self.assertIn("Concours d'innovation", planner.received_input)
+            self.assertIn("Ne déduis jamais le genre", planner.received_input)
+            self.assertIn("choisis une seule scène", planner.received_input)
+            self.assertIn("aucun logo dans must_include", planner.received_input)
+            self.assertIn("color_palette ne décrit que les couleurs", planner.received_input)
 
     def test_invalid_planner_output_is_preserved_and_pipeline_is_blocked(self):
         planner = FakePlanner("{not valid json")
