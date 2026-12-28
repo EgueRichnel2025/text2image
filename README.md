@@ -94,6 +94,21 @@ Le modèle de base Qwen/Qwen3-1.7B n’est pas copié dans le dépôt : il est t
 
 Résultat d’entraînement vérifié : huit époques, meilleure perte de validation 1.345904678106308 (époque 7). Le diagnostic de format interne est passé de 0/4 à 4/4 sur les exemples TI-OPP-005 et TI-OPP-020. Ces exemples ont déjà servi au développement des prompts ; ils ne constituent pas un test indépendant.
 
+## Inférence du visual planner
+
+Le planner est appelable depuis Python, sans reprendre le code d'un notebook :
+
+~~~python
+from text2image.planner.inference import load_visual_planner
+
+runtime = load_visual_planner("models/visual_planner/v0.2.1/adapter")
+plan = runtime.generate_plan("Fiche EventLink vérifiée : ...")
+~~~
+
+L'implémentation exige un GPU CUDA pour le chargement QLoRA 4-bit. generate_raw permet de conserver une sortie brute pour l'évaluation ; generate_plan vérifie le contrat JSON. Ces contrôles ne remplacent pas la vérification factuelle.
+
+Détails : docs/workflows/INFERENCE_VISUAL_PLANNER_V0_2_1.md.
+
 ## Exécution et validation
 
 ~~~bash
