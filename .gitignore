@@ -24,6 +24,7 @@ checkpoints/
 models/base/
 models/image_generator/weights/
 outputs/generated/
+outputs/pipeline/
 artifacts/generated/
 data/cache/
 tmp/
