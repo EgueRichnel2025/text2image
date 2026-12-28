@@ -1,0 +1,59 @@
+{
+  "run_id": "20261228_083322",
+  "stage": "generation_complete",
+  "history": [
+    {
+      "label": "before_model_load",
+      "ram_available_gb": 10.54,
+      "vram_free_gb": 14.41,
+      "vram_allocated_gb": 0.01,
+      "timestamp_utc": "2026-12-28T08:33:22.608221+00:00"
+    },
+    {
+      "label": "pipeline_loaded",
+      "ram_available_gb": 8.97,
+      "vram_free_gb": 8.48,
+      "vram_allocated_gb": 5.91,
+      "timestamp_utc": "2026-12-28T08:53:47.692411+00:00"
+    },
+    {
+      "label": "model_ready",
+      "ram_available_gb": 3.11,
+      "vram_free_gb": 14.41,
+      "vram_allocated_gb": 0.01,
+      "timestamp_utc": "2026-12-28T08:53:53.684729+00:00"
+    },
+    {
+      "label": "generation_complete",
+      "ram_available_gb": 2.59,
+      "vram_free_gb": 14.4,
+      "vram_allocated_gb": 0.01,
+      "timestamp_utc": "2026-12-28T08:56:18.157203+00:00"
+    }
+  ],
+  "hardware": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "diffusers": "0.44.0.dev0",
+    "transformers": "5.27.1",
+    "bitsandbytes": "0.51.0",
+    "gpu": "Tesla T4",
+    "compute_capability": "7.5",
+    "vram_total_gb": 14.56,
+    "vram_free_gb": 14.46,
+    "ram_total_gb": 12.67,
+    "ram_available_gb": 9.42,
+    "disk_free_gb": 112.11,
+    "dtype": "torch.bfloat16",
+    "prompt_sha256": "883f01425731fae90f4de1da42d5eeffd76650e9a23c2ef9eefabfa472ff9626"
+  },
+  "quantized_linear_layers": {
+    "transformer": 276,
+    "text_encoder": 252
+  },
+  "load_seconds": 1231.07,
+  "generation_seconds": 142.015,
+  "image_path": "/content/Text2Image_TI_OPP_009_FINAL_20261228_083322/TI-OPP-009.png",
+  "metadata_path": "/content/Text2Image_TI_OPP_009_FINAL_20261228_083322/TI-OPP-009.json"
+}

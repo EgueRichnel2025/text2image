@@ -1,0 +1,40 @@
+{
+  "opportunity_id": "TI-OPP-009",
+  "prompt_version": "v0.4",
+  "prompt_sha256": "883f01425731fae90f4de1da42d5eeffd76650e9a23c2ef9eefabfa472ff9626",
+  "prompt": "Create a polished digital editorial illustration in a wide 16:9 panoramic composition. Depict an international team of adult developers collaborating remotely during an online AI hackathon. Show a few connected personal workspaces as a balanced multi-window composition: participants working at laptops, discussing ideas through video calls and assembling a software prototype. Make each participant large enough to recognize as part of the collaboration; avoid a crowded grid of tiny thumbnails. Use clear visual hierarchy, realistic workstations, soft consistent lighting, and a blue, violet and cyan palette. Keep every interface abstract and unreadable. Do not place all participants in one physical room. No event logo, date, readable code, invented prize, headline or typography.",
+  "model_id": "Tongyi-MAI/Z-Image-Turbo",
+  "license": "Apache-2.0",
+  "seed": 20261236,
+  "width": 1024,
+  "height": 576,
+  "num_inference_steps": 9,
+  "effective_dit_forward_passes": 8,
+  "guidance_scale": 0.0,
+  "weight_quantization": "NF4 4-bit",
+  "quantized_components": [
+    "transformer",
+    "text_encoder"
+  ],
+  "compute_dtype": "torch.bfloat16",
+  "quantized_linear_layers": {
+    "transformer": 276,
+    "text_encoder": 252
+  },
+  "offload": "enable_model_cpu_offload",
+  "gpu_name": "Tesla T4",
+  "peak_gpu_memory_gb": 5.013,
+  "elapsed_seconds": 142.015,
+  "torch_version": "2.14.1+cu130",
+  "diffusers_version": "0.44.0.dev0",
+  "transformers_version": "5.27.1",
+  "bitsandbytes_version": "0.51.0",
+  "image_file_size_bytes": 566574,
+  "image_channel_stddev": [
+    95.234,
+    92.798,
+    73.242
+  ],
+  "output_policy": "raw_image_no_compositing_no_logo",
+  "output_path": "/content/Text2Image_TI_OPP_009_FINAL_20261228_083322/TI-OPP-009.png"
+}
