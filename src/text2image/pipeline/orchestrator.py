@@ -140,6 +140,12 @@ def plan_opportunity(
             artifact_dir,
         )
 
+    # Structural validation has succeeded independently of the semantic gate.
+    # Persist this state before semantic validation so a semantic block does not
+    # leave the structural stage incorrectly marked as still running.
+    manifest["stages"]["structural_validation"] = "passed"
+    _write_json(artifact_dir / "manifest.json", manifest)
+
     visual_plan = json.loads(raw_output)
     _write_json(artifact_dir / "visual_plan_candidate.json", visual_plan)
     manifest["stages"]["semantic_validation"] = "running"

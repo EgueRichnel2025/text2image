@@ -198,6 +198,7 @@ class PipelineOrchestratorTests(unittest.TestCase):
                 (artifact_dir / "semantic_validation.json").read_text(encoding="utf-8")
             )
             self.assertEqual(manifest["status"], "blocked_semantic_validation")
+            self.assertEqual(manifest["stages"]["structural_validation"], "passed")
             self.assertEqual(manifest["stages"]["semantic_validation"], "failed")
             self.assertTrue((artifact_dir / "planner_output_raw.txt").is_file())
             self.assertTrue((artifact_dir / "visual_plan_candidate.json").is_file())
