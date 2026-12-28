@@ -1,0 +1,214 @@
+{
+  "version": "0.5",
+  "created_at": "2026-12-28",
+  "language": "en",
+  "purpose": "Two curated visual-planning targets per EventLink opportunity.",
+  "shared_generation_settings": {
+    "aspect_ratio": "16:9",
+    "text_overlay": false,
+    "eventlink_logo": "composite_after_generation"
+  },
+  "prompts": [
+    {
+      "opportunity_id": "TI-OPP-001",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a natural editorial photograph in a wide 16:9 frame. An adult African university student carefully prepares a scholarship application at a desk, reviewing a structured paper form while using a laptop. Keep the documents realistic but unreadable, with no fabricated institutional branding. Medium-wide framing, hands and working materials visible, soft window daylight, restrained deep-blue accents and a calm study environment. No graduation scene, official logos, flags or readable text."
+    },
+    {
+      "opportunity_id": "TI-OPP-001",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a refined 3D editorial illustration, wide 16:9. An adult African student organizes academic papers in a folder beside an open laptop, reviewing an online scholarship application. Use a three-quarter desk view with hands, folder and laptop clearly visible as objects, not as text. Warm focused lighting, ivory paper and deep-blue details. Keep the institution anonymous; no logos, seals, flags, visible amounts or graduation symbols."
+    },
+    {
+      "opportunity_id": "TI-OPP-002",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a polished, realistic editorial photograph in a wide 16:9 landscape frame. An African woman undergraduate student is studying at a desk in a contemporary university setting in the United Kingdom. She works with an open laptop and several academic books, concentrating on her studies and planning her university journey. Place her slightly left of center, with the study materials clearly visible in the foreground and a softly blurred, generic campus environment in the background. Natural daylight, credible architecture, realistic skin and hands, a calm academic atmosphere, deep-blue and pale-stone tones. The campus must not resemble a specific identifiable university. Keep the scene unbranded, with no readable text, crest, logo, award amount, acceptance certificate or suggestion that the scholarship covers every expense. No logo or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-002",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a calm documentary-style photograph, wide 16:9. An adult African undergraduate student studies at a desk in a bright generic university library, using a laptop with a few academic books nearby. Frame the student in profile at medium distance, with soft shelves in the background. Natural window light, light wood and restrained navy tones. No identifiable university branding, legible text, scholarship certificate or suggestion that all costs are covered."
+    },
+    {
+      "opportunity_id": "TI-OPP-003",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a contemporary documentary-style photograph in a wide 16:9 landscape composition. Show a small team of young African adult innovators collaborating around a worktable in a neutral innovation studio. They are discussing and demonstrating a tangible prototype for a sustainability-related idea, with one person explaining the concept while others examine the prototype and a laptop. Use a medium-wide view so the people, teamwork and prototype are all clear. Soft natural daylight, authentic expressions, realistic hands and materials, natural green accents, deep blue and warm neutral colors. The prototype should remain generic rather than implying a specific technology or sector. Do not include official SDG symbols, invented statistics, brand marks, readable screen text or an award ceremony. No logo or headline."
+    },
+    {
+      "opportunity_id": "TI-OPP-003",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a polished semi-realistic editorial illustration in a 16:9 landscape composition. A small group of young African innovators reviews sketches, material samples and a simple generic prototype on a shared design table, refining a sustainability-related business idea. Use a slightly elevated viewpoint focused on the collaborative work. Soft studio daylight, sage green, sand and deep-blue accents. No official SDG icons, invented metrics, specific technology or award imagery."
+    },
+    {
+      "opportunity_id": "TI-OPP-004",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a realistic event photograph in a wide 16:9 landscape frame. A small team of young African adults is pitching a practical social or environmental innovation to a judging panel inside a modern innovation hub. The presenters stand beside a tangible prototype and explain how it addresses a real-world problem; a few judges listen attentively in the background. Keep the prototype and the interaction between team and panel as the visual focus. Use a balanced event-lighting setup, authentic expressions, believable body language, deep-blue and amber accents with natural warm tones. Show no more than four presenters. Keep the venue generic and unbranded, with no national flags, logos, readable presentation text, unsupported prize claims or implication that this is the actual final showcase. No logo or title text."
+    },
+    {
+      "opportunity_id": "TI-OPP-004",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a natural documentary photograph, 16:9 landscape. A small team of up to four young African adults prepares a project demonstration around a generic prototype and laptop in an innovation workshop. Focus on collaborative discussion and hands-on preparation, not a staged award moment. Medium-wide framing, believable tools, soft daylight and restrained blue/amber colors. No event logo, flags, invented prize or specific sector."
+    },
+    {
+      "opportunity_id": "TI-OPP-005",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a semi-realistic editorial 3D illustration in a wide 16:9 landscape composition. Show a small team of young developers in a modern digital workspace, gathered around a laptop while designing and testing an artificial-intelligence software prototype for an African challenge. Their attention is on the screen and on each other's ideas. Add subtle abstract data visualizations in the background to suggest AI and computing, without turning the scene into a science-fiction environment. Use a medium camera distance, clear human proportions, natural gestures, detailed but believable devices, soft cinematic lighting, a midnight-blue and cyan palette with restrained orange accents. Keep all data graphics abstract and non-readable. No humanoid robot, brand logo, invented statistics, readable text or suggestion that the challenge belongs to only one sector. No typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-005",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a polished technology editorial photograph, wide 16:9. A group of young African innovators discusses several possible AI applications around a large display filled with abstract, non-readable data forms. Keep visual cues broad and cross-sector rather than depicting a specific app, clinic or farm. Three-quarter camera angle, natural collaboration, balanced cool light, deep blue and cyan tones. No readable text, logo, invented figures or single-sector implication."
+    },
+    {
+      "opportunity_id": "TI-OPP-006",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a contemporary editorial illustration in a wide 16:9 landscape frame. A diverse group of African students, researchers and entrepreneurs is gathered around a large table in a bright collaborative workshop, imagining practical ideas for the continent's future. They exchange sketches, discuss concepts and arrange project notes together. Include a simple stylized silhouette of Africa as a visual reference on the table, with no national borders or political details. Use a slightly elevated camera angle so the group and their shared work are easy to read. Warm human expressions, clean illustrative forms, diffuse daylight, natural greens, ochre and deep blue. Do not include flags, political map boundaries, organization logos, invented prizes or any wording that suggests full project submissions are already open. No legible text or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-006",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a creative documentary photograph in a 16:9 landscape frame. A diverse group of African participants collaborates around a large design board covered with blank cards, sketches and connecting lines, building a shared vision for future projects. Shoot from a side angle with the board in the foreground and the group around it. Warm natural light, muted ochre, green and navy. No detailed political map, legible text, flags or organization logo."
+    },
+    {
+      "opportunity_id": "TI-OPP-007",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a realistic industrial editorial photograph in a wide 16:9 frame. A small team of young African engineers tests a generic modular technical prototype on a workbench inside a clean, safe engineering workshop. Do not specify a refinery, oil platform or particular energy technology. Show careful collaboration, believable tools, steel-grey surfaces, deep-blue details and a restrained safety-orange accent. No company branding, dangerous procedure, readable label or invented product."
+    },
+    {
+      "opportunity_id": "TI-OPP-007",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a clean 3D editorial illustration in a 16:9 landscape composition. A team of young African engineers reviews a generic conceptual model linking energy infrastructure, storage and logistics. Keep the model abstract and modular, not a recognizable real facility or specific commercial process. Three-quarter view, team around the model, precise understated materials, steel-blue and muted orange palette. No brand, readable labels, dangerous activity or invented technical figures."
+    },
+    {
+      "opportunity_id": "TI-OPP-008",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a photorealistic technology editorial photograph in a wide 16:9 landscape frame. A young engineering intern is working at a computer workstation inside a modern aerospace laboratory, carefully analyzing technical data. A small satellite model is visible in the background, clearly suggesting space engineering without becoming a dramatic space scene. Frame the intern in a medium shot, with the workstation in view and the satellite model recognizable over one shoulder. Use realistic screen reflections, precise but generic laboratory equipment, cool balanced lighting, midnight-blue, white and brushed-metal tones. Keep the workplace unbranded. Do not show an astronaut, rocket launch, company logo, readable screen text or remote-work setup. No logo or title."
+    },
+    {
+      "opportunity_id": "TI-OPP-008",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a refined semi-realistic editorial illustration, wide 16:9. Two young adult engineering interns collaborate over a small generic electronic module while examining abstract satellite-data visualizations on a nearby monitor. Focus on the component and their technical discussion, not on a real spacecraft. Clean laboratory setting, controlled highlights, deep navy, silver and white. No company logo, readable interface, astronaut or rocket launch."
+    },
+    {
+      "opportunity_id": "TI-OPP-009",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a natural documentary photograph in a wide 16:9 landscape frame. Show one adult developer working at a personal desk during a virtual 72-hour AI hackathon, building a software prototype on a laptop. A single small video-call window on a secondary monitor can suggest remote collaboration, but keep one coherent workspace rather than a grid or collage. Medium-wide framing, practical desk lighting, blue and cyan accents. Screens must be unreadable; no event logo, dates or invented prize."
+    },
+    {
+      "opportunity_id": "TI-OPP-009",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a polished digital editorial illustration in a wide 16:9 composition. Two adult developers work together at one desk to assemble a software demo while a third teammate appears in a single secondary video-call screen. Keep the scene grounded in one real workspace, with a clear visual hierarchy and no multi-window collage. Cool monitor glow, soft ambient lighting, deep blue, violet and cyan. No legible code, event branding, prize symbols or title text."
+    },
+    {
+      "opportunity_id": "TI-OPP-010",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a realistic editorial technology photograph in a wide 16:9 landscape frame. Show a multidisciplinary team of adults collaborating during an international AI and automation hackathon. They are designing and demonstrating a software automation prototype around a laptop, while a larger screen behind them displays simple abstract workflow diagrams. Capture active discussion and practical teamwork, with the people and software demonstration as the clear focus. Use a contemporary, unbranded workspace, believable devices, soft professional lighting, deep-blue and cyan tones with restrained luminous accents. Keep the automation concept digital rather than depicting a physical robot. Do not show an Australian flag, event logo, readable interface text or any claim that all international participants are eligible for prizes. No title or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-010",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a clean 3D editorial illustration, wide 16:9. A small team prepares a software automation demo, with one person operating a laptop and others reviewing a sequence of process cards on the table. Visualize automation through connected digital workflow shapes rather than machinery or robots. Crisp studio lighting, deep navy, cyan and neutral grey. No readable text, flag, event logo, fabricated prize or physical robot."
+    },
+    {
+      "opportunity_id": "TI-OPP-011",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a natural documentary photograph in a wide 16:9 landscape composition. A small team of young adult developers is taking part in a practical AI hackathon, working together at laptops to build and test a software demonstration. A mentor stands beside the team and offers guidance while the participants discuss their ideas. Show a real learning moment rather than a staged award ceremony. Use a contemporary digital workshop, medium-wide framing, natural expressions, believable hands and devices, soft daylight and a blue-and-green color palette. Keep the screens abstract and non-readable. Do not show national flags, the Africoders logo, a specific official venue or a claim of unrestricted worldwide eligibility. No legible text or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-011",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a polished editorial digital illustration in a wide 16:9 frame. An adult developer participates in a remote practical coding workshop from a personal workstation, testing an AI demo on a laptop while following a virtual session. Use a profile view with the screen and workspace visible, soft blue-green lighting and a focused atmosphere. Keep the app and code abstract and unreadable. No event logo, national flag, readable text or award-stage imagery."
+    },
+    {
+      "opportunity_id": "TI-OPP-012",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a credible academic editorial photograph in a wide 16:9 landscape frame. Show an African researcher working on an artificial-intelligence or machine-learning manuscript in a generic university research room. The researcher reviews printed pages beside a laptop and discusses the work with a small group of peers. An abstract presentation screen may appear in the background, but the setting should feel like research collaboration rather than a confirmed conference stage. Use natural expressions, realistic printed pages and devices, soft daylight, deep-blue and white tones with warm wood accents. Do not show an acceptance medal, award, event logo, invented equations, readable fabricated results or a claim that the article has already been accepted. No title text."
+    },
+    {
+      "opportunity_id": "TI-OPP-012",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a thoughtful scientific editorial illustration in a 16:9 landscape composition. Two adult researchers exchange feedback on a printed machine-learning manuscript around a table, with a laptop and abstract charts nearby. Focus on peer discussion and careful review, not a conference stage. Clean academic environment, natural light, slate blue and warm wood. No readable fabricated equations, event logo, acceptance badge or award."
+    },
+    {
+      "opportunity_id": "TI-OPP-013",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a realistic documentary photograph in a wide 16:9 frame. An adult facilitator guides a small circle of participants through an interactive community conversation, with idea cards on a shared table. Emphasize equal participation and attentive listening rather than a lecture. Bright collaborative room, three-quarter camera angle, natural expressions and soft daylight. Do not assign a specific workshop topic, display event branding or include readable text."
+    },
+    {
+      "opportunity_id": "TI-OPP-013",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a contemporary editorial illustration, wide 16:9. A small group of adults gathers around a generic demonstration table in an open community-session space, asking questions and exchanging ideas with the presenter. Convey a participatory showcase rather than a formal lecture. Balanced group composition, bright natural light, clean forms and blue-green accents. No specific technology or topic, no event logo, legible signage or title text."
+    },
+    {
+      "opportunity_id": "TI-OPP-014",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a photorealistic technology editorial photograph in a wide 16:9 landscape frame. An African researcher is carefully documenting and organizing a dataset for the wider research community at a computer workstation. Show the researcher reviewing structured information on a laptop, with documentation sheets and subtle abstract data visualizations nearby. Use a close-medium composition with the person, computer and documentation all clearly visible. The environment is a neutral research laboratory or quiet technical workspace. Clean soft daylight, realistic devices and paper materials, precise and thoughtful atmosphere, blue and white tones with restrained green accents. Do not reveal personal data or legible private information, and do not imply a specific dataset subject or an open license. No organization logo, readable screen text or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-014",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a restrained 3D editorial illustration in a 16:9 landscape format. Two researchers review a dataset's abstract visualization, provenance sheet and structural notes around a workstation. The documents and display should look organized but contain no readable personal data. Three-quarter view, balanced cool light, navy, white and soft green. Do not imply the dataset is openly licensed or reveal a specific subject, logo or private information."
+    },
+    {
+      "opportunity_id": "TI-OPP-015",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a premium realistic event photograph in a wide 16:9 landscape composition. A small team of African startup founders is demonstrating an artificial-intelligence product to visitors at a contemporary technology exhibition. One founder operates a laptop or display while another explains the product to interested attendees. Place the founders and their working demonstration prominently in the foreground, with a few visitors softly visible behind them. Use realistic devices, natural professional interaction, balanced exhibition lighting and a deep-blue, cyan and neutral color palette. Keep the product interface generic and non-readable. Do not include sponsor marks, event logos, invented revenue figures or any indication that the startup has already been selected. No logo or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-015",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a natural documentary photograph in a wide 16:9 frame. Two adult African startup founders discuss their generic AI software product with a mentor around a laptop in a professional meeting space. Focus on feedback and product development rather than a funding announcement. Medium shot, natural light, deep-blue and warm wood palette. Keep the interface unreadable; no event logo, sponsor branding, invented financial figures or selection badge."
+    },
+    {
+      "opportunity_id": "TI-OPP-016",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a realistic professional conference photograph in a wide 16:9 landscape frame. A diverse audience of adult students, researchers and practitioners is attending a machine-learning conference in a contemporary university auditorium in Johannesburg. Show the scene from the rear or middle of the room, with audience members in the foreground and a speaker presenting an artificial-intelligence topic at the front beside a simple abstract display. Capture a genuine academic community atmosphere with balanced auditorium lighting, subtle stage illumination, deep-blue and restrained violet tones. Do not depict an identifiable public figure or specific speaker. Avoid university crests, event logos, readable programme text and any promise of travel funding. No title or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-016",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a documentary event photograph in a wide 16:9 frame. Adult students, researchers and practitioners exchange ideas in small groups during a break at a university machine-learning gathering. Use one coherent foyer scene with natural interactions, neutral badges without writing, soft daylight and subtle blue accents. Avoid identifiable speakers, event logos, readable signage or any suggestion that travel funding is guaranteed."
+    },
+    {
+      "opportunity_id": "TI-OPP-017",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a polished startup event photograph in a wide 16:9 landscape composition. An early-stage startup founder is presenting a company and product idea to a small panel of investors in a professional pitch room or entrepreneurial festival setting. The founder stands beside a simple display while the investors listen attentively. Frame the presenter in the foreground and keep the panel clearly visible, capturing a confident but realistic business-pitch moment. Use warm key lighting on the presenter, balanced room illumination, deep-blue and soft-charcoal tones with warm highlights. Keep the screen free of legible text. Do not include a SWEAT logo, currency symbols, invented investment amounts or any suggestion that the startup has already reached the finals. No headline or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-017",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a semi-realistic editorial illustration in a wide 16:9 frame. Two startup founders rehearse a pitch beside a laptop and a simple neutral presentation screen in a professional workspace. Show preparation and discussion around a generic product rather than a confirmed final-stage event. Dynamic but credible lighting, deep navy, soft grey and warm highlights. No logos, invented investment figures, readable business metrics or finalist badges."
+    },
+    {
+      "opportunity_id": "TI-OPP-018",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a respectful documentary event photograph in a wide 16:9 landscape frame. An African student or research team is demonstrating an assistive technology prototype at a university innovation showcase or technology exhibition. Show a practical accessibility device or tool on a demonstration table while team members explain how it works to a small group of interested visitors. Keep the prototype clearly visible in the foreground and capture a natural, inclusive interaction. Use soft bright exhibition lighting, realistic materials, blue and white tones with warm human colors. Do not invent the exact product or use disability as a stereotype; no person should appear merely as a prop. Keep the venue unbranded, with no event logo or legible labels. No text overlay."
+    },
+    {
+      "opportunity_id": "TI-OPP-018",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a respectful realistic editorial illustration in a 16:9 landscape frame. A small design team discusses a generic assistive technology prototype with an adult user who is testing it, all interacting as equal collaborators. Focus on the shared device and feedback process rather than a medical setting. Natural expressions, inclusive workspace, soft daylight and gentle blue-white palette. Do not invent a specific disability, device, logo or clinical context."
+    },
+    {
+      "opportunity_id": "TI-OPP-019",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a premium technology event photograph in a wide 16:9 frame. African space-sector startup founders pitch a project to a judging panel, with a generic space-technology hardware model on the table and a neutral presentation display behind them. Do not assume the product is a satellite or rocket. Cool exhibition lighting, precise metallic detail, midnight-blue and silver tones. No agency emblem, event logo, launch scene, readable slide or invented sponsor."
+    },
+    {
+      "opportunity_id": "TI-OPP-019",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a refined 3D editorial illustration in a wide 16:9 landscape frame. A small African space-tech startup team prepares a pitch deck beside a generic aerospace component model in a contemporary workspace. Show the laptop presentation as abstract unreadable slides and keep the hardware deliberately non-specific. Three-quarter view, careful product details, navy, silver and pale grey. No rocket launch, identifiable satellite, agency insignia, event logo or legible text."
+    },
+    {
+      "opportunity_id": "TI-OPP-020",
+      "variant_id": 1,
+      "z_image_turbo_prompt": "Create a high-end realistic editorial event photograph in a wide 16:9 frame. A team of African startup founders demonstrates an existing but visually generic technology product to business visitors at a large innovation exhibition. Keep the product and professional interaction in focus without assigning a sector, device type or company identity. Bright balanced exhibition lighting, natural skin tones, deep-blue and white palette. No VivaTech, RFI or France 24 logos, invented metrics, readable signs or finalist claims."
+    },
+    {
+      "opportunity_id": "TI-OPP-020",
+      "variant_id": 2,
+      "z_image_turbo_prompt": "Create a premium documentary photograph in a wide 16:9 composition. A small team of African founders explains the value of a generic technology product to an investor across a meeting table. Keep the product abstract and unbranded, without assigning it to health, agriculture, finance or another sector. Medium-wide framing, natural professional interaction, deep-blue and warm wood tones. No company logo, media branding, invented funding figures, sales metrics or finalist badge."
+    }
+  ],
+  "updated_at": "2026-12-28"
+}
