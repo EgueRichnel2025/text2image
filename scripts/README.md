@@ -9,3 +9,5 @@
 All repository-side scripts resolve the project root relative to their own file path. They do not depend on the previous /home/richnel/Text2Image location.
 
 The planner pipeline and Z-Image-Turbo generation both require a supported CUDA GPU for real model inference. Unit tests use a fake planner and do not download weights.
+
+- notebooks/create_kaggle_inference_notebook_v0_1.py: deterministically generate the private Kaggle GPU smoke-test notebook and metadata.
