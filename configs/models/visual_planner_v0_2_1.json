@@ -1,0 +1,44 @@
+{
+  "name": "text2image-visual-planner",
+  "version": "0.2.1",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "adapter_path": "models/visual_planner/v0.2.1/adapter",
+  "method": "QLoRA NF4 4-bit + PEFT LoRA",
+  "quantization": {
+    "load_in_4bit": true,
+    "quant_type": "nf4",
+    "double_quant": true
+  },
+  "compute_dtype": "torch.bfloat16",
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj", "k_proj", "v_proj", "o_proj",
+      "gate_proj", "up_proj", "down_proj"
+    ]
+  },
+  "training": {
+    "dataset_version": "0.2.1-candidate",
+    "examples": 40,
+    "source_groups": 20,
+    "train_examples": 32,
+    "validation_examples": 4,
+    "internal_dev_examples": 4,
+    "epochs_requested": 8,
+    "epochs_completed": 8,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "learning_rate": 0.0001,
+    "seed": 20261228,
+    "max_length": 2048,
+    "best_validation_loss": 1.345904678106308,
+    "best_epoch": 7
+  },
+  "limitations": [
+    "The internal diagnostic contains only four examples and overlaps with prompt-development sources.",
+    "The corpus is too small to establish generalization.",
+    "JSON format compliance is not factual accuracy."
+  ]
+}
