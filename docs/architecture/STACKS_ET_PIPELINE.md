@@ -32,19 +32,25 @@ Un bon résultat structurel ne signifie pas qu'une sortie est factuellement corr
 Fiche EventLink
      |
      v
-Données sources et normalisation
+Normalisation et construction d'une entrée planner
      |
      v
 Qwen3-1.7B + adaptateur QLoRA
      |
      v
-Brief structuré et prompt image
+Sortie brute + brief structuré (JSON)
      |
      v
-Contrôles de schéma et revue factuelle
+Validation structurelle
      |
      v
-Z-Image-Turbo
+Revue factuelle humaine obligatoire
+     |
+     v
+Prompt Z-Image-Turbo sauvegardé
+     |
+     v
+CLI Z-Image-Turbo (GPU) — étape séparée
      |
      v
 Compositing déterministe (si nécessaire)
@@ -60,15 +66,18 @@ Compositing déterministe (si nécessaire)
 | Données et scripts de préparation | Présents |
 | Entraînement QLoRA v0.2.1 | Exécuté ; adaptateur sauvegardé |
 | Contrat JSON du planner | Implémenté dans src/ |
-| Inférence du planner comme API de package | À consolider ; notebooks disponibles |
-| Génération Z-Image-Turbo | Script CLI disponible |
+| Inférence du planner comme API de package | Implémentée ; CUDA requis |
+| Ingestion et normalisation d'une fiche source | Implémentées dans pipeline/source.py |
+| Orchestration source -> planner -> plan validé -> prompt | Première tranche implémentée et testée |
+| Génération Z-Image-Turbo | Script CLI disponible ; non encore appelé par l'orchestrateur |
 | Compositing déterministe | Prototypes disponibles |
-| Évaluation factuelle indépendante | Protocole et références présents ; revue manuelle à réaliser |
-| Orchestration end-to-end | À intégrer |
+| Évaluation factuelle indépendante | Protocole et références présents ; revue humaine à réaliser |
+| Orchestration complète et contrôle qualité visuel | À intégrer |
 
 ## 4. Règles non négociables
 - L'adaptateur QLoRA ne génère pas les pixels.
 - Z-Image-Turbo ne décide pas des faits de l'opportunité.
 - Les entrées du modèle et les références évaluateur ne sont jamais mélangées.
+- Le statut ready_for_factual_review atteste uniquement la conformité structurelle ; il ne signifie pas que la fiche ou l'image a été approuvée.
 - Le style cible du pilote est « illustration éditoriale 3D semi-réaliste », sauf décision documentée contraire.
 - Les images sont au format 16:9.

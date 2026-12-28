@@ -143,3 +143,17 @@ Ne jamais joindre reviewer_reference à un notebook d’entraînement ou d’inf
 ## Licence et droits
 
 Aucune licence de redistribution n’est déclarée pour ce dépôt ou ses datasets. Les images et contenus sources doivent être utilisés selon leurs droits respectifs. Le modèle de base et les modèles téléchargés conservent leurs propres conditions d’utilisation.
+
+## Premier pipeline exécutable
+
+La première tranche d'orchestration est disponible :
+
+```bash
+python scripts/pipeline/plan_opportunity.py --opportunity-id TI-OPP-001
+```
+
+Elle charge la fiche EventLink, construit l'entrée contextualisée du planner Qwen3, sauvegarde sa sortie brute, valide le contrat JSON et produit un fichier `z_image_prompts.json` directement consommable par le CLI Z-Image-Turbo.
+
+Chaque exécution est conservée dans `outputs/pipeline/<OPPORTUNITY_ID>/<RUN_ID>/`. Le statut `ready_for_factual_review` ne vaut pas approbation factuelle : une revue humaine de la sortie reste obligatoire avant la génération d'image.
+
+Guide détaillé : [docs/workflows/PIPELINE_EVENTLINK_V0.1.md](docs/workflows/PIPELINE_EVENTLINK_V0.1.md).
