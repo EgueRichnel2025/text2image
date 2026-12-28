@@ -1,0 +1,26 @@
+{
+  "project": "Text2Image",
+  "use_case": "EventLink opportunity visual",
+  "language": {
+    "visual_brief": "fr",
+    "image_generation_prompt": "en"
+  },
+  "visual_style": "illustration éditoriale 3D semi-réaliste",
+  "aspect_ratio": "16:9",
+  "stages": [
+    "source_ingestion",
+    "visual_planning",
+    "plan_validation",
+    "prompt_preparation",
+    "image_generation",
+    "optional_deterministic_compositing",
+    "evaluation"
+  ],
+  "facts_policy": {
+    "invent_products": false,
+    "invent_locations": false,
+    "invent_people": false,
+    "invent_awards": false,
+    "convert_uncertainty_to_fact": false
+  }
+}
