@@ -44,7 +44,8 @@ LANGUES : les champs visual_brief sont en français. generation_prompt est uniqu
 
 FORMAT : réponds uniquement par un objet JSON valide, sans Markdown ni commentaire. Clés racines exactes : visual_brief, generation_prompt, rendering_constraints. visual_brief contient les 13 champs cités ; rendering_constraints les 4 champs cités. Vérifie les types avant de répondre."""
 
-ACTIVE_SYSTEM_PROMPT = SYSTEM_PROMPT_V0_3_1
+ACTIVE_SYSTEM_PROMPT_VERSION = "original_v0.2"
+ACTIVE_SYSTEM_PROMPT = SYSTEM_PROMPT_V0_2
 
 PROMPT_VERSIONS = {
     "original_v0.2": SYSTEM_PROMPT_V0_2,
