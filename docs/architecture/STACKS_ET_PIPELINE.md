@@ -66,9 +66,10 @@ Compositing déterministe (si nécessaire)
 | Données et scripts de préparation | Présents |
 | Entraînement QLoRA v0.2.1 | Exécuté ; adaptateur sauvegardé |
 | Contrat JSON du planner | Implémenté dans src/ |
+| Validation sémantique déterministe | Implémentée ; erreurs bloquantes et avertissements tracés |
 | Inférence du planner comme API de package | Implémentée ; CUDA requis |
 | Ingestion et normalisation d'une fiche source | Implémentées dans pipeline/source.py |
-| Orchestration source -> planner -> plan validé -> prompt | Première tranche implémentée et testée |
+| Orchestration source -> planner -> plan structurellement et sémantiquement contrôlé -> prompt | Implémentée et testée avec faux planner |
 | Génération Z-Image-Turbo | Script CLI disponible ; non encore appelé par l'orchestrateur |
 | Compositing déterministe | Prototypes disponibles |
 | Évaluation factuelle indépendante | Protocole et références présents ; revue humaine à réaliser |
@@ -78,6 +79,7 @@ Compositing déterministe (si nécessaire)
 - L'adaptateur QLoRA ne génère pas les pixels.
 - Z-Image-Turbo ne décide pas des faits de l'opportunité.
 - Les entrées du modèle et les références évaluateur ne sont jamais mélangées.
-- Le statut ready_for_factual_review atteste uniquement la conformité structurelle ; il ne signifie pas que la fiche ou l'image a été approuvée.
+- Le statut ready_for_factual_review atteste la conformité structurelle et l'absence d'erreur sémantique bloquante ; il ne signifie pas que les faits ou l'image ont été approuvés.
+- La validation sémantique reste heuristique, limitée à des contradictions détectables par règles et ne remplace pas la revue factuelle humaine.
 - Le style cible du pilote est « illustration éditoriale 3D semi-réaliste », sauf décision documentée contraire.
 - Les images sont au format 16:9.

@@ -29,8 +29,9 @@ Pour chaque fiche, le pipeline sauvegarde :
 - source.json ;
 - planner_input.txt ;
 - planner_output_raw.txt ;
-- visual_plan.json si le contrat JSON est respecté ;
-- generation_prompt.txt et z_image_prompts.json si le contrat est respecté ;
+- visual_plan_candidate.json après validation structurelle ;
+- semantic_validation.json avec les erreurs et avertissements détectés ;
+- visual_plan.json, generation_prompt.txt et z_image_prompts.json uniquement si aucune erreur sémantique bloquante n'est détectée ;
 - manifest.json avec les états des étapes.
 
 Le résumé du run est écrit dans run_summary.json. Les fichiers sont disponibles dans les sorties du notebook Kaggle, sous /kaggle/working/text2image_gpu_smoke_v0_1/.
@@ -47,12 +48,17 @@ kaggle kernels output richnelegue/text2image-visual-planner-gpu-inference-v0-1 -
 
 ## Interprétation
 
-- ready_for_factual_review signifie seulement que la sortie respecte le contrat structurel ;
-- blocked signifie que la sortie brute n'a pas passé la validation ;
-- runtime_error signale une erreur d'exécution à diagnostiquer.
+Le premier smoke test du 28 décembre 2026 a cloné le commit `0fcd1b28` : il exécutait la validation structurelle, mais pas encore la nouvelle validation sémantique du pipeline `0.2.0`.
+
+Pour toute exécution ultérieure, le notebook clone `main` au démarrage et récupère donc le pipeline à jour après sa publication :
+
+- `ready_for_factual_review` signifie que le contrat structurel est respecté et qu'aucune erreur sémantique bloquante n'a été détectée ; des avertissements peuvent rester présents ;
+- `blocked_semantic_validation` signifie qu'une contradiction sémantique détectée empêche l'export du prompt ;
+- `blocked` dans le résumé du notebook signale une erreur du pipeline ; consulter `manifest.json` pour le statut précis ;
+- `runtime_error` signale une erreur d'exécution à diagnostiquer.
 
 Aucun statut n'est un certificat de fidélité factuelle. Relire les sources, les briefs et les prompts avant tout rendu Z-Image-Turbo.
 
 ## Limites
 
-Le pipeline Python orchestre la source, le planner et la validation structurelle. Le rendu Z-Image-Turbo reste une étape séparée ; il sera lancé après l'examen des briefs.
+Le pipeline Python orchestre la source, le planner, les validations structurelle et sémantique. Cette dernière reste heuristique. Le rendu Z-Image-Turbo reste une étape séparée ; il sera lancé après l'examen factuel des briefs.

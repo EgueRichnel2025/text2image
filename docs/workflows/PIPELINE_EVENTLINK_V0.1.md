@@ -2,15 +2,16 @@
 
 ## Périmètre de cette version
 
-La version 0.1 orchestre les étapes suivantes :
+La version 0.2.0 de cette première tranche orchestre les étapes suivantes :
 
 1. chargement d'une fiche du dataset EventLink ;
 2. normalisation et construction d'une entrée contextualisée ;
 3. inférence du visual planner Qwen3 + adaptateur QLoRA ;
 4. validation structurelle du JSON ;
-5. sauvegarde du brief et du prompt Z-Image-Turbo.
+5. validation sémantique déterministe des contradictions à haut niveau de confiance ;
+6. sauvegarde du candidat, du brief, du rapport de validation et du prompt Z-Image-Turbo si aucun blocage n'est détecté.
 
-La fidélité factuelle n'est pas certifiée automatiquement. Une revue humaine reste obligatoire avant la génération de l'image. Le compositing et l'évaluation visuelle ne sont pas encore orchestrés.
+La validation sémantique détecte notamment les attributs de genre non sourcés, les conflits de logos, les contradictions personne seule/groupe et certaines incohérences d'éclairage. Elle s'appuie sur des règles lexicales, pas sur une compréhension exhaustive de la scène. La fidélité factuelle n'est pas certifiée automatiquement. Une revue humaine reste obligatoire avant la génération de l'image. Le compositing et l'évaluation visuelle ne sont pas encore orchestrés.
 
 ## Prérequis
 
@@ -46,13 +47,15 @@ outputs/pipeline/<OPPORTUNITY_ID>/<RUN_ID>/
 ├── source.json
 ├── planner_input.txt
 ├── planner_output_raw.txt
-├── visual_plan.json
-├── generation_prompt.txt
-├── z_image_prompts.json
+├── visual_plan_candidate.json
+├── semantic_validation.json
+├── visual_plan.json              # présent si aucune erreur sémantique bloquante
+├── generation_prompt.txt         # présent si aucune erreur sémantique bloquante
+├── z_image_prompts.json           # présent si aucune erreur sémantique bloquante
 └── manifest.json
 ```
 
-Les fichiers bruts sont conservés même si la sortie du modèle ne respecte pas le contrat. Un dossier existant n'est jamais écrasé.
+La sortie brute du modèle et le manifeste sont conservés même si la validation structurelle échoue. Si le contrat JSON passe, `visual_plan_candidate.json` est sauvegardé avant la validation sémantique. En cas d'erreur sémantique, ce candidat et `semantic_validation.json` restent disponibles, le manifeste porte le statut `blocked_semantic_validation` et aucun prompt Z-Image n'est exporté. Les avertissements ne bloquent pas l'export : ils sont enregistrés avec le statut de validation `passed_with_warnings`. Un dossier existant n'est jamais écrasé.
 
 ## Étape 2 — Revue factuelle obligatoire
 
@@ -67,7 +70,7 @@ Vérifier notamment :
 - que les incertitudes sont visibles dans `uncertainties` ;
 - que la scène représente le type réel d'opportunité, sans scène passe-partout.
 
-Le statut `ready_for_factual_review` signifie uniquement que la sortie respecte le schéma JSON. Il ne signifie pas que les faits ont été vérifiés.
+Le statut `ready_for_factual_review` signifie que la sortie respecte le schéma JSON et qu'aucune erreur sémantique bloquante n'a été détectée. Des avertissements peuvent rester présents dans `semantic_validation.json`. Ce statut ne signifie pas que les faits ont été vérifiés ni que l'image est approuvée.
 
 ## Étape 3 — Générer l'image après approbation
 
@@ -84,6 +87,7 @@ Cette étape requiert elle aussi un GPU CUDA adapté. Elle sauvegarde une image 
 
 ## Limites connues
 
+- la validation sémantique est heuristique et ne détecte qu'un sous-ensemble des contradictions possibles ;
 - aucune vérification factuelle automatique n'est présentée comme acquise ;
 - aucun appel direct à Z-Image-Turbo n'est encore intégré dans l'orchestrateur Python ;
 - aucun compositing ou contrôle qualité visuel automatique n'est encore déclenché ;
