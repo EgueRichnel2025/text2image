@@ -67,8 +67,8 @@ def record_factual_review(
         raise FactualReviewError("decision_must_be_approved_or_rejected")
     if not isinstance(reviewer, str) or not reviewer.strip():
         raise FactualReviewError("reviewer_must_be_nonempty")
-    if not isinstance(notes, str):
-        raise FactualReviewError("notes_must_be_string")
+    if not isinstance(notes, str) or not notes.strip():
+        raise FactualReviewError("notes_must_be_nonempty_string")
 
     directory = Path(artifact_dir).expanduser().resolve()
     manifest_path = directory / "manifest.json"
@@ -90,8 +90,10 @@ def record_factual_review(
         raise FactualReviewError("opportunity_id_does_not_match_pipeline_manifest")
 
     evidence = evidence_references or []
-    if not isinstance(evidence, list) or not all(isinstance(item, str) and item.strip() for item in evidence):
-        raise FactualReviewError("evidence_references_must_be_nonempty_strings")
+    if not isinstance(evidence, list) or not evidence or not all(
+        isinstance(item, str) and item.strip() for item in evidence
+    ):
+        raise FactualReviewError("at_least_one_evidence_reference_is_required")
 
     review = {
         "schema_version": "1.0",

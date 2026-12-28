@@ -100,12 +100,30 @@ class FactualReviewTests(unittest.TestCase):
         self.assertEqual(manifest["status"], "ready_for_image_generation")
         self.assertEqual(manifest["stages"]["factual_review"], "approved")
 
+    def test_approval_requires_notes_and_source_evidence(self):
+        with self.assertRaisesRegex(FactualReviewError, "notes_must_be_nonempty_string"):
+            record_factual_review(
+                self.artifact_dir,
+                decision="approved",
+                reviewer="Reviewer QA",
+                evidence_references=["https://example.org/call"],
+            )
+        with self.assertRaisesRegex(FactualReviewError, "at_least_one_evidence_reference_is_required"):
+            record_factual_review(
+                self.artifact_dir,
+                decision="approved",
+                reviewer="Reviewer QA",
+                notes="Reviewed the source.",
+            )
+
+
     def test_changed_prompt_invalidates_approval(self):
         record_factual_review(
             self.artifact_dir,
             decision="approved",
             reviewer="Reviewer QA",
             notes="Checked source and plan.",
+            evidence_references=["https://example.org/call"],
         )
         prompt_path = self.artifact_dir / "generation_prompt.txt"
         prompt_path.write_text(prompt_path.read_text() + " Add a red car.\n")
@@ -118,6 +136,7 @@ class FactualReviewTests(unittest.TestCase):
             decision="rejected",
             reviewer="Reviewer QA",
             notes="The visual claims do not match the source.",
+            evidence_references=["https://example.org/call"],
         )
         manifest = json.loads((self.artifact_dir / "manifest.json").read_text())
         self.assertEqual(manifest["status"], "rejected_factual_review")
@@ -134,6 +153,8 @@ class FactualReviewTests(unittest.TestCase):
                 self.artifact_dir,
                 decision="approved",
                 reviewer="Reviewer QA",
+                notes="Attempt to approve a blocked plan.",
+                evidence_references=["https://example.org/call"],
             )
 
     def test_second_review_record_cannot_overwrite_first(self):
@@ -141,12 +162,16 @@ class FactualReviewTests(unittest.TestCase):
             self.artifact_dir,
             decision="approved",
             reviewer="Reviewer QA",
+            notes="Checked source and plan.",
+            evidence_references=["https://example.org/call"],
         )
         with self.assertRaisesRegex(FactualReviewError, "already_recorded"):
             record_factual_review(
                 self.artifact_dir,
                 decision="rejected",
                 reviewer="Reviewer QA",
+                notes="Attempt to overwrite an immutable review.",
+                evidence_references=["https://example.org/call"],
             )
 
 
@@ -199,6 +224,53 @@ class ApprovedImageGenerationCliTests(unittest.TestCase):
             self.assertEqual(manifest["status"], "image_generated")
             self.assertEqual(manifest["stages"]["image_generation"], "completed")
             self.assertEqual(len(manifest["image_generation"]["images"]), 1)
+
+
+    def test_existing_image_from_different_approval_cannot_be_reused(self):
+        script_path = Path(__file__).resolve().parents[1] / "scripts/generation/generate_zimage_turbo.py"
+        spec = importlib.util.spec_from_file_location("text2image_zimage_cli_reuse_test", script_path)
+        module = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as tmp:
+            output_dir = Path(tmp)
+            image_path = output_dir / "TI-OPP-999.png"
+            metadata_path = image_path.with_suffix(".json")
+            image_path.write_bytes(b"previous-png")
+            metadata_path.write_text(
+                json.dumps({"opportunity_id": "TI-OPP-999", "factual_review_sha256": "old-approval"}),
+                encoding="utf-8",
+            )
+            args = SimpleNamespace(
+                output_dir=output_dir,
+                seed=None,
+                opportunity_id="TI-OPP-999",
+                factual_review_sha256="new-approval",
+                overwrite=False,
+            )
+            with self.assertRaisesRegex(FileExistsError, "different review context"):
+                module.generate_one(
+                    torch=None,
+                    pipe=None,
+                    dtype_name="unused",
+                    entry={"opportunity_id": "TI-OPP-999", "z_image_turbo_prompt": "A verified prompt"},
+                    args=args,
+                )
+
+    def test_unapproved_generation_requires_explicit_research_mode(self):
+        script_path = Path(__file__).resolve().parents[1] / "scripts/generation/generate_zimage_turbo.py"
+        spec = importlib.util.spec_from_file_location("text2image_zimage_cli_parse_test", script_path)
+        module = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(module)
+        with patch.object(sys, "argv", ["generate_zimage_turbo.py", "--opportunity-id", "TI-OPP-001"]):
+            with self.assertRaises(SystemExit) as raised:
+                module.parse_args()
+        self.assertEqual(raised.exception.code, 2)
+        with patch.object(sys, "argv", ["generate_zimage_turbo.py", "--opportunity-id", "TI-OPP-001", "--research-mode"]):
+            args = module.parse_args()
+        self.assertTrue(args.research_mode)
+        self.assertEqual(args.opportunity_id, "TI-OPP-001")
 
 
 

@@ -44,6 +44,11 @@ def parse_args() -> argparse.Namespace:
         help="Generate only from a pipeline artifact with a valid factual approval record.",
     )
     parser.add_argument(
+        "--research-mode",
+        action="store_true",
+        help="Explicitly opt into unapproved research/baseline prompt generation.",
+    )
+    parser.add_argument(
         "--prompts",
         type=Path,
         help="Prompt JSON for research/baseline mode. Approved-artifact mode uses its bound prompt.",
@@ -58,7 +63,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, help="Override the deterministic opportunity seed (single item only).")
     parser.add_argument("--revision", help="Optional Hugging Face model revision/commit to pin.")
     parser.add_argument("--overwrite", action="store_true", help="Regenerate images that already exist.")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.approved_artifact_dir is not None and args.research_mode:
+        parser.error("--research-mode cannot be combined with --approved-artifact-dir.")
+    if args.approved_artifact_dir is None and not args.research_mode:
+        parser.error("Use --approved-artifact-dir for approved production renders, or explicitly pass --research-mode for experiments.")
+    return args
 
 
 def load_entries(path: Path) -> list[dict[str, Any]]:
@@ -123,8 +133,16 @@ def generate_one(
 
     if output_path.exists() and not args.overwrite:
         if metadata_path.exists():
-            print(f"{opportunity_id}: already generated; reusing {output_path}")
-            return json.loads(metadata_path.read_text(encoding="utf-8"))
+            existing_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            expected_review = getattr(args, "factual_review_sha256", None)
+            recorded_review = existing_metadata.get("factual_review_sha256")
+            if expected_review != recorded_review:
+                raise FileExistsError(
+                    f"{output_path} was generated under a different review context; "
+                    "use --overwrite to regenerate under the current approval."
+                )
+            print(f"{opportunity_id}: already generated under the same review; reusing {output_path}")
+            return existing_metadata
         raise FileExistsError(
             f"{output_path} exists without metadata. Use --overwrite to regenerate safely."
         )
