@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import gc
+import hashlib
 import json
 import platform
 import sys
@@ -17,6 +18,10 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from text2image.pipeline.review import validate_factual_approval  # noqa: E402
+
 MODEL_ID = "Tongyi-MAI/Z-Image-Turbo"
 DEFAULT_PROMPTS = REPO_ROOT / "data/benchmark/prompts_pilot_v0.3.json"
 DEFAULT_OUTPUT = REPO_ROOT / "outputs/generated/z_image_turbo_v0.3"
@@ -28,13 +33,26 @@ DEFAULT_GUIDANCE = 0.0
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate one or all Text2Image pilot visuals with Z-Image-Turbo."
+        description="Generate Text2Image visuals with Z-Image-Turbo."
     )
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--opportunity-id", help="Generate one opportunity, e.g. TI-OPP-001.")
-    group.add_argument("--all", action="store_true", help="Generate all 20 pilot opportunities.")
-    parser.add_argument("--prompts", type=Path, default=DEFAULT_PROMPTS)
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    group.add_argument("--opportunity-id", help="Generate one research/baseline prompt.")
+    group.add_argument("--all", action="store_true", help="Generate all prompts in a benchmark file.")
+    group.add_argument(
+        "--approved-artifact-dir",
+        type=Path,
+        help="Generate only from a pipeline artifact with a valid factual approval record.",
+    )
+    parser.add_argument(
+        "--prompts",
+        type=Path,
+        help="Prompt JSON for research/baseline mode. Approved-artifact mode uses its bound prompt.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help="Output folder. Approved-artifact mode defaults to <artifact-dir>/images.",
+    )
     parser.add_argument("--width", type=int, default=DEFAULT_WIDTH)
     parser.add_argument("--height", type=int, default=DEFAULT_HEIGHT)
     parser.add_argument("--seed", type=int, help="Override the deterministic opportunity seed (single item only).")
@@ -151,6 +169,7 @@ def generate_one(
         "prompt": prompt,
         "output_path": str(output_path),
         "logo_composited": False,
+        "factual_review_sha256": getattr(args, "factual_review_sha256", None),
     }
     metadata_path.write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -171,15 +190,47 @@ def main() -> int:
     if args.width % 16 or args.height % 16:
         raise ValueError("Use dimensions divisible by 16; the default 1024x576 is 16:9.")
 
-    entries = load_entries(args.prompts)
-    if args.all:
-        selected = entries
-        if args.seed is not None:
-            raise ValueError("--seed override is only supported with --opportunity-id.")
+    approved_artifact_dir: Path | None = None
+    approval_record: dict[str, Any] | None = None
+    if args.approved_artifact_dir is not None:
+        approved_artifact_dir = args.approved_artifact_dir.expanduser().resolve()
+        if args.prompts is not None:
+            raise ValueError("Approved-artifact mode uses its bound z_image_prompts.json; do not pass --prompts.")
+        approval_record = validate_factual_approval(approved_artifact_dir)
+        manifest = json.loads((approved_artifact_dir / "manifest.json").read_text(encoding="utf-8"))
+        opportunity_id = manifest.get("opportunity_id")
+        if not isinstance(opportunity_id, str) or not opportunity_id:
+            raise ValueError("Approved artifact manifest has no opportunity_id.")
+        prompt_path = approved_artifact_dir / "z_image_prompts.json"
+        entries = load_entries(prompt_path)
+        selected = [entry for entry in entries if entry["opportunity_id"] == opportunity_id]
+        if len(entries) != 1 or len(selected) != 1:
+            raise ValueError("Approved artifact must contain exactly one prompt matching its opportunity_id.")
+        args.opportunity_id = opportunity_id
+        args.prompts = prompt_path
+        args.output_dir = args.output_dir or (approved_artifact_dir / "images")
+        approval_sha = manifest.get("factual_review_record", {}).get("sha256")
+        if not approval_sha:
+            raise ValueError("Approved artifact manifest does not bind its factual review record.")
+        args.factual_review_sha256 = approval_sha
+        selected_entries = selected
+        print(f"Factual approval verified for {opportunity_id} by {approval_record['reviewer']}.")
     else:
-        selected = [e for e in entries if e["opportunity_id"] == args.opportunity_id]
-        if not selected:
-            raise KeyError(f"Opportunity not found in prompt file: {args.opportunity_id}")
+        args.prompts = args.prompts or DEFAULT_PROMPTS
+        args.output_dir = args.output_dir or DEFAULT_OUTPUT
+        entries = load_entries(args.prompts)
+        if args.all:
+            selected_entries = entries
+            if args.seed is not None:
+                raise ValueError("--seed override is only supported with --opportunity-id.")
+        else:
+            selected_entries = [e for e in entries if e["opportunity_id"] == args.opportunity_id]
+            if not selected_entries:
+                raise KeyError(f"Opportunity not found in prompt file: {args.opportunity_id}")
+        print(
+            "WARNING: research/baseline mode; this run is not bound to a factual-review approval. "
+            "Do not use it to publish EventLink opportunity imagery."
+        )
 
     import torch
 
@@ -187,7 +238,7 @@ def main() -> int:
     try:
         records = [
             generate_one(torch=torch, pipe=pipe, dtype_name=dtype_name, entry=e, args=args)
-            for e in selected
+            for e in selected_entries
         ]
     finally:
         del pipe
@@ -212,6 +263,33 @@ def main() -> int:
         json.dumps(list(by_id.values()), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+    if approved_artifact_dir is not None:
+        manifest_path = approved_artifact_dir / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        image_records = []
+        for record in records:
+            image_path = Path(record["output_path"]).resolve()
+            metadata_path = image_path.with_suffix(".json")
+            image_records.append({
+                "path": str(image_path),
+                "sha256": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                "metadata_path": str(metadata_path),
+                "metadata_sha256": hashlib.sha256(metadata_path.read_bytes()).hexdigest(),
+            })
+        manifest["status"] = "image_generated"
+        manifest["stages"]["image_generation"] = "completed"
+        manifest["image_generation"] = {
+            "model_id": MODEL_ID,
+            "approval_sha256": args.factual_review_sha256,
+            "output_dir": str(args.output_dir.resolve()),
+            "images": image_records,
+        }
+        manifest_path.write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
     print(f"Completed {len(records)} generation(s). Summary: {summary_path}")
     return 0
 
