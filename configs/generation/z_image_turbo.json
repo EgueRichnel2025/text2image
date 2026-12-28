@@ -1,0 +1,12 @@
+{
+  "model_id": "Tongyi-MAI/Z-Image-Turbo",
+  "width": 1024,
+  "height": 576,
+  "aspect_ratio": "16:9",
+  "num_inference_steps": 9,
+  "effective_dit_forward_passes": 8,
+  "guidance_scale": 0.0,
+  "logo_composited": false,
+  "default_prompt_file": "data/benchmark/prompts_pilot_v0.3.json",
+  "output_directory": "outputs/generated/z_image_turbo_v0.3"
+}
