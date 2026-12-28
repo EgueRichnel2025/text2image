@@ -1,0 +1,709 @@
+[
+  {
+    "opportunity_id": "TI-OPP-001",
+    "main_subject": "Étudiant africain préparant une candidature à une bourse d'études",
+    "scene": "Un étudiant consulte des documents académiques et un ordinateur portable dans un espace d'étude lumineux.",
+    "actors_and_objects": [
+      "étudiant",
+      "ordinateur portable",
+      "livres et documents"
+    ],
+    "action": "préparer un dossier de candidature",
+    "environment": "bibliothèque ou espace d'étude contemporain, sans institution identifiable",
+    "composition": "plan moyen, étudiant placé sur le tiers droit, documents visibles au premier plan, profondeur douce",
+    "visual_style": "photographie éditoriale réaliste",
+    "mood_and_lighting": "ambition, concentration, espoir",
+    "color_palette": "tons naturels, bleu profond et accents chauds discrets",
+    "must_include": [
+      "étudiant en situation d'étude",
+      "documents de candidature",
+      "ordinateur portable"
+    ],
+    "must_avoid": [
+      "logo BID",
+      "drapeau ou bâtiment institutionnel inventé",
+      "texte lisible généré",
+      "diplôme déjà obtenu"
+    ],
+    "factual_basis": [
+      "bourses d'études 2027–2028",
+      "programmes de licence, formation technique, master, doctorat ou postdoctorat selon critères"
+    ],
+    "uncertainties": [
+      "aucun campus ou pays d'étude précis n'est imposé"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-002",
+    "main_subject": "Étudiante africaine poursuivant des études universitaires au Royaume-Uni",
+    "scene": "Une étudiante travaille avec un ordinateur et des ouvrages dans un espace universitaire moderne; une architecture de campus britannique reste discrète en arrière-plan.",
+    "actors_and_objects": [
+      "étudiante",
+      "ordinateur portable",
+      "livres",
+      "bâtiment universitaire générique"
+    ],
+    "action": "étudier et préparer son parcours universitaire",
+    "environment": "campus universitaire contemporain, sans reproduire un bâtiment réel",
+    "composition": "plan large paysage, sujet au centre-gauche, campus en arrière-plan",
+    "visual_style": "photographie éditoriale réaliste",
+    "mood_and_lighting": "réussite académique, confiance, ouverture",
+    "color_palette": "bleu, pierre claire et lumière naturelle",
+    "must_include": [
+      "étudiante africaine adulte",
+      "ambiance universitaire",
+      "matériel d'étude"
+    ],
+    "must_avoid": [
+      "logo University of Dundee",
+      "armoiries",
+      "montants ou textes dans l'image",
+      "affirmer que la bourse couvre tous les frais"
+    ],
+    "factual_basis": [
+      "bourse régionale pour étudiants africains admis en premier cycle à Dundee",
+      "bourse partielle"
+    ],
+    "uncertainties": [
+      "l'admission préalable est requise; aucun domaine d'étude précis n'est imposé"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-003",
+    "main_subject": "Jeunes innovateurs africains développant une solution liée aux objectifs de développement durable",
+    "scene": "Une petite équipe présente un prototype utile autour d'une table de travail, avec des éléments évoquant une innovation durable.",
+    "actors_and_objects": [
+      "jeunes adultes",
+      "prototype",
+      "ordinateur portable",
+      "matériel de présentation"
+    ],
+    "action": "concevoir et présenter une idée entrepreneuriale à impact",
+    "environment": "atelier d'innovation ou espace de coworking neutre",
+    "composition": "plan moyen large, équipe et prototype bien visibles",
+    "visual_style": "photographie documentaire contemporaine",
+    "mood_and_lighting": "créativité, impact, collaboration",
+    "color_palette": "verts naturels, bleu et tons chauds",
+    "must_include": [
+      "équipe de jeunes innovateurs",
+      "prototype ou solution concrète",
+      "travail collaboratif"
+    ],
+    "must_avoid": [
+      "logos SDG officiels non fournis",
+      "symboles ou chiffres inventés",
+      "représenter un Demo Day comme déjà en cours"
+    ],
+    "factual_basis": [
+      "concours d'innovation étudiant autour du développement durable",
+      "mentorat et Demo Day annoncés"
+    ],
+    "uncertainties": [
+      "les quatre tracks ne sont pas détaillés dans la fiche source"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-004",
+    "main_subject": "Jeunes Africains présentant une innovation sociale ou environnementale",
+    "scene": "Une équipe de jeunes présente un prototype devant un petit jury dans un espace d'innovation africain.",
+    "actors_and_objects": [
+      "équipe de jeunes adultes",
+      "prototype",
+      "jury",
+      "écran de présentation sans texte lisible"
+    ],
+    "action": "pitcher une solution à impact social ou environnemental",
+    "environment": "espace de démonstration ou incubateur contemporain",
+    "composition": "équipe au premier plan, jury en second plan, cadrage horizontal",
+    "visual_style": "photographie événementielle réaliste",
+    "mood_and_lighting": "engagement, confiance, esprit entrepreneurial",
+    "color_palette": "bleu profond, ambre et tons naturels",
+    "must_include": [
+      "équipe ou porteur de projet",
+      "prototype",
+      "interaction de présentation"
+    ],
+    "must_avoid": [
+      "logo AACOSE",
+      "texte de présentation lisible",
+      "drapeaux nationaux spécifiques",
+      "promesse de financement non indiquée"
+    ],
+    "factual_basis": [
+      "Youth Innovation Challenge",
+      "équipes jusqu'à quatre personnes",
+      "bootcamp et showcase annoncés à Addis-Abeba"
+    ],
+    "uncertainties": [
+      "le visuel ne doit pas prétendre montrer la finale réelle"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-005",
+    "main_subject": "Jeunes développeurs concevant une solution d'intelligence artificielle pour un défi africain",
+    "scene": "Une équipe examine un prototype d'IA sur un ordinateur, avec une visualisation abstraite de données en arrière-plan.",
+    "actors_and_objects": [
+      "jeunes développeurs",
+      "ordinateur portable",
+      "interface abstraite de données",
+      "prototype logiciel"
+    ],
+    "action": "concevoir et tester une solution d'IA",
+    "environment": "laboratoire numérique ou espace de coworking neutre",
+    "composition": "plan rapproché sur l'équipe et l'écran, sans interface textuelle lisible",
+    "visual_style": "illustration 3D éditoriale semi-réaliste",
+    "mood_and_lighting": "innovation, optimisme, résolution de problèmes",
+    "color_palette": "bleu nuit, cyan et touches orange",
+    "must_include": [
+      "équipe de jeunes",
+      "ordinateur",
+      "indices visuels d'IA et de données"
+    ],
+    "must_avoid": [
+      "robot humanoïde cliché",
+      "logos QUI VIVE Global",
+      "texte ou chiffres inventés",
+      "représenter un seul secteur comme thème exclusif"
+    ],
+    "factual_basis": [
+      "challenge continental d'IA",
+      "thèmes incluant langues africaines, agriculture, santé, éducation, climat et services publics"
+    ],
+    "uncertainties": [
+      "conditions complètes d'éligibilité à confirmer sur le formulaire"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-006",
+    "main_subject": "Collectif africain imaginant des solutions pour l'avenir du continent",
+    "scene": "Des étudiants, chercheurs et entrepreneurs échangent autour d'une grande carte conceptuelle de projets durables et d'innovation.",
+    "actors_and_objects": [
+      "groupe diversifié d'adultes",
+      "table de travail",
+      "croquis de projets",
+      "carte stylisée de l'Afrique sans frontières détaillées"
+    ],
+    "action": "imaginer et structurer des idées pour un avenir souhaitable",
+    "environment": "atelier collaboratif lumineux",
+    "composition": "vue légèrement plongeante, groupe réparti autour de la table",
+    "visual_style": "illustration éditoriale contemporaine",
+    "mood_and_lighting": "vision, coopération, possibilités",
+    "color_palette": "verts, ocres, bleu profond",
+    "must_include": [
+      "atelier collectif",
+      "diversité des profils",
+      "carte ou référence visuelle à l'Afrique"
+    ],
+    "must_avoid": [
+      "carte politique erronée",
+      "logos Open Innovation Africa",
+      "présenter les soumissions complètes comme ouvertes",
+      "ajouter des prix non annoncés"
+    ],
+    "factual_basis": [
+      "Africa Futures Challenge",
+      "treize thèmes liés",
+      "pré-candidatures puis soumissions complètes"
+    ],
+    "uncertainties": [
+      "les treize thèmes ne sont pas tous explicités dans le résumé"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-007",
+    "main_subject": "Jeunes scientifiques développant une innovation pour l'énergie et les infrastructures",
+    "scene": "Une petite équipe examine un prototype technique générique dans un atelier d'ingénierie industriel.",
+    "actors_and_objects": [
+      "jeunes adultes",
+      "prototype technique générique",
+      "outils",
+      "schémas abstraits"
+    ],
+    "action": "tester une solution scientifique ou technologique pour un secteur énergétique",
+    "environment": "atelier d'ingénierie ou laboratoire industriel générique",
+    "composition": "plan moyen, prototype au premier plan et équipe en interaction",
+    "visual_style": "photographie industrielle réaliste",
+    "mood_and_lighting": "ingénierie, rigueur, innovation",
+    "color_palette": "acier, bleu et orange de sécurité discret",
+    "must_include": [
+      "prototype générique",
+      "activité d'ingénierie",
+      "équipe en travail"
+    ],
+    "must_avoid": [
+      "procédé ou installation industrielle spécifique non confirmé",
+      "marque industrielle",
+      "installation dangereuse",
+      "logo OTL"
+    ],
+    "factual_basis": [
+      "concours d'innovation downstream énergétique",
+      "domaines incluant raffinage, gaz, renouvelables, logistique et stockage"
+    ],
+    "uncertainties": [
+      "les secteurs possibles sont variés; le projet précis du candidat n'est pas connu"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-008",
+    "main_subject": "Stagiaire en ingénierie spatiale et intelligence artificielle",
+    "scene": "Un jeune ingénieur travaille sur un ordinateur dans un laboratoire spatial, avec un petit satellite ou un modèle de satellite en arrière-plan.",
+    "actors_and_objects": [
+      "jeune ingénieur",
+      "ordinateur",
+      "maquette de satellite",
+      "écrans techniques abstraits"
+    ],
+    "action": "analyser des données et travailler sur des technologies spatiales",
+    "environment": "laboratoire aérospatial moderne générique",
+    "composition": "plan moyen, ingénieur au premier plan, maquette satellite visible",
+    "visual_style": "photographie technologique réaliste",
+    "mood_and_lighting": "exploration, expertise, ambition",
+    "color_palette": "bleu nuit, blanc et métal",
+    "must_include": [
+      "jeune stagiaire",
+      "référence visuelle au spatial",
+      "poste de travail technique"
+    ],
+    "must_avoid": [
+      "logo STAR.VISION",
+      "astronaute dans l'espace",
+      "fusée de lancement spectaculaire",
+      "promesse de stage à distance"
+    ],
+    "factual_basis": [
+      "stage international en présentiel à Hangzhou",
+      "domaines spatial, robotique, IA, données satellitaires"
+    ],
+    "uncertainties": [
+      "dates individuelles flexibles; visa et sélection nécessaires"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-009",
+    "main_subject": "Un développeur participe à distance à un hackathon virtuel de 72 heures consacré à l'IA",
+    "scene": "Un participant construit un prototype logiciel à son bureau; une petite fenêtre de visioconférence sur un écran secondaire suggère la collaboration à distance.",
+    "actors_and_objects": [
+      "développeur adulte",
+      "ordinateur portable",
+      "écran secondaire",
+      "interface de visioconférence abstraite"
+    ],
+    "action": "coder et préparer une démonstration pendant un sprint virtuel",
+    "environment": "espace de travail personnel connecté",
+    "composition": "une seule scène cohérente en plan moyen; participant et poste de travail au premier plan, aucune mosaïque de fenêtres",
+    "visual_style": "photographie documentaire contemporaine",
+    "mood_and_lighting": "concentration et rythme de prototypage",
+    "color_palette": "bleu, violet et cyan discrets",
+    "must_include": [
+      "participation à distance",
+      "travail logiciel",
+      "indice discret de collaboration en ligne"
+    ],
+    "must_avoid": [
+      "grille de vignettes ou mosaïque d'écrans",
+      "logo AI Solution Makers",
+      "prix inventé",
+      "date écrite dans l'image",
+      "grille de petites vignettes",
+      "collage multi-fenêtres"
+    ],
+    "factual_basis": [
+      "hackathon virtuel de 72 heures",
+      "travail individuel ou en équipe jusqu'à quatre",
+      "construction et présentation d'une démonstration"
+    ],
+    "uncertainties": [
+      "deux sessions sont proposées; les candidatures sont acceptées jusqu'au remplissage des places"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-010",
+    "main_subject": "Participants d'un hackathon international d'IA et d'automatisation",
+    "scene": "A multidisciplinary team works together on a software demonstration for AI and automation, with abstract workflow graphics on a display.",
+    "actors_and_objects": [
+      "développeurs",
+      "designer",
+      "ordinateur portable",
+      "prototype logiciel d’automatisation"
+    ],
+    "action": "concevoir et présenter une solution d'IA ou d'automatisation",
+    "environment": "espace de travail collaboratif virtuel ou hybride, non localisé",
+    "composition": "plan large horizontal, équipe en activité et prototype central",
+    "visual_style": "photographie éditoriale réaliste",
+    "mood_and_lighting": "inventivité, rapidité, coopération",
+    "color_palette": "bleu profond, cyan et accents lumineux",
+    "must_include": [
+      "équipe de une à quatre personnes",
+      "travail sur ordinateur",
+      "prototype logiciel d’IA ou d’automatisation"
+    ],
+    "must_avoid": [
+      "robot physique",
+      "logo Fundex",
+      "drapeau australien",
+      "suggérer que tous les participants sont éligibles aux prix",
+      "texte généré"
+    ],
+    "factual_basis": [
+      "hackathon gratuit de 48 heures en ligne",
+      "condition de résidence australienne pour l'éligibilité aux prix"
+    ],
+    "uncertainties": [
+      "l'éligibilité aux prix est distincte de l'inscription showcase"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-011",
+    "main_subject": "Jeunes développeurs africains construisant une démonstration d'intelligence artificielle",
+    "scene": "Une équipe de jeunes adultes participe à un atelier pratique, développe un prototype sur ordinateur et échange avec un mentor.",
+    "actors_and_objects": [
+      "équipe de jeunes adultes",
+      "ordinateurs portables",
+      "mentor",
+      "prototype logiciel"
+    ],
+    "action": "apprendre, construire, tester puis démontrer un prototype d'IA",
+    "environment": "atelier numérique virtuel représenté par un espace de travail contemporain",
+    "composition": "plan moyen large, mentor et équipe visibles, écran en second plan",
+    "visual_style": "photographie documentaire réaliste",
+    "mood_and_lighting": "apprentissage pratique, entraide, enthousiasme",
+    "color_palette": "bleu, vert et lumière naturelle",
+    "must_include": [
+      "atelier collaboratif",
+      "prototype IA",
+      "interaction mentor-équipe"
+    ],
+    "must_avoid": [
+      "logo Africoders",
+      "drapeaux nationaux",
+      "présenter l'événement comme ouvert sans restriction géographique confirmée",
+      "texte lisible"
+    ],
+    "factual_basis": [
+      "hackathon virtuel gratuit du 18 au 20 janvier 2027",
+      "ateliers, mentorat, tests et démonstrations"
+    ],
+    "uncertainties": [
+      "page décrivant une communauté au Nigeria; demande soumise à approbation"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-012",
+    "main_subject": "Chercheur africain présentant un article scientifique en intelligence artificielle",
+    "scene": "Un jeune chercheur travaille sur un manuscrit de recherche et présente ses résultats à un petit groupe de pairs lors d'une rencontre scientifique.",
+    "actors_and_objects": [
+      "chercheur",
+      "ordinateur portable",
+      "manuscrit imprimé",
+      "écran de présentation avec graphiques abstraits"
+    ],
+    "action": "préparer et partager des résultats de recherche en IA ou machine learning",
+    "environment": "université ou salle de recherche générique",
+    "composition": "chercheur au premier plan, collègues et écran en arrière-plan",
+    "visual_style": "photographie scientifique éditoriale",
+    "mood_and_lighting": "rigueur, découverte, partage du savoir",
+    "color_palette": "bleu profond, blanc et tons bois",
+    "must_include": [
+      "chercheur",
+      "documents scientifiques",
+      "contexte IA/recherche"
+    ],
+    "must_avoid": [
+      "logo Deep Learning Indaba",
+      "formules ou résultats lisibles inventés",
+      "prétendre que l'article est déjà accepté",
+      "diplôme ou médaille"
+    ],
+    "factual_basis": [
+      "appel à articles originaux en IA/ML",
+      "format de sept pages et auteur basé en Afrique"
+    ],
+    "uncertainties": [
+      "l'image représente l'activité de recherche, pas une conférence confirmée"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-013",
+    "main_subject": "Un facilitateur anime une session communautaire participative",
+    "scene": "Un animateur invite un petit groupe à échanger des idées autour d'une table pendant une session interactive.",
+    "actors_and_objects": [
+      "facilitateur adulte",
+      "participants adultes",
+      "cartes d'idées",
+      "table de discussion"
+    ],
+    "action": "faciliter une conversation et encourager la participation",
+    "environment": "salle communautaire ou atelier collaboratif",
+    "composition": "composition en cercle ou trois-quarts, animateur et participants sur un pied d'égalité",
+    "visual_style": "photographie documentaire réaliste",
+    "mood_and_lighting": "écoute, ouverture et participation",
+    "color_palette": "tons clairs, bleu et vert naturel",
+    "must_include": [
+      "échange collectif",
+      "facilitation",
+      "participation active"
+    ],
+    "must_avoid": [
+      "cours magistral imposé",
+      "thème exact inventé",
+      "logo Deep Learning Indaba",
+      "texte lisible"
+    ],
+    "factual_basis": [
+      "appel à propositions de sessions communautaires",
+      "formats possibles incluant ateliers, conversations, expositions et storytelling"
+    ],
+    "uncertainties": [
+      "le format final dépend de la proposition soumise et de sa sélection"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-014",
+    "main_subject": "Chercheuse documentant un jeu de données africain pour la communauté scientifique",
+    "scene": "Une chercheuse organise des données sur un ordinateur, avec des fiches de documentation et des visualisations abstraites de données en arrière-plan.",
+    "actors_and_objects": [
+      "chercheuse",
+      "ordinateur portable",
+      "documents de métadonnées",
+      "visualisations de données"
+    ],
+    "action": "documenter, structurer et partager un jeu de données",
+    "environment": "laboratoire de recherche ou espace de travail neutre",
+    "composition": "plan rapproché sur la chercheuse et l'écran, documents au premier plan",
+    "visual_style": "photographie technologique réaliste",
+    "mood_and_lighting": "précision, partage, confiance",
+    "color_palette": "bleu, blanc et accents verts",
+    "must_include": [
+      "personne travaillant sur des données",
+      "ordinateur",
+      "documentation ou métadonnées"
+    ],
+    "must_avoid": [
+      "données personnelles lisibles",
+      "logos Deep Learning Indaba",
+      "inventer le contenu ou la licence du dataset",
+      "présenter les données comme libres sans preuve"
+    ],
+    "factual_basis": [
+      "appel à jeux de données africains",
+      "demande de documentation, source, licence et conditions d'accès"
+    ],
+    "uncertainties": [
+      "aucun domaine de données spécifique n'est imposé"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-015",
+    "main_subject": "Startup africaine présentant un produit basé sur l'intelligence artificielle",
+    "scene": "Une petite équipe fondatrice présente une démonstration de son produit IA à des visiteurs et mentors dans un espace d'exposition technologique.",
+    "actors_and_objects": [
+      "fondateurs adultes",
+      "ordinateur ou écran de démonstration",
+      "visiteurs",
+      "prototype logiciel"
+    ],
+    "action": "démontrer un produit IA et échanger avec l'écosystème",
+    "environment": "espace d'exposition ou salon technologique générique",
+    "composition": "équipe et démonstration au premier plan, visiteurs en arrière-plan",
+    "visual_style": "photographie événementielle premium",
+    "mood_and_lighting": "entrepreneuriat, crédibilité, opportunités",
+    "color_palette": "bleu profond, cyan et tons neutres",
+    "must_include": [
+      "équipe startup",
+      "produit IA en démonstration",
+      "interaction avec des visiteurs"
+    ],
+    "must_avoid": [
+      "logo Deep Learning Indaba",
+      "logos de sponsors inventés",
+      "pitch financier ou montant inventé",
+      "représenter une startup comme déjà sélectionnée"
+    ],
+    "factual_basis": [
+      "Startup Track pour startups africaines IA/ML/DL",
+      "exposition, pitch et mentorat possibles"
+    ],
+    "uncertainties": [
+      "sélection requise; candidature distincte de la participation comme délégué"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-016",
+    "main_subject": "Communauté africaine et internationale réunie pour une conférence sur le machine learning",
+    "scene": "Un public de chercheurs, étudiants et praticiens assiste à une présentation sur l'intelligence artificielle dans un auditorium universitaire.",
+    "actors_and_objects": [
+      "public adulte diversifié",
+      "intervenant sur scène",
+      "écran de présentation abstrait",
+      "auditorium"
+    ],
+    "action": "assister à une conférence et échanger autour du machine learning",
+    "environment": "auditorium universitaire contemporain à Johannesburg, sans bâtiment identifiable",
+    "composition": "vue depuis le fond de la salle vers la scène, public visible en silhouette et intervenant",
+    "visual_style": "photographie événementielle réaliste",
+    "mood_and_lighting": "communauté, apprentissage, inspiration",
+    "color_palette": "bleu, violet discret et lumière de scène",
+    "must_include": [
+      "auditorium",
+      "public de conférence",
+      "présentation liée à l'IA"
+    ],
+    "must_avoid": [
+      "logo Deep Learning Indaba",
+      "visages de personnalités identifiables",
+      "texte ou programme inventé",
+      "promesse de prise en charge financière"
+    ],
+    "factual_basis": [
+      "édition 2027 à University of the Witwatersrand, Johannesburg",
+      "candidatures comme participant"
+    ],
+    "uncertainties": [
+      "conditions de financement de la participation à vérifier"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-017",
+    "main_subject": "Fondateurs de startup présentant leur entreprise à des investisseurs",
+    "scene": "Une fondatrice ou un fondateur présente un pitch devant un petit groupe d'investisseurs dans un cadre professionnel.",
+    "actors_and_objects": [
+      "fondateurs adultes",
+      "investisseurs",
+      "écran de pitch sans texte lisible",
+      "prototype ou produit"
+    ],
+    "action": "présenter une startup et convaincre un jury d'investisseurs",
+    "environment": "salle de pitch ou scène de festival entrepreneurial",
+    "composition": "présentateur au premier plan, jury visible, cadrage horizontal",
+    "visual_style": "photographie éditoriale premium",
+    "mood_and_lighting": "ambition, confiance, croissance",
+    "color_palette": "noir doux, bleu profond et lumière chaude",
+    "must_include": [
+      "fondateur de startup",
+      "présentation orale",
+      "jury ou investisseurs"
+    ],
+    "must_avoid": [
+      "logos SWEAT",
+      "billets ou montants de financement inventés",
+      "présenter les finalistes comme déjà sélectionnés",
+      "texte lisible"
+    ],
+    "factual_basis": [
+      "Road to SWEAT 2027 Pitch Competition",
+      "parcours de sélection en ligne puis finale à SWEAT Africa"
+    ],
+    "uncertainties": [
+      "candidature réservée aux startups répondant aux critères de traction et de stade"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-018",
+    "main_subject": "Équipe étudiante africaine présentant une technologie d'assistance",
+    "scene": "Une équipe montre un prototype d'aide à l'accessibilité à un petit groupe de visiteurs dans un espace d'exposition technologique.",
+    "actors_and_objects": [
+      "étudiants ou jeunes chercheurs adultes",
+      "prototype d'assistance",
+      "visiteurs",
+      "table de démonstration"
+    ],
+    "action": "démontrer une solution technologique améliorant l'accessibilité",
+    "environment": "salon d'innovation ou espace universitaire",
+    "composition": "prototype au premier plan, équipe en interaction, format paysage",
+    "visual_style": "photographie documentaire réaliste",
+    "mood_and_lighting": "inclusion, ingéniosité, impact humain",
+    "color_palette": "bleu, blanc et accents chauds",
+    "must_include": [
+      "prototype de technologie d'assistance",
+      "équipe africaine",
+      "démonstration à des visiteurs"
+    ],
+    "must_avoid": [
+      "stéréotypes du handicap",
+      "montrer une personne comme simple accessoire",
+      "logo AT EXPO AFRICA",
+      "inventer le produit précis"
+    ],
+    "factual_basis": [
+      "AT SPARK AFRICA 2027",
+      "technologies d'assistance et candidatures d'entreprises, chercheurs ou équipes étudiantes"
+    ],
+    "uncertainties": [
+      "la solution précise n'est pas indiquée dans la fiche"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-019",
+    "main_subject": "Une startup africaine du secteur spatial présente une innovation devant un jury",
+    "scene": "Des fondateurs expliquent un concept de technologie spatiale à un panel, avec une maquette technique générique sur la table.",
+    "actors_and_objects": [
+      "fondateurs adultes",
+      "maquette technique spatiale abstraite",
+      "jury",
+      "pitch deck"
+    ],
+    "action": "présenter une entreprise et un projet de technologie spatiale",
+    "environment": "espace de conférence technologique générique à Dakar",
+    "composition": "maquette au premier plan, fondateurs derrière et jury visible",
+    "visual_style": "photographie technologique éditoriale",
+    "mood_and_lighting": "ambition et exploration, éclairage d'exposition froid",
+    "color_palette": "bleu nuit, argent et blanc",
+    "must_include": [
+      "startup spatiale africaine",
+      "présentation devant un jury",
+      "support de pitch"
+    ],
+    "must_avoid": [
+      "fusée au décollage",
+      "logo d'agence spatiale",
+      "satellite spécifique inventé",
+      "logo NewSpace Africa"
+    ],
+    "factual_basis": [
+      "Startup Pitch Competition du secteur spatial africain",
+      "pitch deck de cinq à dix diapositives",
+      "cinq finalistes annoncés"
+    ],
+    "uncertainties": [
+      "la technologie exacte de chaque startup n'est pas précisée; ouverture annoncée le 28 décembre 2026"
+    ]
+  },
+  {
+    "opportunity_id": "TI-OPP-020",
+    "main_subject": "Startup africaine présentant une innovation technologique à impact commercial",
+    "scene": "Une équipe fondatrice présente un produit technologique à des investisseurs et partenaires lors d'un grand salon de l'innovation.",
+    "actors_and_objects": [
+      "fondateurs adultes",
+      "prototype ou produit technologique",
+      "investisseurs",
+      "espace d'exposition"
+    ],
+    "action": "démontrer une solution technologique et présenter sa traction commerciale",
+    "environment": "salon international de l'innovation, sans reproduire une marque ou un stand réel",
+    "composition": "équipe et produit au premier plan, visiteurs et scène en arrière-plan",
+    "visual_style": "photographie événementielle premium",
+    "mood_and_lighting": "croissance, impact, reconnaissance",
+    "color_palette": "bleu profond, blanc et accents lumineux",
+    "must_include": [
+      "startup basée en Afrique",
+      "produit technologique",
+      "présentation devant des partenaires"
+    ],
+    "must_avoid": [
+      "logos VivaTech, RFI ou France 24",
+      "inventer un secteur précis",
+      "affirmer une sélection ou un prix déjà obtenu",
+      "texte ou chiffres commerciaux lisibles",
+      "ne pas choisir un secteur (santé, agriculture, fintech, etc.) pour cette startup en particulier"
+    ],
+    "factual_basis": [
+      "AfricaTech Prize 2027",
+      "startups africaines avec produit commercialisé et traction démontrable",
+      "finale annoncée à Paris"
+    ],
+    "uncertainties": [
+      "le produit et le secteur varient selon la startup; seuls les candidats sélectionnés participent au pitch final"
+    ]
+  }
+]
