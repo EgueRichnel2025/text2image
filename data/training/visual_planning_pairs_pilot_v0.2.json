@@ -1,0 +1,2024 @@
+{
+  "version": "0.2",
+  "created_at": "2026-12-28",
+  "count": 40,
+  "source_count": 20,
+  "variants_per_source": 2,
+  "split_policy": "Group by opportunity_id before train/validation/test splitting.",
+  "examples": [
+    {
+      "example_id": "TI-OPP-001-V1",
+      "opportunity_id": "TI-OPP-001",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Bourses d’études de la Banque islamique de développement 2027–2028\",\n  \"description\": \"La Banque islamique de développement ouvre ses programmes de bourses pour l’année académique 2027–2028 aux ressortissants de ses pays membres, dont le Bénin. Les programmes annoncés couvrent les études de licence et la formation technique et professionnelle, le master ès sciences, ainsi que les études doctorales et recherches postdoctorales en hautes technologies. La candidature se fait en ligne sur le portail officiel de la BID.\",\n  \"category\": \"Bourse\",\n  \"organizer\": \"Banque islamique de développement (BID)\",\n  \"location\": \"Candidats des pays membres, dont le Bénin ; études selon programme\",\n  \"deadline\": \"2027-01-08\",\n  \"target_audience\": \"Ressortissants des pays membres de la BID ; candidats à la licence, formation technique et professionnelle, master, doctorat ou recherche postdoctorale selon les critères de chaque programme.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Appel officiellement relayé par les ministères béninois. Vérifier les conditions détaillées par programme sur https://www.isdb.org/scholarships. Ne pas présenter cette bourse comme une prise en charge identique pour tous les niveaux.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Étudiant africain préparant une candidature à une bourse d'études",
+          "scene": "Un étudiant consulte des documents académiques et un ordinateur portable dans un espace d'étude lumineux.",
+          "actors_and_objects": [
+            "étudiant",
+            "ordinateur portable",
+            "livres et documents"
+          ],
+          "action": "préparer un dossier de candidature",
+          "environment": "bibliothèque ou espace d'étude contemporain, sans institution identifiable",
+          "composition": "plan moyen, étudiant placé sur le tiers droit, documents visibles au premier plan, profondeur douce",
+          "visual_style": "photographie éditoriale réaliste",
+          "mood_and_lighting": "ambition, concentration, espoir",
+          "color_palette": "tons naturels, bleu profond et accents chauds discrets",
+          "must_include": [
+            "étudiant en situation d'étude",
+            "documents de candidature",
+            "ordinateur portable"
+          ],
+          "must_avoid": [
+            "logo BID",
+            "drapeau ou bâtiment institutionnel inventé",
+            "texte lisible généré",
+            "diplôme déjà obtenu"
+          ],
+          "factual_basis": [
+            "bourses d'études 2027–2028",
+            "programmes de licence, formation technique, master, doctorat ou postdoctorat selon critères"
+          ],
+          "uncertainties": [
+            "aucun campus ou pays d'étude précis n'est imposé"
+          ]
+        },
+        "generation_prompt": "Create a natural editorial photograph in a wide 16:9 frame. An adult African university student carefully prepares a scholarship application at a desk, reviewing a structured paper form while using a laptop. Keep the documents realistic but unreadable, with no fabricated institutional branding. Medium-wide framing, hands and working materials visible, soft window daylight, restrained deep-blue accents and a calm study environment. No graduation scene, official logos, flags or readable text.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-001-V2",
+      "opportunity_id": "TI-OPP-001",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Bourses d’études de la Banque islamique de développement 2027–2028\",\n  \"description\": \"La Banque islamique de développement ouvre ses programmes de bourses pour l’année académique 2027–2028 aux ressortissants de ses pays membres, dont le Bénin. Les programmes annoncés couvrent les études de licence et la formation technique et professionnelle, le master ès sciences, ainsi que les études doctorales et recherches postdoctorales en hautes technologies. La candidature se fait en ligne sur le portail officiel de la BID.\",\n  \"category\": \"Bourse\",\n  \"organizer\": \"Banque islamique de développement (BID)\",\n  \"location\": \"Candidats des pays membres, dont le Bénin ; études selon programme\",\n  \"deadline\": \"2027-01-08\",\n  \"target_audience\": \"Ressortissants des pays membres de la BID ; candidats à la licence, formation technique et professionnelle, master, doctorat ou recherche postdoctorale selon les critères de chaque programme.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Appel officiellement relayé par les ministères béninois. Vérifier les conditions détaillées par programme sur https://www.isdb.org/scholarships. Ne pas présenter cette bourse comme une prise en charge identique pour tous les niveaux.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Étudiant africain préparant une candidature à une bourse d'études",
+          "scene": "Un bureau d'étude vu de trois-quarts; chemise de documents et ordinateur organisés sur une table.",
+          "actors_and_objects": [
+            "étudiant",
+            "ordinateur portable",
+            "livres et documents"
+          ],
+          "action": "préparer un dossier de candidature",
+          "environment": "bibliothèque ou espace d'étude contemporain, sans institution identifiable",
+          "composition": "vue trois-quarts sur les mains, le dossier et l'ordinateur",
+          "visual_style": "illustration éditoriale 3D sobre",
+          "mood_and_lighting": "méthode et préparation",
+          "color_palette": "bleu nuit, ivoire et lumière chaude",
+          "must_include": [
+            "étudiant en situation d'étude",
+            "documents de candidature",
+            "ordinateur portable"
+          ],
+          "must_avoid": [
+            "logo BID",
+            "drapeau ou bâtiment institutionnel inventé",
+            "texte lisible généré",
+            "diplôme déjà obtenu"
+          ],
+          "factual_basis": [
+            "bourses d'études 2027–2028",
+            "programmes de licence, formation technique, master, doctorat ou postdoctorat selon critères"
+          ],
+          "uncertainties": [
+            "aucun campus ou pays d'étude précis n'est imposé"
+          ]
+        },
+        "generation_prompt": "Create a refined 3D editorial illustration, wide 16:9. An adult African student organizes academic papers in a folder beside an open laptop, reviewing an online scholarship application. Use a three-quarter desk view with hands, folder and laptop clearly visible as objects, not as text. Warm focused lighting, ivory paper and deep-blue details. Keep the institution anonymous; no logos, seals, flags, visible amounts or graduation symbols.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-002-V1",
+      "opportunity_id": "TI-OPP-002",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Vice-Chancellor’s Africa Undergraduate Scholarship – janvier 2027\",\n  \"description\": \"L’Université de Dundee propose une bourse régionale destinée aux étudiants internationaux africains admis dans un programme de premier cycle à temps plein et en présentiel. La valeur annoncée est de 6 500 £ pour l’année d’entrée, puis 4 000 £ pour les années suivantes, dans la limite de 22 500 £. Les candidats doivent notamment disposer d’une offre pour un programme éligible et satisfaire aux conditions de frais internationaux.\",\n  \"category\": \"Bourse\",\n  \"organizer\": \"University of Dundee\",\n  \"location\": \"Dundee, Écosse, Royaume-Uni\",\n  \"start_date\": \"2027-01-11\",\n  \"deadline\": \"2027-01-31\",\n  \"target_audience\": \"Étudiants internationaux africains, dont les Béninois, disposant d’une offre pour un programme de premier cycle éligible à temps plein et sur campus.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Bourse partielle, pas une bourse intégrale. L’offre universitaire préalable est obligatoire. La page affiche une rentrée le 11 janvier 2027 et une clôture de candidature le 31 janvier 2027 ; conserver les deux dates telles qu’annoncées et faire confirmer la situation au candidat.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Étudiante africaine poursuivant des études universitaires au Royaume-Uni",
+          "scene": "Une étudiante travaille avec un ordinateur et des ouvrages dans un espace universitaire moderne; une architecture de campus britannique reste discrète en arrière-plan.",
+          "actors_and_objects": [
+            "étudiante",
+            "ordinateur portable",
+            "livres",
+            "bâtiment universitaire générique"
+          ],
+          "action": "étudier et préparer son parcours universitaire",
+          "environment": "campus universitaire contemporain, sans reproduire un bâtiment réel",
+          "composition": "plan large paysage, sujet au centre-gauche, campus en arrière-plan",
+          "visual_style": "photographie éditoriale réaliste",
+          "mood_and_lighting": "réussite académique, confiance, ouverture",
+          "color_palette": "bleu, pierre claire et lumière naturelle",
+          "must_include": [
+            "étudiante africaine adulte",
+            "ambiance universitaire",
+            "matériel d'étude"
+          ],
+          "must_avoid": [
+            "logo University of Dundee",
+            "armoiries",
+            "montants ou textes dans l'image",
+            "affirmer que la bourse couvre tous les frais"
+          ],
+          "factual_basis": [
+            "bourse régionale pour étudiants africains admis en premier cycle à Dundee",
+            "bourse partielle"
+          ],
+          "uncertainties": [
+            "l'admission préalable est requise; aucun domaine d'étude précis n'est imposé"
+          ]
+        },
+        "generation_prompt": "Create a polished, realistic editorial photograph in a wide 16:9 landscape frame. An African woman undergraduate student is studying at a desk in a contemporary university setting in the United Kingdom. She works with an open laptop and several academic books, concentrating on her studies and planning her university journey. Place her slightly left of center, with the study materials clearly visible in the foreground and a softly blurred, generic campus environment in the background. Natural daylight, credible architecture, realistic skin and hands, a calm academic atmosphere, deep-blue and pale-stone tones. The campus must not resemble a specific identifiable university. Keep the scene unbranded, with no readable text, crest, logo, award amount, acceptance certificate or suggestion that the scholarship covers every expense. No logo or typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-002-V2",
+      "opportunity_id": "TI-OPP-002",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Vice-Chancellor’s Africa Undergraduate Scholarship – janvier 2027\",\n  \"description\": \"L’Université de Dundee propose une bourse régionale destinée aux étudiants internationaux africains admis dans un programme de premier cycle à temps plein et en présentiel. La valeur annoncée est de 6 500 £ pour l’année d’entrée, puis 4 000 £ pour les années suivantes, dans la limite de 22 500 £. Les candidats doivent notamment disposer d’une offre pour un programme éligible et satisfaire aux conditions de frais internationaux.\",\n  \"category\": \"Bourse\",\n  \"organizer\": \"University of Dundee\",\n  \"location\": \"Dundee, Écosse, Royaume-Uni\",\n  \"start_date\": \"2027-01-11\",\n  \"deadline\": \"2027-01-31\",\n  \"target_audience\": \"Étudiants internationaux africains, dont les Béninois, disposant d’une offre pour un programme de premier cycle éligible à temps plein et sur campus.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Bourse partielle, pas une bourse intégrale. L’offre universitaire préalable est obligatoire. La page affiche une rentrée le 11 janvier 2027 et une clôture de candidature le 31 janvier 2027 ; conserver les deux dates telles qu’annoncées et faire confirmer la situation au candidat.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Étudiante africaine poursuivant des études universitaires au Royaume-Uni",
+          "scene": "Une étudiante travaille à une table de bibliothèque avec des ouvrages et un ordinateur.",
+          "actors_and_objects": [
+            "étudiante",
+            "ordinateur portable",
+            "livres",
+            "bâtiment universitaire générique"
+          ],
+          "action": "étudier et préparer son parcours universitaire",
+          "environment": "campus universitaire contemporain, sans reproduire un bâtiment réel",
+          "composition": "plan latéral moyen, étudiante au centre-gauche et étagères floues au fond",
+          "visual_style": "photographie documentaire douce",
+          "mood_and_lighting": "application, sérieux et opportunité",
+          "color_palette": "bois clair, blanc cassé et bleu profond",
+          "must_include": [
+            "étudiante africaine adulte",
+            "ambiance universitaire",
+            "matériel d'étude"
+          ],
+          "must_avoid": [
+            "logo University of Dundee",
+            "armoiries",
+            "montants ou textes dans l'image",
+            "affirmer que la bourse couvre tous les frais"
+          ],
+          "factual_basis": [
+            "bourse régionale pour étudiants africains admis en premier cycle à Dundee",
+            "bourse partielle"
+          ],
+          "uncertainties": [
+            "l'admission préalable est requise; aucun domaine d'étude précis n'est imposé"
+          ]
+        },
+        "generation_prompt": "Create a calm documentary-style photograph, wide 16:9. An adult African undergraduate student studies at a desk in a bright generic university library, using a laptop with a few academic books nearby. Frame the student in profile at medium distance, with soft shelves in the background. Natural window light, light wood and restrained navy tones. No identifiable university branding, legible text, scholarship certificate or suggestion that all costs are covered.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-003-V1",
+      "opportunity_id": "TI-OPP-003",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"#MyLittleBigThing – 10th Anniversary Student SDG Innovation Challenge\",\n  \"description\": \"Le concours #MyLittleBigThing invite les jeunes innovateurs africains à transformer une innovation liée au développement durable en projet entrepreneurial viable. L’édition 2026–2027 est ouverte aux personnes de 18 à 35 ans partout en Afrique, avec une candidature gratuite. Les projets sélectionnés participeront à un parcours de mentorat et à un Demo Day prévu à Strathmore University en avril 2027.\",\n  \"category\": \"Concours d’innovation\",\n  \"organizer\": \"#MyLittleBigThing / MK-Africa\",\n  \"location\": \"Afrique ; Demo Day à Strathmore University, Nairobi, Kenya\",\n  \"deadline\": \"2026-12-31\",\n  \"target_audience\": \"Innovateurs africains âgés de 18 à 35 ans, notamment étudiants et jeunes entrepreneurs.\",\n  \"application_status\": \"open\",\n  \"notes\": \"La page annonce quatre tracks mais les intitulés détaillés doivent être repris directement depuis la page du concours avant publication. Candidature gratuite ; échéance proche. Le Demo Day est annoncé en avril 2027, sans date précise publiée.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes innovateurs africains développant une solution liée aux objectifs de développement durable",
+          "scene": "Une petite équipe présente un prototype utile autour d'une table de travail, avec des éléments évoquant une innovation durable.",
+          "actors_and_objects": [
+            "jeunes adultes",
+            "prototype",
+            "ordinateur portable",
+            "matériel de présentation"
+          ],
+          "action": "concevoir et présenter une idée entrepreneuriale à impact",
+          "environment": "atelier d'innovation ou espace de coworking neutre",
+          "composition": "plan moyen large, équipe et prototype bien visibles",
+          "visual_style": "photographie documentaire contemporaine",
+          "mood_and_lighting": "créativité, impact, collaboration",
+          "color_palette": "verts naturels, bleu et tons chauds",
+          "must_include": [
+            "équipe de jeunes innovateurs",
+            "prototype ou solution concrète",
+            "travail collaboratif"
+          ],
+          "must_avoid": [
+            "logos SDG officiels non fournis",
+            "symboles ou chiffres inventés",
+            "représenter un Demo Day comme déjà en cours"
+          ],
+          "factual_basis": [
+            "concours d'innovation étudiant autour du développement durable",
+            "mentorat et Demo Day annoncés"
+          ],
+          "uncertainties": [
+            "les quatre tracks ne sont pas détaillés dans la fiche source"
+          ]
+        },
+        "generation_prompt": "Create a contemporary documentary-style photograph in a wide 16:9 landscape composition. Show a small team of young African adult innovators collaborating around a worktable in a neutral innovation studio. They are discussing and demonstrating a tangible prototype for a sustainability-related idea, with one person explaining the concept while others examine the prototype and a laptop. Use a medium-wide view so the people, teamwork and prototype are all clear. Soft natural daylight, authentic expressions, realistic hands and materials, natural green accents, deep blue and warm neutral colors. The prototype should remain generic rather than implying a specific technology or sector. Do not include official SDG symbols, invented statistics, brand marks, readable screen text or an award ceremony. No logo or headline.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-003-V2",
+      "opportunity_id": "TI-OPP-003",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"#MyLittleBigThing – 10th Anniversary Student SDG Innovation Challenge\",\n  \"description\": \"Le concours #MyLittleBigThing invite les jeunes innovateurs africains à transformer une innovation liée au développement durable en projet entrepreneurial viable. L’édition 2026–2027 est ouverte aux personnes de 18 à 35 ans partout en Afrique, avec une candidature gratuite. Les projets sélectionnés participeront à un parcours de mentorat et à un Demo Day prévu à Strathmore University en avril 2027.\",\n  \"category\": \"Concours d’innovation\",\n  \"organizer\": \"#MyLittleBigThing / MK-Africa\",\n  \"location\": \"Afrique ; Demo Day à Strathmore University, Nairobi, Kenya\",\n  \"deadline\": \"2026-12-31\",\n  \"target_audience\": \"Innovateurs africains âgés de 18 à 35 ans, notamment étudiants et jeunes entrepreneurs.\",\n  \"application_status\": \"open\",\n  \"notes\": \"La page annonce quatre tracks mais les intitulés détaillés doivent être repris directement depuis la page du concours avant publication. Candidature gratuite ; échéance proche. Le Demo Day est annoncé en avril 2027, sans date précise publiée.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes innovateurs africains développant une solution liée aux objectifs de développement durable",
+          "scene": "Les membres comparent des croquis, des échantillons de matériaux et une maquette simple.",
+          "actors_and_objects": [
+            "jeunes adultes",
+            "prototype",
+            "ordinateur portable",
+            "matériel de présentation"
+          ],
+          "action": "concevoir et présenter une idée entrepreneuriale à impact",
+          "environment": "atelier d'innovation ou espace de coworking neutre",
+          "composition": "vue légèrement plongeante sur la table et les mains de l'équipe",
+          "visual_style": "illustration éditoriale semi-réaliste",
+          "mood_and_lighting": "optimisme réfléchi et coopération",
+          "color_palette": "vert sauge, sable et bleu profond",
+          "must_include": [
+            "équipe de jeunes innovateurs",
+            "prototype ou solution concrète",
+            "travail collaboratif"
+          ],
+          "must_avoid": [
+            "logos SDG officiels non fournis",
+            "symboles ou chiffres inventés",
+            "représenter un Demo Day comme déjà en cours"
+          ],
+          "factual_basis": [
+            "concours d'innovation étudiant autour du développement durable",
+            "mentorat et Demo Day annoncés"
+          ],
+          "uncertainties": [
+            "les quatre tracks ne sont pas détaillés dans la fiche source"
+          ]
+        },
+        "generation_prompt": "Create a polished semi-realistic editorial illustration in a 16:9 landscape composition. A small group of young African innovators reviews sketches, material samples and a simple generic prototype on a shared design table, refining a sustainability-related business idea. Use a slightly elevated viewpoint focused on the collaborative work. Soft studio daylight, sage green, sand and deep-blue accents. No official SDG icons, invented metrics, specific technology or award imagery.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-004-V1",
+      "opportunity_id": "TI-OPP-004",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AACOSE 9 – Youth Innovation Challenge 2027\",\n  \"description\": \"Le Youth Innovation Challenge 2027 invite les jeunes Africains à présenter une idée ou une jeune entreprise qui répond à un problème social ou environnemental. Les candidatures peuvent être individuelles ou en équipe de quatre personnes maximum. Six domaines sont annoncés : innovation numérique, climat, inclusion financière, santé, économie créative, agriculture et systèmes alimentaires. Les finalistes participeront à un bootcamp et à une présentation continentale à Addis-Abeba.\",\n  \"category\": \"Concours d’innovation\",\n  \"organizer\": \"AACOSE / Social Enterprise Kenya\",\n  \"location\": \"Afrique ; finale et showcase à Addis-Abeba, Éthiopie\",\n  \"start_date\": \"2027-03-17\",\n  \"deadline\": \"2027-01-15\",\n  \"target_audience\": \"Jeunes de 18 à 35 ans de tout pays africain, seuls ou en équipe jusqu’à quatre personnes.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Candidature gratuite. Clôture annoncée le 15 janvier 2027 à 23:59 EAT. La page indique le bootcamp du 15 février au 16 mars et le showcase les 17–18 mars 2027.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes Africains présentant une innovation sociale ou environnementale",
+          "scene": "Une équipe de jeunes présente un prototype devant un petit jury dans un espace d'innovation africain.",
+          "actors_and_objects": [
+            "équipe de jeunes adultes",
+            "prototype",
+            "jury",
+            "écran de présentation sans texte lisible"
+          ],
+          "action": "pitcher une solution à impact social ou environnemental",
+          "environment": "espace de démonstration ou incubateur contemporain",
+          "composition": "équipe au premier plan, jury en second plan, cadrage horizontal",
+          "visual_style": "photographie événementielle réaliste",
+          "mood_and_lighting": "engagement, confiance, esprit entrepreneurial",
+          "color_palette": "bleu profond, ambre et tons naturels",
+          "must_include": [
+            "équipe ou porteur de projet",
+            "prototype",
+            "interaction de présentation"
+          ],
+          "must_avoid": [
+            "logo AACOSE",
+            "texte de présentation lisible",
+            "drapeaux nationaux spécifiques",
+            "promesse de financement non indiquée"
+          ],
+          "factual_basis": [
+            "Youth Innovation Challenge",
+            "équipes jusqu'à quatre personnes",
+            "bootcamp et showcase annoncés à Addis-Abeba"
+          ],
+          "uncertainties": [
+            "le visuel ne doit pas prétendre montrer la finale réelle"
+          ]
+        },
+        "generation_prompt": "Create a realistic event photograph in a wide 16:9 landscape frame. A small team of young African adults is pitching a practical social or environmental innovation to a judging panel inside a modern innovation hub. The presenters stand beside a tangible prototype and explain how it addresses a real-world problem; a few judges listen attentively in the background. Keep the prototype and the interaction between team and panel as the visual focus. Use a balanced event-lighting setup, authentic expressions, believable body language, deep-blue and amber accents with natural warm tones. Show no more than four presenters. Keep the venue generic and unbranded, with no national flags, logos, readable presentation text, unsupported prize claims or implication that this is the actual final showcase. No logo or title text.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-004-V2",
+      "opportunity_id": "TI-OPP-004",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AACOSE 9 – Youth Innovation Challenge 2027\",\n  \"description\": \"Le Youth Innovation Challenge 2027 invite les jeunes Africains à présenter une idée ou une jeune entreprise qui répond à un problème social ou environnemental. Les candidatures peuvent être individuelles ou en équipe de quatre personnes maximum. Six domaines sont annoncés : innovation numérique, climat, inclusion financière, santé, économie créative, agriculture et systèmes alimentaires. Les finalistes participeront à un bootcamp et à une présentation continentale à Addis-Abeba.\",\n  \"category\": \"Concours d’innovation\",\n  \"organizer\": \"AACOSE / Social Enterprise Kenya\",\n  \"location\": \"Afrique ; finale et showcase à Addis-Abeba, Éthiopie\",\n  \"start_date\": \"2027-03-17\",\n  \"deadline\": \"2027-01-15\",\n  \"target_audience\": \"Jeunes de 18 à 35 ans de tout pays africain, seuls ou en équipe jusqu’à quatre personnes.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Candidature gratuite. Clôture annoncée le 15 janvier 2027 à 23:59 EAT. La page indique le bootcamp du 15 février au 16 mars et le showcase les 17–18 mars 2027.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes Africains présentant une innovation sociale ou environnementale",
+          "scene": "Une petite équipe prépare une démonstration autour d'un prototype avant une présentation.",
+          "actors_and_objects": [
+            "équipe de jeunes adultes",
+            "prototype",
+            "jury",
+            "écran de présentation sans texte lisible"
+          ],
+          "action": "pitcher une solution à impact social ou environnemental",
+          "environment": "espace de démonstration ou incubateur contemporain",
+          "composition": "plan moyen horizontal à hauteur de table, équipe et prototype sur un même plan",
+          "visual_style": "photographie documentaire",
+          "mood_and_lighting": "concentration et esprit d'équipe",
+          "color_palette": "bleu ardoise, ambre discret et couleurs naturelles",
+          "must_include": [
+            "équipe ou porteur de projet",
+            "prototype",
+            "interaction de présentation"
+          ],
+          "must_avoid": [
+            "logo AACOSE",
+            "texte de présentation lisible",
+            "drapeaux nationaux spécifiques",
+            "promesse de financement non indiquée"
+          ],
+          "factual_basis": [
+            "Youth Innovation Challenge",
+            "équipes jusqu'à quatre personnes",
+            "bootcamp et showcase annoncés à Addis-Abeba"
+          ],
+          "uncertainties": [
+            "le visuel ne doit pas prétendre montrer la finale réelle"
+          ]
+        },
+        "generation_prompt": "Create a natural documentary photograph, 16:9 landscape. A small team of up to four young African adults prepares a project demonstration around a generic prototype and laptop in an innovation workshop. Focus on collaborative discussion and hands-on preparation, not a staged award moment. Medium-wide framing, believable tools, soft daylight and restrained blue/amber colors. No event logo, flags, invented prize or specific sector.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-005-V1",
+      "opportunity_id": "TI-OPP-005",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Continental Youth AI Challenge 2026–2027\",\n  \"description\": \"Le Continental Youth AI Challenge invite les jeunes innovateurs à proposer une solution d’intelligence artificielle répondant à un défi africain. Les thèmes affichés comprennent les langues africaines, l’agriculture et la souveraineté alimentaire, la santé, l’éducation, l’emploi, le climat, le commerce, les services publics et l’innovation ouverte. L’inscription est annoncée comme gratuite, avec un grand prix global et des prix par catégorie.\",\n  \"category\": \"Concours IA\",\n  \"organizer\": \"QUI VIVE Global\",\n  \"location\": \"Afrique ; candidature en ligne\",\n  \"deadline\": \"2027-02-28\",\n  \"target_audience\": \"Jeunes innovateurs portant une idée ou une solution d’IA pour un enjeu africain ; vérifier les règles complètes d’éligibilité sur le formulaire officiel.\",\n  \"application_status\": \"open\",\n  \"notes\": \"La page officielle affiche une clôture le 28 février 2027 à 23:59 GMT+1, une participation gratuite, un grand prix de 50 000 USD et neuf prix de catégorie de 10 000 USD. La page dynamique ne livre pas tout son contenu en extraction texte ; ne pas ajouter d’autres conditions non vérifiées.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes développeurs concevant une solution d'intelligence artificielle pour un défi africain",
+          "scene": "Une équipe examine un prototype d'IA sur un ordinateur, avec une visualisation abstraite de données en arrière-plan.",
+          "actors_and_objects": [
+            "jeunes développeurs",
+            "ordinateur portable",
+            "interface abstraite de données",
+            "prototype logiciel"
+          ],
+          "action": "concevoir et tester une solution d'IA",
+          "environment": "laboratoire numérique ou espace de coworking neutre",
+          "composition": "plan rapproché sur l'équipe et l'écran, sans interface textuelle lisible",
+          "visual_style": "illustration 3D éditoriale semi-réaliste",
+          "mood_and_lighting": "innovation, optimisme, résolution de problèmes",
+          "color_palette": "bleu nuit, cyan et touches orange",
+          "must_include": [
+            "équipe de jeunes",
+            "ordinateur",
+            "indices visuels d'IA et de données"
+          ],
+          "must_avoid": [
+            "robot humanoïde cliché",
+            "logos QUI VIVE Global",
+            "texte ou chiffres inventés",
+            "représenter un seul secteur comme thème exclusif"
+          ],
+          "factual_basis": [
+            "challenge continental d'IA",
+            "thèmes incluant langues africaines, agriculture, santé, éducation, climat et services publics"
+          ],
+          "uncertainties": [
+            "conditions complètes d'éligibilité à confirmer sur le formulaire"
+          ]
+        },
+        "generation_prompt": "Create a semi-realistic editorial 3D illustration in a wide 16:9 landscape composition. Show a small team of young developers in a modern digital workspace, gathered around a laptop while designing and testing an artificial-intelligence software prototype for an African challenge. Their attention is on the screen and on each other's ideas. Add subtle abstract data visualizations in the background to suggest AI and computing, without turning the scene into a science-fiction environment. Use a medium camera distance, clear human proportions, natural gestures, detailed but believable devices, soft cinematic lighting, a midnight-blue and cyan palette with restrained orange accents. Keep all data graphics abstract and non-readable. No humanoid robot, brand logo, invented statistics, readable text or suggestion that the challenge belongs to only one sector. No typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-005-V2",
+      "opportunity_id": "TI-OPP-005",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Continental Youth AI Challenge 2026–2027\",\n  \"description\": \"Le Continental Youth AI Challenge invite les jeunes innovateurs à proposer une solution d’intelligence artificielle répondant à un défi africain. Les thèmes affichés comprennent les langues africaines, l’agriculture et la souveraineté alimentaire, la santé, l’éducation, l’emploi, le climat, le commerce, les services publics et l’innovation ouverte. L’inscription est annoncée comme gratuite, avec un grand prix global et des prix par catégorie.\",\n  \"category\": \"Concours IA\",\n  \"organizer\": \"QUI VIVE Global\",\n  \"location\": \"Afrique ; candidature en ligne\",\n  \"deadline\": \"2027-02-28\",\n  \"target_audience\": \"Jeunes innovateurs portant une idée ou une solution d’IA pour un enjeu africain ; vérifier les règles complètes d’éligibilité sur le formulaire officiel.\",\n  \"application_status\": \"open\",\n  \"notes\": \"La page officielle affiche une clôture le 28 février 2027 à 23:59 GMT+1, une participation gratuite, un grand prix de 50 000 USD et neuf prix de catégorie de 10 000 USD. La page dynamique ne livre pas tout son contenu en extraction texte ; ne pas ajouter d’autres conditions non vérifiées.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes développeurs concevant une solution d'intelligence artificielle pour un défi africain",
+          "scene": "Une équipe discute autour d'un grand écran avec des formes abstraites évoquant plusieurs familles de données.",
+          "actors_and_objects": [
+            "jeunes développeurs",
+            "ordinateur portable",
+            "interface abstraite de données",
+            "prototype logiciel"
+          ],
+          "action": "concevoir et tester une solution d'IA",
+          "environment": "laboratoire numérique ou espace de coworking neutre",
+          "composition": "vue trois-quarts, équipe au premier plan et écran en arrière-plan",
+          "visual_style": "photographie éditoriale technologique",
+          "mood_and_lighting": "créativité et ouverture interdisciplinaire",
+          "color_palette": "bleu profond, cyan et gris clair",
+          "must_include": [
+            "équipe de jeunes",
+            "ordinateur",
+            "indices visuels d'IA et de données"
+          ],
+          "must_avoid": [
+            "robot humanoïde cliché",
+            "logos QUI VIVE Global",
+            "texte ou chiffres inventés",
+            "représenter un seul secteur comme thème exclusif"
+          ],
+          "factual_basis": [
+            "challenge continental d'IA",
+            "thèmes incluant langues africaines, agriculture, santé, éducation, climat et services publics"
+          ],
+          "uncertainties": [
+            "conditions complètes d'éligibilité à confirmer sur le formulaire"
+          ]
+        },
+        "generation_prompt": "Create a polished technology editorial photograph, wide 16:9. A group of young African innovators discusses several possible AI applications around a large display filled with abstract, non-readable data forms. Keep visual cues broad and cross-sector rather than depicting a specific app, clinic or farm. Three-quarter camera angle, natural collaboration, balanced cool light, deep blue and cyan tones. No readable text, logo, invented figures or single-sector implication.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-006-V1",
+      "opportunity_id": "TI-OPP-006",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Africa Futures Challenge – Towards the Africa We Want\",\n  \"description\": \"L’Africa Futures Challenge invite les innovateurs, étudiants, chercheurs, universités, organisations locales, startups et PME à imaginer un avenir souhaitable pour l’Afrique et à proposer une idée ou un concept pour le construire autour de treize thèmes liés. Une phase de pré-candidature permettra de créer un compte, de préparer un brouillon et de recevoir des ressources et retours avant l’ouverture des soumissions complètes.\",\n  \"category\": \"Challenge d’innovation\",\n  \"organizer\": \"Open Innovation Africa\",\n  \"location\": \"Afrique ; participation en ligne\",\n  \"deadline\": \"2027-02-28\",\n  \"target_audience\": \"Innovateurs, étudiants, chercheurs, universités, organisations locales, startups et PME africaines.\",\n  \"application_status\": \"interest_registration_only\",\n  \"notes\": \"Au 27 décembre 2026, la page indique un stade de préparation : pré-candidatures du 15 janvier au 28 février 2027, soumissions complètes à partir du 1er mars 2027. Ne pas présenter la soumission complète comme déjà ouverte.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Collectif africain imaginant des solutions pour l'avenir du continent",
+          "scene": "Des étudiants, chercheurs et entrepreneurs échangent autour d'une grande carte conceptuelle de projets durables et d'innovation.",
+          "actors_and_objects": [
+            "groupe diversifié d'adultes",
+            "table de travail",
+            "croquis de projets",
+            "carte stylisée de l'Afrique sans frontières détaillées"
+          ],
+          "action": "imaginer et structurer des idées pour un avenir souhaitable",
+          "environment": "atelier collaboratif lumineux",
+          "composition": "vue légèrement plongeante, groupe réparti autour de la table",
+          "visual_style": "illustration éditoriale contemporaine",
+          "mood_and_lighting": "vision, coopération, possibilités",
+          "color_palette": "verts, ocres, bleu profond",
+          "must_include": [
+            "atelier collectif",
+            "diversité des profils",
+            "carte ou référence visuelle à l'Afrique"
+          ],
+          "must_avoid": [
+            "carte politique erronée",
+            "logos Open Innovation Africa",
+            "présenter les soumissions complètes comme ouvertes",
+            "ajouter des prix non annoncés"
+          ],
+          "factual_basis": [
+            "Africa Futures Challenge",
+            "treize thèmes liés",
+            "pré-candidatures puis soumissions complètes"
+          ],
+          "uncertainties": [
+            "les treize thèmes ne sont pas tous explicités dans le résumé"
+          ]
+        },
+        "generation_prompt": "Create a contemporary editorial illustration in a wide 16:9 landscape frame. A diverse group of African students, researchers and entrepreneurs is gathered around a large table in a bright collaborative workshop, imagining practical ideas for the continent's future. They exchange sketches, discuss concepts and arrange project notes together. Include a simple stylized silhouette of Africa as a visual reference on the table, with no national borders or political details. Use a slightly elevated camera angle so the group and their shared work are easy to read. Warm human expressions, clean illustrative forms, diffuse daylight, natural greens, ochre and deep blue. Do not include flags, political map boundaries, organization logos, invented prizes or any wording that suggests full project submissions are already open. No legible text or typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-006-V2",
+      "opportunity_id": "TI-OPP-006",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Africa Futures Challenge – Towards the Africa We Want\",\n  \"description\": \"L’Africa Futures Challenge invite les innovateurs, étudiants, chercheurs, universités, organisations locales, startups et PME à imaginer un avenir souhaitable pour l’Afrique et à proposer une idée ou un concept pour le construire autour de treize thèmes liés. Une phase de pré-candidature permettra de créer un compte, de préparer un brouillon et de recevoir des ressources et retours avant l’ouverture des soumissions complètes.\",\n  \"category\": \"Challenge d’innovation\",\n  \"organizer\": \"Open Innovation Africa\",\n  \"location\": \"Afrique ; participation en ligne\",\n  \"deadline\": \"2027-02-28\",\n  \"target_audience\": \"Innovateurs, étudiants, chercheurs, universités, organisations locales, startups et PME africaines.\",\n  \"application_status\": \"interest_registration_only\",\n  \"notes\": \"Au 27 décembre 2026, la page indique un stade de préparation : pré-candidatures du 15 janvier au 28 février 2027, soumissions complètes à partir du 1er mars 2027. Ne pas présenter la soumission complète comme déjà ouverte.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Collectif africain imaginant des solutions pour l'avenir du continent",
+          "scene": "Un groupe examine une planche de conception composée de cartes, dessins et connexions visuelles.",
+          "actors_and_objects": [
+            "groupe diversifié d'adultes",
+            "table de travail",
+            "croquis de projets",
+            "carte stylisée de l'Afrique sans frontières détaillées"
+          ],
+          "action": "imaginer et structurer des idées pour un avenir souhaitable",
+          "environment": "atelier collaboratif lumineux",
+          "composition": "plan large depuis le côté, planche au premier plan et groupe autour",
+          "visual_style": "photographie documentaire créative",
+          "mood_and_lighting": "projection, dialogue et collaboration",
+          "color_palette": "ocre doux, vert et bleu nuit",
+          "must_include": [
+            "atelier collectif",
+            "diversité des profils",
+            "carte ou référence visuelle à l'Afrique"
+          ],
+          "must_avoid": [
+            "carte politique erronée",
+            "logos Open Innovation Africa",
+            "présenter les soumissions complètes comme ouvertes",
+            "ajouter des prix non annoncés"
+          ],
+          "factual_basis": [
+            "Africa Futures Challenge",
+            "treize thèmes liés",
+            "pré-candidatures puis soumissions complètes"
+          ],
+          "uncertainties": [
+            "les treize thèmes ne sont pas tous explicités dans le résumé"
+          ]
+        },
+        "generation_prompt": "Create a creative documentary photograph in a 16:9 landscape frame. A diverse group of African participants collaborates around a large design board covered with blank cards, sketches and connecting lines, building a shared vision for future projects. Shoot from a side angle with the board in the foreground and the group around it. Warm natural light, muted ochre, green and navy. No detailed political map, legible text, flags or organization logo.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-007-V1",
+      "opportunity_id": "TI-OPP-007",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"OTL Downstream Innovation Challenge 2027\",\n  \"description\": \"Le concours OTL Downstream Innovation Challenge invite de jeunes innovateurs à proposer une solution scientifique ou technologique pour améliorer les secteurs énergétiques aval et intermédiaire en Afrique. Les sujets peuvent porter sur le raffinage, le gaz, les énergies renouvelables, la logistique, le transport maritime, le stockage, la distribution de carburants, la pétrochimie ou la santé et sécurité. Les équipes présélectionnées participeront à des défis régionaux, puis les finalistes présenteront leur projet à Lagos.\",\n  \"category\": \"Concours scientifique et technologique\",\n  \"organizer\": \"OTL Africa\",\n  \"location\": \"Afrique ; finale à Lagos, Nigeria\",\n  \"start_date\": \"2027-10-25\",\n  \"deadline\": \"2027-03-26\",\n  \"target_audience\": \"Jeunes innovateurs de 18 à 27 ans en Afrique ; équipes de trois personnes maximum, étudiantes ou indépendantes, selon les modalités du concours.\",\n  \"application_status\": \"announced_not_yet_open\",\n  \"notes\": \"La fenêtre de candidature est annoncée du 26 janvier au 26 mars 2027 ; elle n’est donc pas encore ouverte au 27 décembre 2026. La finale à OTL Africa Downstream Energy Week est prévue du 25 au 29 octobre 2027. Prix régional annoncé jusqu’à 1 500 USD et prix global de 8 500 USD.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes scientifiques développant une innovation pour l'énergie et les infrastructures",
+          "scene": "Une petite équipe examine un prototype technique générique dans un atelier d'ingénierie industriel.",
+          "actors_and_objects": [
+            "jeunes adultes",
+            "prototype technique générique",
+            "outils",
+            "schémas abstraits"
+          ],
+          "action": "tester une solution scientifique ou technologique pour un secteur énergétique",
+          "environment": "atelier d'ingénierie ou laboratoire industriel générique",
+          "composition": "plan moyen, prototype au premier plan et équipe en interaction",
+          "visual_style": "photographie industrielle réaliste",
+          "mood_and_lighting": "ingénierie, rigueur, innovation",
+          "color_palette": "acier, bleu et orange de sécurité discret",
+          "must_include": [
+            "prototype générique",
+            "activité d'ingénierie",
+            "équipe en travail"
+          ],
+          "must_avoid": [
+            "procédé ou installation industrielle spécifique non confirmé",
+            "marque industrielle",
+            "installation dangereuse",
+            "logo OTL"
+          ],
+          "factual_basis": [
+            "concours d'innovation downstream énergétique",
+            "domaines incluant raffinage, gaz, renouvelables, logistique et stockage"
+          ],
+          "uncertainties": [
+            "les secteurs possibles sont variés; le projet précis du candidat n'est pas connu"
+          ]
+        },
+        "generation_prompt": "Create a realistic industrial editorial photograph in a wide 16:9 frame. A small team of young African engineers tests a generic modular technical prototype on a workbench inside a clean, safe engineering workshop. Do not specify a refinery, oil platform or particular energy technology. Show careful collaboration, believable tools, steel-grey surfaces, deep-blue details and a restrained safety-orange accent. No company branding, dangerous procedure, readable label or invented product.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-007-V2",
+      "opportunity_id": "TI-OPP-007",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"OTL Downstream Innovation Challenge 2027\",\n  \"description\": \"Le concours OTL Downstream Innovation Challenge invite de jeunes innovateurs à proposer une solution scientifique ou technologique pour améliorer les secteurs énergétiques aval et intermédiaire en Afrique. Les sujets peuvent porter sur le raffinage, le gaz, les énergies renouvelables, la logistique, le transport maritime, le stockage, la distribution de carburants, la pétrochimie ou la santé et sécurité. Les équipes présélectionnées participeront à des défis régionaux, puis les finalistes présenteront leur projet à Lagos.\",\n  \"category\": \"Concours scientifique et technologique\",\n  \"organizer\": \"OTL Africa\",\n  \"location\": \"Afrique ; finale à Lagos, Nigeria\",\n  \"start_date\": \"2027-10-25\",\n  \"deadline\": \"2027-03-26\",\n  \"target_audience\": \"Jeunes innovateurs de 18 à 27 ans en Afrique ; équipes de trois personnes maximum, étudiantes ou indépendantes, selon les modalités du concours.\",\n  \"application_status\": \"announced_not_yet_open\",\n  \"notes\": \"La fenêtre de candidature est annoncée du 26 janvier au 26 mars 2027 ; elle n’est donc pas encore ouverte au 27 décembre 2026. La finale à OTL Africa Downstream Energy Week est prévue du 25 au 29 octobre 2027. Prix régional annoncé jusqu’à 1 500 USD et prix global de 8 500 USD.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes scientifiques développant une innovation pour l'énergie et les infrastructures",
+          "scene": "Une équipe examine une maquette conceptuelle reliant des éléments génériques d'infrastructure énergétique et de logistique.",
+          "actors_and_objects": [
+            "jeunes adultes",
+            "prototype technique générique",
+            "outils",
+            "schémas abstraits"
+          ],
+          "action": "tester une solution scientifique ou technologique pour un secteur énergétique",
+          "environment": "atelier d'ingénierie ou laboratoire industriel générique",
+          "composition": "vue trois-quarts sur une maquette abstraite, équipe autour",
+          "visual_style": "illustration 3D éditoriale technique",
+          "mood_and_lighting": "analyse et inventivité",
+          "color_palette": "bleu acier, gris clair et orange discret",
+          "must_include": [
+            "prototype générique",
+            "activité d'ingénierie",
+            "équipe en travail"
+          ],
+          "must_avoid": [
+            "procédé ou installation industrielle spécifique non confirmé",
+            "marque industrielle",
+            "installation dangereuse",
+            "logo OTL"
+          ],
+          "factual_basis": [
+            "concours d'innovation downstream énergétique",
+            "domaines incluant raffinage, gaz, renouvelables, logistique et stockage"
+          ],
+          "uncertainties": [
+            "les secteurs possibles sont variés; le projet précis du candidat n'est pas connu"
+          ]
+        },
+        "generation_prompt": "Create a clean 3D editorial illustration in a 16:9 landscape composition. A team of young African engineers reviews a generic conceptual model linking energy infrastructure, storage and logistics. Keep the model abstract and modular, not a recognizable real facility or specific commercial process. Three-quarter view, team around the model, precise understated materials, steel-blue and muted orange palette. No brand, readable labels, dangerous activity or invented technical figures.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-008-V1",
+      "opportunity_id": "TI-OPP-008",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"STAR.VISION – 2027 Winter Internship\",\n  \"description\": \"STAR.VISION recrute des stagiaires internationaux pour son programme d’hiver 2027 à Hangzhou, en Chine. Les domaines annoncés sont l’ingénierie spatiale et la robotique, le calcul spatial et l’intelligence artificielle, les données et applications satellitaires, ainsi que les partenariats internationaux. Le stage se déroule en présentiel entre janvier et mai 2027 avec des dates de début et de fin flexibles.\",\n  \"category\": \"Stage\",\n  \"organizer\": \"STAR.VISION\",\n  \"location\": \"Hangzhou, Chine\",\n  \"deadline\": \"2027-01-15\",\n  \"target_audience\": \"Étudiants, jeunes diplômés, ingénieurs en début de carrière et passionnés de technologies spatiales du monde entier.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Candidatures examinées au fil de l’eau. Présence sur place requise ; sélection et visa éventuel conditionnent la participation. La période annoncée est janvier–mai 2027, avec dates de début et de fin flexibles ; aucun jour précis n’est publié.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Stagiaire en ingénierie spatiale et intelligence artificielle",
+          "scene": "Un jeune ingénieur travaille sur un ordinateur dans un laboratoire spatial, avec un petit satellite ou un modèle de satellite en arrière-plan.",
+          "actors_and_objects": [
+            "jeune ingénieur",
+            "ordinateur",
+            "maquette de satellite",
+            "écrans techniques abstraits"
+          ],
+          "action": "analyser des données et travailler sur des technologies spatiales",
+          "environment": "laboratoire aérospatial moderne générique",
+          "composition": "plan moyen, ingénieur au premier plan, maquette satellite visible",
+          "visual_style": "photographie technologique réaliste",
+          "mood_and_lighting": "exploration, expertise, ambition",
+          "color_palette": "bleu nuit, blanc et métal",
+          "must_include": [
+            "jeune stagiaire",
+            "référence visuelle au spatial",
+            "poste de travail technique"
+          ],
+          "must_avoid": [
+            "logo STAR.VISION",
+            "astronaute dans l'espace",
+            "fusée de lancement spectaculaire",
+            "promesse de stage à distance"
+          ],
+          "factual_basis": [
+            "stage international en présentiel à Hangzhou",
+            "domaines spatial, robotique, IA, données satellitaires"
+          ],
+          "uncertainties": [
+            "dates individuelles flexibles; visa et sélection nécessaires"
+          ]
+        },
+        "generation_prompt": "Create a photorealistic technology editorial photograph in a wide 16:9 landscape frame. A young engineering intern is working at a computer workstation inside a modern aerospace laboratory, carefully analyzing technical data. A small satellite model is visible in the background, clearly suggesting space engineering without becoming a dramatic space scene. Frame the intern in a medium shot, with the workstation in view and the satellite model recognizable over one shoulder. Use realistic screen reflections, precise but generic laboratory equipment, cool balanced lighting, midnight-blue, white and brushed-metal tones. Keep the workplace unbranded. Do not show an astronaut, rocket launch, company logo, readable screen text or remote-work setup. No logo or title.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-008-V2",
+      "opportunity_id": "TI-OPP-008",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"STAR.VISION – 2027 Winter Internship\",\n  \"description\": \"STAR.VISION recrute des stagiaires internationaux pour son programme d’hiver 2027 à Hangzhou, en Chine. Les domaines annoncés sont l’ingénierie spatiale et la robotique, le calcul spatial et l’intelligence artificielle, les données et applications satellitaires, ainsi que les partenariats internationaux. Le stage se déroule en présentiel entre janvier et mai 2027 avec des dates de début et de fin flexibles.\",\n  \"category\": \"Stage\",\n  \"organizer\": \"STAR.VISION\",\n  \"location\": \"Hangzhou, Chine\",\n  \"deadline\": \"2027-01-15\",\n  \"target_audience\": \"Étudiants, jeunes diplômés, ingénieurs en début de carrière et passionnés de technologies spatiales du monde entier.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Candidatures examinées au fil de l’eau. Présence sur place requise ; sélection et visa éventuel conditionnent la participation. La période annoncée est janvier–mai 2027, avec dates de début et de fin flexibles ; aucun jour précis n’est publié.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Stagiaire en ingénierie spatiale et intelligence artificielle",
+          "scene": "Deux stagiaires examinent ensemble un module électronique générique et des visualisations abstraites de données satellitaires.",
+          "actors_and_objects": [
+            "jeune ingénieur",
+            "ordinateur",
+            "maquette de satellite",
+            "écrans techniques abstraits"
+          ],
+          "action": "analyser des données et travailler sur des technologies spatiales",
+          "environment": "laboratoire aérospatial moderne générique",
+          "composition": "plan moyen rapproché, module visible entre les deux personnes",
+          "visual_style": "illustration éditoriale semi-réaliste",
+          "mood_and_lighting": "curiosité, précision et coopération",
+          "color_palette": "bleu sombre, argent et blanc",
+          "must_include": [
+            "jeune stagiaire",
+            "référence visuelle au spatial",
+            "poste de travail technique"
+          ],
+          "must_avoid": [
+            "logo STAR.VISION",
+            "astronaute dans l'espace",
+            "fusée de lancement spectaculaire",
+            "promesse de stage à distance"
+          ],
+          "factual_basis": [
+            "stage international en présentiel à Hangzhou",
+            "domaines spatial, robotique, IA, données satellitaires"
+          ],
+          "uncertainties": [
+            "dates individuelles flexibles; visa et sélection nécessaires"
+          ]
+        },
+        "generation_prompt": "Create a refined semi-realistic editorial illustration, wide 16:9. Two young adult engineering interns collaborate over a small generic electronic module while examining abstract satellite-data visualizations on a nearby monitor. Focus on the component and their technical discussion, not on a real spacecraft. Clean laboratory setting, controlled highlights, deep navy, silver and white. No company logo, readable interface, astronaut or rocket launch.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-009-V1",
+      "opportunity_id": "TI-OPP-009",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AI Solution Makers Hackathon – éditions janvier et février 2027\",\n  \"description\": \"AI Solution Makers organise un hackathon virtuel de 72 heures autour de cinq axes techniques. Les participants travaillent seuls ou en équipe de quatre personnes maximum sur un problème concret, construisent une démonstration et la présentent à un panel. Deux sessions sont annoncées : du 6 au 8 janvier 2027 et du 5 au 7 février 2027. Les candidatures sont acceptées au fil de l’eau jusqu’à ce que les places soient remplies.\",\n  \"category\": \"Hackathon\",\n  \"organizer\": \"AI Solution Makers\",\n  \"location\": \"En ligne ; participation annoncée worldwide\",\n  \"start_date\": \"2027-01-06\",\n  \"target_audience\": \"Développeurs, chercheurs, professionnels et équipes interdisciplinaires ; participation individuelle ou en équipe jusqu’à quatre personnes.\",\n  \"application_status\": \"open_rolling\",\n  \"notes\": \"La page n’indique pas de date limite fixe : candidatures rolling jusqu’à remplissage. Deux dates distinctes sont proposées. Ne pas inventer de frais ou de prix.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Un développeur participe à distance à un hackathon virtuel de 72 heures consacré à l'IA",
+          "scene": "Un participant construit un prototype logiciel à son bureau; une petite fenêtre de visioconférence sur un écran secondaire suggère la collaboration à distance.",
+          "actors_and_objects": [
+            "développeur adulte",
+            "ordinateur portable",
+            "écran secondaire",
+            "interface de visioconférence abstraite"
+          ],
+          "action": "coder et préparer une démonstration pendant un sprint virtuel",
+          "environment": "espace de travail personnel connecté",
+          "composition": "une seule scène cohérente en plan moyen; participant et poste de travail au premier plan, aucune mosaïque de fenêtres",
+          "visual_style": "photographie documentaire contemporaine",
+          "mood_and_lighting": "concentration et rythme de prototypage",
+          "color_palette": "bleu, violet et cyan discrets",
+          "must_include": [
+            "participation à distance",
+            "travail logiciel",
+            "indice discret de collaboration en ligne"
+          ],
+          "must_avoid": [
+            "grille de vignettes ou mosaïque d'écrans",
+            "logo AI Solution Makers",
+            "prix inventé",
+            "date écrite dans l'image",
+            "grille de petites vignettes",
+            "collage multi-fenêtres"
+          ],
+          "factual_basis": [
+            "hackathon virtuel de 72 heures",
+            "travail individuel ou en équipe jusqu'à quatre",
+            "construction et présentation d'une démonstration"
+          ],
+          "uncertainties": [
+            "deux sessions sont proposées; les candidatures sont acceptées jusqu'au remplissage des places"
+          ]
+        },
+        "generation_prompt": "Create a natural documentary photograph in a wide 16:9 landscape frame. Show one adult developer working at a personal desk during a virtual 72-hour AI hackathon, building a software prototype on a laptop. A single small video-call window on a secondary monitor can suggest remote collaboration, but keep one coherent workspace rather than a grid or collage. Medium-wide framing, practical desk lighting, blue and cyan accents. Screens must be unreadable; no event logo, dates or invented prize.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-009-V2",
+      "opportunity_id": "TI-OPP-009",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AI Solution Makers Hackathon – éditions janvier et février 2027\",\n  \"description\": \"AI Solution Makers organise un hackathon virtuel de 72 heures autour de cinq axes techniques. Les participants travaillent seuls ou en équipe de quatre personnes maximum sur un problème concret, construisent une démonstration et la présentent à un panel. Deux sessions sont annoncées : du 6 au 8 janvier 2027 et du 5 au 7 février 2027. Les candidatures sont acceptées au fil de l’eau jusqu’à ce que les places soient remplies.\",\n  \"category\": \"Hackathon\",\n  \"organizer\": \"AI Solution Makers\",\n  \"location\": \"En ligne ; participation annoncée worldwide\",\n  \"start_date\": \"2027-01-06\",\n  \"target_audience\": \"Développeurs, chercheurs, professionnels et équipes interdisciplinaires ; participation individuelle ou en équipe jusqu’à quatre personnes.\",\n  \"application_status\": \"open_rolling\",\n  \"notes\": \"La page n’indique pas de date limite fixe : candidatures rolling jusqu’à remplissage. Deux dates distinctes sont proposées. Ne pas inventer de frais ou de prix.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Un développeur participe à distance à un hackathon virtuel de 72 heures consacré à l'IA",
+          "scene": "Deux coéquipiers travaillent dans un même bureau tandis qu'un troisième apparaît dans une fenêtre d'appel unique.",
+          "actors_and_objects": [
+            "développeur adulte",
+            "ordinateur portable",
+            "écran secondaire",
+            "interface de visioconférence abstraite"
+          ],
+          "action": "coder et préparer une démonstration pendant un sprint virtuel",
+          "environment": "espace de travail personnel connecté",
+          "composition": "plan latéral, deux personnes au premier plan et écran d'appel en arrière-plan",
+          "visual_style": "illustration éditoriale numérique",
+          "mood_and_lighting": "énergie, coopération et prototypage",
+          "color_palette": "bleu profond, violet et cyan",
+          "must_include": [
+            "participation à distance",
+            "travail logiciel",
+            "indice discret de collaboration en ligne"
+          ],
+          "must_avoid": [
+            "grille de vignettes ou mosaïque d'écrans",
+            "logo AI Solution Makers",
+            "prix inventé",
+            "date écrite dans l'image",
+            "grille de petites vignettes",
+            "collage multi-fenêtres"
+          ],
+          "factual_basis": [
+            "hackathon virtuel de 72 heures",
+            "travail individuel ou en équipe jusqu'à quatre",
+            "construction et présentation d'une démonstration"
+          ],
+          "uncertainties": [
+            "deux sessions sont proposées; les candidatures sont acceptées jusqu'au remplissage des places"
+          ]
+        },
+        "generation_prompt": "Create a polished digital editorial illustration in a wide 16:9 composition. Two adult developers work together at one desk to assemble a software demo while a third teammate appears in a single secondary video-call screen. Keep the scene grounded in one real workspace, with a clear visual hierarchy and no multi-window collage. Cool monitor glow, soft ambient lighting, deep blue, violet and cyan. No legible code, event branding, prize symbols or title text.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-010-V1",
+      "opportunity_id": "TI-OPP-010",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Beyond the Prompt 2027 – AI & Automation Hackathon\",\n  \"description\": \"Beyond the Prompt est un hackathon international gratuit de 48 heures consacré à l’intelligence artificielle et à l’automatisation. Il se déroule en ligne du 23 au 25 janvier 2027. Les participants doivent avoir au moins 18 ans ; les profils étudiants, développeurs, designers, chercheurs, entrepreneurs et autodidactes sont acceptés. Les équipes peuvent compter de une à quatre personnes.\",\n  \"category\": \"Hackathon\",\n  \"organizer\": \"Fundex Global Pty Ltd\",\n  \"location\": \"En ligne ; international\",\n  \"start_date\": \"2027-01-23\",\n  \"target_audience\": \"Personnes âgées de 18 ans ou plus, tous profils, participation individuelle ou en équipe de une à quatre personnes.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Entrée gratuite. Restriction importante : pour concourir aux prix, une équipe doit comprendre au moins un membre contributeur résidant en Australie ; sans cela, l’inscription est possible comme Showcase entry avec retour des juges et certificat, mais sans éligibilité aux prix.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Participants d'un hackathon international d'IA et d'automatisation",
+          "scene": "A multidisciplinary team works together on a software demonstration for AI and automation, with abstract workflow graphics on a display.",
+          "actors_and_objects": [
+            "développeurs",
+            "designer",
+            "ordinateur portable",
+            "prototype logiciel d’automatisation"
+          ],
+          "action": "concevoir et présenter une solution d'IA ou d'automatisation",
+          "environment": "espace de travail collaboratif virtuel ou hybride, non localisé",
+          "composition": "plan large horizontal, équipe en activité et prototype central",
+          "visual_style": "photographie éditoriale réaliste",
+          "mood_and_lighting": "inventivité, rapidité, coopération",
+          "color_palette": "bleu profond, cyan et accents lumineux",
+          "must_include": [
+            "équipe de une à quatre personnes",
+            "travail sur ordinateur",
+            "prototype logiciel d’IA ou d’automatisation"
+          ],
+          "must_avoid": [
+            "robot physique",
+            "logo Fundex",
+            "drapeau australien",
+            "suggérer que tous les participants sont éligibles aux prix",
+            "texte généré"
+          ],
+          "factual_basis": [
+            "hackathon gratuit de 48 heures en ligne",
+            "condition de résidence australienne pour l'éligibilité aux prix"
+          ],
+          "uncertainties": [
+            "l'éligibilité aux prix est distincte de l'inscription showcase"
+          ]
+        },
+        "generation_prompt": "Create a realistic editorial technology photograph in a wide 16:9 landscape frame. Show a multidisciplinary team of adults collaborating during an international AI and automation hackathon. They are designing and demonstrating a software automation prototype around a laptop, while a larger screen behind them displays simple abstract workflow diagrams. Capture active discussion and practical teamwork, with the people and software demonstration as the clear focus. Use a contemporary, unbranded workspace, believable devices, soft professional lighting, deep-blue and cyan tones with restrained luminous accents. Keep the automation concept digital rather than depicting a physical robot. Do not show an Australian flag, event logo, readable interface text or any claim that all international participants are eligible for prizes. No title or typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-010-V2",
+      "opportunity_id": "TI-OPP-010",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Beyond the Prompt 2027 – AI & Automation Hackathon\",\n  \"description\": \"Beyond the Prompt est un hackathon international gratuit de 48 heures consacré à l’intelligence artificielle et à l’automatisation. Il se déroule en ligne du 23 au 25 janvier 2027. Les participants doivent avoir au moins 18 ans ; les profils étudiants, développeurs, designers, chercheurs, entrepreneurs et autodidactes sont acceptés. Les équipes peuvent compter de une à quatre personnes.\",\n  \"category\": \"Hackathon\",\n  \"organizer\": \"Fundex Global Pty Ltd\",\n  \"location\": \"En ligne ; international\",\n  \"start_date\": \"2027-01-23\",\n  \"target_audience\": \"Personnes âgées de 18 ans ou plus, tous profils, participation individuelle ou en équipe de une à quatre personnes.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Entrée gratuite. Restriction importante : pour concourir aux prix, une équipe doit comprendre au moins un membre contributeur résidant en Australie ; sans cela, l’inscription est possible comme Showcase entry avec retour des juges et certificat, mais sans éligibilité aux prix.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Participants d'un hackathon international d'IA et d'automatisation",
+          "scene": "Une équipe teste un flux logiciel en suivant des cartes de processus disposées autour d'un ordinateur.",
+          "actors_and_objects": [
+            "développeurs",
+            "designer",
+            "ordinateur portable",
+            "prototype logiciel d’automatisation"
+          ],
+          "action": "concevoir et présenter une solution d'IA ou d'automatisation",
+          "environment": "espace de travail collaboratif virtuel ou hybride, non localisé",
+          "composition": "vue trois-quarts de la table et de l'écran, personnes en interaction",
+          "visual_style": "illustration 3D éditoriale",
+          "mood_and_lighting": "précision, rapidité et collaboration",
+          "color_palette": "bleu nuit, cyan et gris",
+          "must_include": [
+            "équipe de une à quatre personnes",
+            "travail sur ordinateur",
+            "prototype logiciel d’IA ou d’automatisation"
+          ],
+          "must_avoid": [
+            "robot physique",
+            "logo Fundex",
+            "drapeau australien",
+            "suggérer que tous les participants sont éligibles aux prix",
+            "texte généré"
+          ],
+          "factual_basis": [
+            "hackathon gratuit de 48 heures en ligne",
+            "condition de résidence australienne pour l'éligibilité aux prix"
+          ],
+          "uncertainties": [
+            "l'éligibilité aux prix est distincte de l'inscription showcase"
+          ]
+        },
+        "generation_prompt": "Create a clean 3D editorial illustration, wide 16:9. A small team prepares a software automation demo, with one person operating a laptop and others reviewing a sequence of process cards on the table. Visualize automation through connected digital workflow shapes rather than machinery or robots. Crisp studio lighting, deep navy, cyan and neutral grey. No readable text, flag, event logo, fabricated prize or physical robot.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-011-V1",
+      "opportunity_id": "TI-OPP-011",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Africoders AI Build Challenge – janvier 2027\",\n  \"description\": \"Africoders organise un hackathon gratuit et entièrement virtuel de trois jours pour créer une démonstration fonctionnelle basée sur l’IA. Le programme comprend des ateliers pratiques, la formation d’équipes, du mentorat, des tests, des vérifications de sécurité et une présentation finale. Les pistes proposées couvrent notamment la santé, l’éducation, l’agriculture, l’inclusion financière, les services publics, l’accessibilité, les langues locales et le climat.\",\n  \"category\": \"Hackathon\",\n  \"organizer\": \"Africoders\",\n  \"location\": \"En ligne ; événement annoncé pour la communauté au Nigeria\",\n  \"start_date\": \"2027-01-18\",\n  \"target_audience\": \"Participants âgés de 18 ans ou plus ; inscription soumise à l’approbation de l’hôte.\",\n  \"application_status\": \"request_requires_host_approval\",\n  \"notes\": \"Événement gratuit du 18 au 20 janvier 2027, en West Africa Time. La page le décrit comme un événement virtuel à travers le Nigeria : ne pas le présenter comme explicitement ouvert à tous les pays sans confirmation de l’organisateur. Demande Luma soumise à approbation.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes développeurs africains construisant une démonstration d'intelligence artificielle",
+          "scene": "Une équipe de jeunes adultes participe à un atelier pratique, développe un prototype sur ordinateur et échange avec un mentor.",
+          "actors_and_objects": [
+            "équipe de jeunes adultes",
+            "ordinateurs portables",
+            "mentor",
+            "prototype logiciel"
+          ],
+          "action": "apprendre, construire, tester puis démontrer un prototype d'IA",
+          "environment": "atelier numérique virtuel représenté par un espace de travail contemporain",
+          "composition": "plan moyen large, mentor et équipe visibles, écran en second plan",
+          "visual_style": "photographie documentaire réaliste",
+          "mood_and_lighting": "apprentissage pratique, entraide, enthousiasme",
+          "color_palette": "bleu, vert et lumière naturelle",
+          "must_include": [
+            "atelier collaboratif",
+            "prototype IA",
+            "interaction mentor-équipe"
+          ],
+          "must_avoid": [
+            "logo Africoders",
+            "drapeaux nationaux",
+            "présenter l'événement comme ouvert sans restriction géographique confirmée",
+            "texte lisible"
+          ],
+          "factual_basis": [
+            "hackathon virtuel gratuit du 18 au 20 janvier 2027",
+            "ateliers, mentorat, tests et démonstrations"
+          ],
+          "uncertainties": [
+            "page décrivant une communauté au Nigeria; demande soumise à approbation"
+          ]
+        },
+        "generation_prompt": "Create a natural documentary photograph in a wide 16:9 landscape composition. A small team of young adult developers is taking part in a practical AI hackathon, working together at laptops to build and test a software demonstration. A mentor stands beside the team and offers guidance while the participants discuss their ideas. Show a real learning moment rather than a staged award ceremony. Use a contemporary digital workshop, medium-wide framing, natural expressions, believable hands and devices, soft daylight and a blue-and-green color palette. Keep the screens abstract and non-readable. Do not show national flags, the Africoders logo, a specific official venue or a claim of unrestricted worldwide eligibility. No legible text or typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-011-V2",
+      "opportunity_id": "TI-OPP-011",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Africoders AI Build Challenge – janvier 2027\",\n  \"description\": \"Africoders organise un hackathon gratuit et entièrement virtuel de trois jours pour créer une démonstration fonctionnelle basée sur l’IA. Le programme comprend des ateliers pratiques, la formation d’équipes, du mentorat, des tests, des vérifications de sécurité et une présentation finale. Les pistes proposées couvrent notamment la santé, l’éducation, l’agriculture, l’inclusion financière, les services publics, l’accessibilité, les langues locales et le climat.\",\n  \"category\": \"Hackathon\",\n  \"organizer\": \"Africoders\",\n  \"location\": \"En ligne ; événement annoncé pour la communauté au Nigeria\",\n  \"start_date\": \"2027-01-18\",\n  \"target_audience\": \"Participants âgés de 18 ans ou plus ; inscription soumise à l’approbation de l’hôte.\",\n  \"application_status\": \"request_requires_host_approval\",\n  \"notes\": \"Événement gratuit du 18 au 20 janvier 2027, en West Africa Time. La page le décrit comme un événement virtuel à travers le Nigeria : ne pas le présenter comme explicitement ouvert à tous les pays sans confirmation de l’organisateur. Demande Luma soumise à approbation.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Jeunes développeurs africains construisant une démonstration d'intelligence artificielle",
+          "scene": "Un participant suit une session virtuelle depuis son poste de travail et teste un prototype sur son ordinateur.",
+          "actors_and_objects": [
+            "équipe de jeunes adultes",
+            "ordinateurs portables",
+            "mentor",
+            "prototype logiciel"
+          ],
+          "action": "apprendre, construire, tester puis démontrer un prototype d'IA",
+          "environment": "atelier numérique virtuel représenté par un espace de travail contemporain",
+          "composition": "plan moyen de profil avec écran et participant visibles",
+          "visual_style": "illustration éditoriale numérique",
+          "mood_and_lighting": "concentration, apprentissage et autonomie",
+          "color_palette": "bleu doux, vert et neutres",
+          "must_include": [
+            "atelier collaboratif",
+            "prototype IA",
+            "interaction mentor-équipe"
+          ],
+          "must_avoid": [
+            "logo Africoders",
+            "drapeaux nationaux",
+            "présenter l'événement comme ouvert sans restriction géographique confirmée",
+            "texte lisible"
+          ],
+          "factual_basis": [
+            "hackathon virtuel gratuit du 18 au 20 janvier 2027",
+            "ateliers, mentorat, tests et démonstrations"
+          ],
+          "uncertainties": [
+            "page décrivant une communauté au Nigeria; demande soumise à approbation"
+          ]
+        },
+        "generation_prompt": "Create a polished editorial digital illustration in a wide 16:9 frame. An adult developer participates in a remote practical coding workshop from a personal workstation, testing an AI demo on a laptop while following a virtual session. Use a profile view with the screen and workspace visible, soft blue-green lighting and a focused atmosphere. Keep the app and code abstract and unreadable. No event logo, national flag, readable text or award-stage imagery.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-012-V1",
+      "opportunity_id": "TI-OPP-012",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – Call for Papers\",\n  \"description\": \"Le Deep Learning Indaba invite les chercheurs en intelligence artificielle, machine learning et domaines associés à soumettre des travaux de recherche originaux pour le Research in Africa Showcase. Les articles doivent respecter un format de sept pages au style IJCAI. Les travaux retenus pourront être publiés et présentés lors de l’événement en Afrique du Sud.\",\n  \"category\": \"Appel à communications scientifiques\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"Soumission en ligne ; présentation à Johannesburg, Afrique du Sud\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2026-12-28\",\n  \"target_audience\": \"Chercheurs et auteurs en IA/ML ; au moins un auteur doit être basé en Afrique.\",\n  \"application_status\": \"open_urgent\",\n  \"notes\": \"Échéance officielle : 28 décembre 2026 à 23:59 AoE. Article original de sept pages, style IJCAI. Un auteur par article accepté reçoit un pass gratuit avec hébergement en dortoir partagé, avec priorité aux étudiants et chercheurs africains.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Chercheur africain présentant un article scientifique en intelligence artificielle",
+          "scene": "Un jeune chercheur travaille sur un manuscrit de recherche et présente ses résultats à un petit groupe de pairs lors d'une rencontre scientifique.",
+          "actors_and_objects": [
+            "chercheur",
+            "ordinateur portable",
+            "manuscrit imprimé",
+            "écran de présentation avec graphiques abstraits"
+          ],
+          "action": "préparer et partager des résultats de recherche en IA ou machine learning",
+          "environment": "université ou salle de recherche générique",
+          "composition": "chercheur au premier plan, collègues et écran en arrière-plan",
+          "visual_style": "photographie scientifique éditoriale",
+          "mood_and_lighting": "rigueur, découverte, partage du savoir",
+          "color_palette": "bleu profond, blanc et tons bois",
+          "must_include": [
+            "chercheur",
+            "documents scientifiques",
+            "contexte IA/recherche"
+          ],
+          "must_avoid": [
+            "logo Deep Learning Indaba",
+            "formules ou résultats lisibles inventés",
+            "prétendre que l'article est déjà accepté",
+            "diplôme ou médaille"
+          ],
+          "factual_basis": [
+            "appel à articles originaux en IA/ML",
+            "format de sept pages et auteur basé en Afrique"
+          ],
+          "uncertainties": [
+            "l'image représente l'activité de recherche, pas une conférence confirmée"
+          ]
+        },
+        "generation_prompt": "Create a credible academic editorial photograph in a wide 16:9 landscape frame. Show an African researcher working on an artificial-intelligence or machine-learning manuscript in a generic university research room. The researcher reviews printed pages beside a laptop and discusses the work with a small group of peers. An abstract presentation screen may appear in the background, but the setting should feel like research collaboration rather than a confirmed conference stage. Use natural expressions, realistic printed pages and devices, soft daylight, deep-blue and white tones with warm wood accents. Do not show an acceptance medal, award, event logo, invented equations, readable fabricated results or a claim that the article has already been accepted. No title text.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-012-V2",
+      "opportunity_id": "TI-OPP-012",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – Call for Papers\",\n  \"description\": \"Le Deep Learning Indaba invite les chercheurs en intelligence artificielle, machine learning et domaines associés à soumettre des travaux de recherche originaux pour le Research in Africa Showcase. Les articles doivent respecter un format de sept pages au style IJCAI. Les travaux retenus pourront être publiés et présentés lors de l’événement en Afrique du Sud.\",\n  \"category\": \"Appel à communications scientifiques\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"Soumission en ligne ; présentation à Johannesburg, Afrique du Sud\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2026-12-28\",\n  \"target_audience\": \"Chercheurs et auteurs en IA/ML ; au moins un auteur doit être basé en Afrique.\",\n  \"application_status\": \"open_urgent\",\n  \"notes\": \"Échéance officielle : 28 décembre 2026 à 23:59 AoE. Article original de sept pages, style IJCAI. Un auteur par article accepté reçoit un pass gratuit avec hébergement en dortoir partagé, avec priorité aux étudiants et chercheurs africains.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Chercheur africain présentant un article scientifique en intelligence artificielle",
+          "scene": "Deux collègues discutent d'un article imprimé et de graphiques abstraits autour d'une table de recherche.",
+          "actors_and_objects": [
+            "chercheur",
+            "ordinateur portable",
+            "manuscrit imprimé",
+            "écran de présentation avec graphiques abstraits"
+          ],
+          "action": "préparer et partager des résultats de recherche en IA ou machine learning",
+          "environment": "université ou salle de recherche générique",
+          "composition": "vue latérale à hauteur de table, article au premier plan et collègues visibles",
+          "visual_style": "illustration éditoriale scientifique",
+          "mood_and_lighting": "échange intellectuel et esprit critique",
+          "color_palette": "bleu ardoise, blanc et tons bois",
+          "must_include": [
+            "chercheur",
+            "documents scientifiques",
+            "contexte IA/recherche"
+          ],
+          "must_avoid": [
+            "logo Deep Learning Indaba",
+            "formules ou résultats lisibles inventés",
+            "prétendre que l'article est déjà accepté",
+            "diplôme ou médaille"
+          ],
+          "factual_basis": [
+            "appel à articles originaux en IA/ML",
+            "format de sept pages et auteur basé en Afrique"
+          ],
+          "uncertainties": [
+            "l'image représente l'activité de recherche, pas une conférence confirmée"
+          ]
+        },
+        "generation_prompt": "Create a thoughtful scientific editorial illustration in a 16:9 landscape composition. Two adult researchers exchange feedback on a printed machine-learning manuscript around a table, with a laptop and abstract charts nearby. Focus on peer discussion and careful review, not a conference stage. Clean academic environment, natural light, slate blue and warm wood. No readable fabricated equations, event logo, acceptance badge or award.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-013-V1",
+      "opportunity_id": "TI-OPP-013",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – Call for Workshops\",\n  \"description\": \"Le Deep Learning Indaba sollicite des propositions de sessions communautaires pour son édition 2027. Les formats peuvent inclure des ateliers pratiques, séances de compétences, conversations interactives, expositions, espaces de storytelling ou autres formats participatifs. Les propositions retenues contribueront au programme de l’événement organisé à Johannesburg, en Afrique du Sud.\",\n  \"category\": \"Appel à ateliers\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"Johannesburg, Afrique du Sud\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2027-01-27\",\n  \"target_audience\": \"Communautés, formateurs, chercheurs, praticiens et organisateurs souhaitant proposer une session collaborative sur l’IA.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Appel ouvert le 16 décembre 2026 ; échéance le 27 janvier 2027 à 23:59 CAT. La session peut prendre plusieurs formats et n’est pas limitée à un cours magistral.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Un facilitateur anime une session communautaire participative",
+          "scene": "Un animateur invite un petit groupe à échanger des idées autour d'une table pendant une session interactive.",
+          "actors_and_objects": [
+            "facilitateur adulte",
+            "participants adultes",
+            "cartes d'idées",
+            "table de discussion"
+          ],
+          "action": "faciliter une conversation et encourager la participation",
+          "environment": "salle communautaire ou atelier collaboratif",
+          "composition": "composition en cercle ou trois-quarts, animateur et participants sur un pied d'égalité",
+          "visual_style": "photographie documentaire réaliste",
+          "mood_and_lighting": "écoute, ouverture et participation",
+          "color_palette": "tons clairs, bleu et vert naturel",
+          "must_include": [
+            "échange collectif",
+            "facilitation",
+            "participation active"
+          ],
+          "must_avoid": [
+            "cours magistral imposé",
+            "thème exact inventé",
+            "logo Deep Learning Indaba",
+            "texte lisible"
+          ],
+          "factual_basis": [
+            "appel à propositions de sessions communautaires",
+            "formats possibles incluant ateliers, conversations, expositions et storytelling"
+          ],
+          "uncertainties": [
+            "le format final dépend de la proposition soumise et de sa sélection"
+          ]
+        },
+        "generation_prompt": "Create a realistic documentary photograph in a wide 16:9 frame. An adult facilitator guides a small circle of participants through an interactive community conversation, with idea cards on a shared table. Emphasize equal participation and attentive listening rather than a lecture. Bright collaborative room, three-quarter camera angle, natural expressions and soft daylight. Do not assign a specific workshop topic, display event branding or include readable text.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-013-V2",
+      "opportunity_id": "TI-OPP-013",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – Call for Workshops\",\n  \"description\": \"Le Deep Learning Indaba sollicite des propositions de sessions communautaires pour son édition 2027. Les formats peuvent inclure des ateliers pratiques, séances de compétences, conversations interactives, expositions, espaces de storytelling ou autres formats participatifs. Les propositions retenues contribueront au programme de l’événement organisé à Johannesburg, en Afrique du Sud.\",\n  \"category\": \"Appel à ateliers\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"Johannesburg, Afrique du Sud\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2027-01-27\",\n  \"target_audience\": \"Communautés, formateurs, chercheurs, praticiens et organisateurs souhaitant proposer une session collaborative sur l’IA.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Appel ouvert le 16 décembre 2026 ; échéance le 27 janvier 2027 à 23:59 CAT. La session peut prendre plusieurs formats et n’est pas limitée à un cours magistral.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Un facilitateur anime une session communautaire participative",
+          "scene": "Un petit groupe observe une démonstration et échange avec la personne qui la présente dans un espace ouvert.",
+          "actors_and_objects": [
+            "facilitateur adulte",
+            "participants adultes",
+            "cartes d'idées",
+            "table de discussion"
+          ],
+          "action": "faciliter une conversation et encourager la participation",
+          "environment": "salle communautaire ou atelier collaboratif",
+          "composition": "plan moyen large, démonstration au centre et groupe disposé autour",
+          "visual_style": "illustration éditoriale contemporaine",
+          "mood_and_lighting": "curiosité et apprentissage partagé",
+          "color_palette": "bleu, vert et tons chauds",
+          "must_include": [
+            "échange collectif",
+            "facilitation",
+            "participation active"
+          ],
+          "must_avoid": [
+            "cours magistral imposé",
+            "thème exact inventé",
+            "logo Deep Learning Indaba",
+            "texte lisible"
+          ],
+          "factual_basis": [
+            "appel à propositions de sessions communautaires",
+            "formats possibles incluant ateliers, conversations, expositions et storytelling"
+          ],
+          "uncertainties": [
+            "le format final dépend de la proposition soumise et de sa sélection"
+          ]
+        },
+        "generation_prompt": "Create a contemporary editorial illustration, wide 16:9. A small group of adults gathers around a generic demonstration table in an open community-session space, asking questions and exchanging ideas with the presenter. Convey a participatory showcase rather than a formal lecture. Balanced group composition, bright natural light, clean forms and blue-green accents. No specific technology or topic, no event logo, legible signage or title text.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-014-V1",
+      "opportunity_id": "TI-OPP-014",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – Call for African Datasets\",\n  \"description\": \"Le Deep Learning Indaba lance un appel à jeux de données africains afin de constituer un dépôt fiable et de qualité pour les chercheurs, praticiens, startups, décideurs et organisations de la société civile. Les contributeurs doivent présenter leur jeu de données, sa source, sa structure, sa documentation, ses applications possibles et ses conditions d’accès. La licence et les restrictions d’utilisation doivent être précisées.\",\n  \"category\": \"Appel à jeux de données\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"Soumission en ligne ; communauté africaine de l’IA\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2027-01-13\",\n  \"target_audience\": \"Chercheurs, développeurs, organisations, startups et détenteurs de jeux de données pertinents pour les contextes africains.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Échéance le 13 janvier 2027 à 23:59 CAT. La page demande explicitement de préciser la licence, les droits de partage, les restrictions et les conditions d’accès.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Chercheuse documentant un jeu de données africain pour la communauté scientifique",
+          "scene": "Une chercheuse organise des données sur un ordinateur, avec des fiches de documentation et des visualisations abstraites de données en arrière-plan.",
+          "actors_and_objects": [
+            "chercheuse",
+            "ordinateur portable",
+            "documents de métadonnées",
+            "visualisations de données"
+          ],
+          "action": "documenter, structurer et partager un jeu de données",
+          "environment": "laboratoire de recherche ou espace de travail neutre",
+          "composition": "plan rapproché sur la chercheuse et l'écran, documents au premier plan",
+          "visual_style": "photographie technologique réaliste",
+          "mood_and_lighting": "précision, partage, confiance",
+          "color_palette": "bleu, blanc et accents verts",
+          "must_include": [
+            "personne travaillant sur des données",
+            "ordinateur",
+            "documentation ou métadonnées"
+          ],
+          "must_avoid": [
+            "données personnelles lisibles",
+            "logos Deep Learning Indaba",
+            "inventer le contenu ou la licence du dataset",
+            "présenter les données comme libres sans preuve"
+          ],
+          "factual_basis": [
+            "appel à jeux de données africains",
+            "demande de documentation, source, licence et conditions d'accès"
+          ],
+          "uncertainties": [
+            "aucun domaine de données spécifique n'est imposé"
+          ]
+        },
+        "generation_prompt": "Create a photorealistic technology editorial photograph in a wide 16:9 landscape frame. An African researcher is carefully documenting and organizing a dataset for the wider research community at a computer workstation. Show the researcher reviewing structured information on a laptop, with documentation sheets and subtle abstract data visualizations nearby. Use a close-medium composition with the person, computer and documentation all clearly visible. The environment is a neutral research laboratory or quiet technical workspace. Clean soft daylight, realistic devices and paper materials, precise and thoughtful atmosphere, blue and white tones with restrained green accents. Do not reveal personal data or legible private information, and do not imply a specific dataset subject or an open license. No organization logo, readable screen text or typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-014-V2",
+      "opportunity_id": "TI-OPP-014",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – Call for African Datasets\",\n  \"description\": \"Le Deep Learning Indaba lance un appel à jeux de données africains afin de constituer un dépôt fiable et de qualité pour les chercheurs, praticiens, startups, décideurs et organisations de la société civile. Les contributeurs doivent présenter leur jeu de données, sa source, sa structure, sa documentation, ses applications possibles et ses conditions d’accès. La licence et les restrictions d’utilisation doivent être précisées.\",\n  \"category\": \"Appel à jeux de données\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"Soumission en ligne ; communauté africaine de l’IA\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2027-01-13\",\n  \"target_audience\": \"Chercheurs, développeurs, organisations, startups et détenteurs de jeux de données pertinents pour les contextes africains.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Échéance le 13 janvier 2027 à 23:59 CAT. La page demande explicitement de préciser la licence, les droits de partage, les restrictions et les conditions d’accès.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Chercheuse documentant un jeu de données africain pour la communauté scientifique",
+          "scene": "Deux collègues comparent une visualisation abstraite, une fiche de provenance et des notes de structure.",
+          "actors_and_objects": [
+            "chercheuse",
+            "ordinateur portable",
+            "documents de métadonnées",
+            "visualisations de données"
+          ],
+          "action": "documenter, structurer et partager un jeu de données",
+          "environment": "laboratoire de recherche ou espace de travail neutre",
+          "composition": "vue trois-quarts sur écran et documents au centre",
+          "visual_style": "illustration éditoriale 3D sobre",
+          "mood_and_lighting": "méthode et confiance",
+          "color_palette": "bleu nuit, blanc et vert doux",
+          "must_include": [
+            "personne travaillant sur des données",
+            "ordinateur",
+            "documentation ou métadonnées"
+          ],
+          "must_avoid": [
+            "données personnelles lisibles",
+            "logos Deep Learning Indaba",
+            "inventer le contenu ou la licence du dataset",
+            "présenter les données comme libres sans preuve"
+          ],
+          "factual_basis": [
+            "appel à jeux de données africains",
+            "demande de documentation, source, licence et conditions d'accès"
+          ],
+          "uncertainties": [
+            "aucun domaine de données spécifique n'est imposé"
+          ]
+        },
+        "generation_prompt": "Create a restrained 3D editorial illustration in a 16:9 landscape format. Two researchers review a dataset's abstract visualization, provenance sheet and structural notes around a workstation. The documents and display should look organized but contain no readable personal data. Three-quarter view, balanced cool light, navy, white and soft green. Do not imply the dataset is openly licensed or reveal a specific subject, logo or private information.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-015-V1",
+      "opportunity_id": "TI-OPP-015",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – African Startups Track\",\n  \"description\": \"Le Deep Learning Indaba invite les startups africaines qui utilisent l’IA, le machine learning ou le deep learning pour résoudre des problèmes concrets sur le continent à candidater à son Startup Track. Les startups sélectionnées pourront présenter leur produit, participer à une exposition, à des sessions de pitch et de mentorat, et rencontrer des sponsors, chercheurs et acteurs de l’écosystème.\",\n  \"category\": \"Appel à startups\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"Johannesburg, Afrique du Sud\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2027-01-13\",\n  \"target_audience\": \"Startups africaines exploitant l’IA, le machine learning ou le deep learning pour répondre à des enjeux réels en Afrique.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Échéance le 13 janvier 2027 à 23:59 CAT. Candidature via le portail Baobab. Il s’agit d’un appel réservé aux startups, pas d’une candidature individuelle de participant.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Startup africaine présentant un produit basé sur l'intelligence artificielle",
+          "scene": "Une petite équipe fondatrice présente une démonstration de son produit IA à des visiteurs et mentors dans un espace d'exposition technologique.",
+          "actors_and_objects": [
+            "fondateurs adultes",
+            "ordinateur ou écran de démonstration",
+            "visiteurs",
+            "prototype logiciel"
+          ],
+          "action": "démontrer un produit IA et échanger avec l'écosystème",
+          "environment": "espace d'exposition ou salon technologique générique",
+          "composition": "équipe et démonstration au premier plan, visiteurs en arrière-plan",
+          "visual_style": "photographie événementielle premium",
+          "mood_and_lighting": "entrepreneuriat, crédibilité, opportunités",
+          "color_palette": "bleu profond, cyan et tons neutres",
+          "must_include": [
+            "équipe startup",
+            "produit IA en démonstration",
+            "interaction avec des visiteurs"
+          ],
+          "must_avoid": [
+            "logo Deep Learning Indaba",
+            "logos de sponsors inventés",
+            "pitch financier ou montant inventé",
+            "représenter une startup comme déjà sélectionnée"
+          ],
+          "factual_basis": [
+            "Startup Track pour startups africaines IA/ML/DL",
+            "exposition, pitch et mentorat possibles"
+          ],
+          "uncertainties": [
+            "sélection requise; candidature distincte de la participation comme délégué"
+          ]
+        },
+        "generation_prompt": "Create a premium realistic event photograph in a wide 16:9 landscape composition. A small team of African startup founders is demonstrating an artificial-intelligence product to visitors at a contemporary technology exhibition. One founder operates a laptop or display while another explains the product to interested attendees. Place the founders and their working demonstration prominently in the foreground, with a few visitors softly visible behind them. Use realistic devices, natural professional interaction, balanced exhibition lighting and a deep-blue, cyan and neutral color palette. Keep the product interface generic and non-readable. Do not include sponsor marks, event logos, invented revenue figures or any indication that the startup has already been selected. No logo or typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-015-V2",
+      "opportunity_id": "TI-OPP-015",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – African Startups Track\",\n  \"description\": \"Le Deep Learning Indaba invite les startups africaines qui utilisent l’IA, le machine learning ou le deep learning pour résoudre des problèmes concrets sur le continent à candidater à son Startup Track. Les startups sélectionnées pourront présenter leur produit, participer à une exposition, à des sessions de pitch et de mentorat, et rencontrer des sponsors, chercheurs et acteurs de l’écosystème.\",\n  \"category\": \"Appel à startups\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"Johannesburg, Afrique du Sud\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2027-01-13\",\n  \"target_audience\": \"Startups africaines exploitant l’IA, le machine learning ou le deep learning pour répondre à des enjeux réels en Afrique.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Échéance le 13 janvier 2027 à 23:59 CAT. Candidature via le portail Baobab. Il s’agit d’un appel réservé aux startups, pas d’une candidature individuelle de participant.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Startup africaine présentant un produit basé sur l'intelligence artificielle",
+          "scene": "Un mentor et deux fondateurs échangent autour d'un ordinateur montrant une interface logicielle abstraite.",
+          "actors_and_objects": [
+            "fondateurs adultes",
+            "ordinateur ou écran de démonstration",
+            "visiteurs",
+            "prototype logiciel"
+          ],
+          "action": "démontrer un produit IA et échanger avec l'écosystème",
+          "environment": "espace d'exposition ou salon technologique générique",
+          "composition": "plan moyen rapproché, personnes et ordinateur dans une scène unique",
+          "visual_style": "photographie documentaire",
+          "mood_and_lighting": "échange constructif et développement entrepreneurial",
+          "color_palette": "bleu profond, bois et lumière naturelle",
+          "must_include": [
+            "équipe startup",
+            "produit IA en démonstration",
+            "interaction avec des visiteurs"
+          ],
+          "must_avoid": [
+            "logo Deep Learning Indaba",
+            "logos de sponsors inventés",
+            "pitch financier ou montant inventé",
+            "représenter une startup comme déjà sélectionnée"
+          ],
+          "factual_basis": [
+            "Startup Track pour startups africaines IA/ML/DL",
+            "exposition, pitch et mentorat possibles"
+          ],
+          "uncertainties": [
+            "sélection requise; candidature distincte de la participation comme délégué"
+          ]
+        },
+        "generation_prompt": "Create a natural documentary photograph in a wide 16:9 frame. Two adult African startup founders discuss their generic AI software product with a mentor around a laptop in a professional meeting space. Focus on feedback and product development rather than a funding announcement. Medium shot, natural light, deep-blue and warm wood palette. Keep the interface unreadable; no event logo, sponsor branding, invented financial figures or selection badge.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-016-V1",
+      "opportunity_id": "TI-OPP-016",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – candidature comme participant (Delegate)\",\n  \"description\": \"Le Deep Learning Indaba ouvre les candidatures pour participer à son édition 2027, destinée aux étudiants, chercheurs et praticiens d’Afrique et d’ailleurs. La dixième édition se tiendra à l’Université du Witwatersrand, à Johannesburg, et réunira la communauté africaine et internationale du machine learning autour de conférences, ateliers et échanges.\",\n  \"category\": \"Conférence scientifique\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"University of the Witwatersrand, Johannesburg, Afrique du Sud\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2027-01-10\",\n  \"target_audience\": \"Étudiants, chercheurs et praticiens d’Afrique et d’autres régions.\",\n  \"application_status\": \"open\",\n  \"notes\": \"La page principale annonce que les candidatures pour participer comme delegate sont ouvertes jusqu’au 10 janvier 2027. Les conditions de prise en charge financière doivent être vérifiées dans le formulaire ; ne pas promettre de bourse de voyage sans confirmation.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Communauté africaine et internationale réunie pour une conférence sur le machine learning",
+          "scene": "Un public de chercheurs, étudiants et praticiens assiste à une présentation sur l'intelligence artificielle dans un auditorium universitaire.",
+          "actors_and_objects": [
+            "public adulte diversifié",
+            "intervenant sur scène",
+            "écran de présentation abstrait",
+            "auditorium"
+          ],
+          "action": "assister à une conférence et échanger autour du machine learning",
+          "environment": "auditorium universitaire contemporain à Johannesburg, sans bâtiment identifiable",
+          "composition": "vue depuis le fond de la salle vers la scène, public visible en silhouette et intervenant",
+          "visual_style": "photographie événementielle réaliste",
+          "mood_and_lighting": "communauté, apprentissage, inspiration",
+          "color_palette": "bleu, violet discret et lumière de scène",
+          "must_include": [
+            "auditorium",
+            "public de conférence",
+            "présentation liée à l'IA"
+          ],
+          "must_avoid": [
+            "logo Deep Learning Indaba",
+            "visages de personnalités identifiables",
+            "texte ou programme inventé",
+            "promesse de prise en charge financière"
+          ],
+          "factual_basis": [
+            "édition 2027 à University of the Witwatersrand, Johannesburg",
+            "candidatures comme participant"
+          ],
+          "uncertainties": [
+            "conditions de financement de la participation à vérifier"
+          ]
+        },
+        "generation_prompt": "Create a realistic professional conference photograph in a wide 16:9 landscape frame. A diverse audience of adult students, researchers and practitioners is attending a machine-learning conference in a contemporary university auditorium in Johannesburg. Show the scene from the rear or middle of the room, with audience members in the foreground and a speaker presenting an artificial-intelligence topic at the front beside a simple abstract display. Capture a genuine academic community atmosphere with balanced auditorium lighting, subtle stage illumination, deep-blue and restrained violet tones. Do not depict an identifiable public figure or specific speaker. Avoid university crests, event logos, readable programme text and any promise of travel funding. No title or typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-016-V2",
+      "opportunity_id": "TI-OPP-016",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Deep Learning Indaba 2027 – candidature comme participant (Delegate)\",\n  \"description\": \"Le Deep Learning Indaba ouvre les candidatures pour participer à son édition 2027, destinée aux étudiants, chercheurs et praticiens d’Afrique et d’ailleurs. La dixième édition se tiendra à l’Université du Witwatersrand, à Johannesburg, et réunira la communauté africaine et internationale du machine learning autour de conférences, ateliers et échanges.\",\n  \"category\": \"Conférence scientifique\",\n  \"organizer\": \"Deep Learning Indaba\",\n  \"location\": \"University of the Witwatersrand, Johannesburg, Afrique du Sud\",\n  \"start_date\": \"2027-07-11\",\n  \"deadline\": \"2027-01-10\",\n  \"target_audience\": \"Étudiants, chercheurs et praticiens d’Afrique et d’autres régions.\",\n  \"application_status\": \"open\",\n  \"notes\": \"La page principale annonce que les candidatures pour participer comme delegate sont ouvertes jusqu’au 10 janvier 2027. Les conditions de prise en charge financière doivent être vérifiées dans le formulaire ; ne pas promettre de bourse de voyage sans confirmation.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Communauté africaine et internationale réunie pour une conférence sur le machine learning",
+          "scene": "Des chercheurs et étudiants discutent en petits groupes dans un foyer universitaire pendant une pause.",
+          "actors_and_objects": [
+            "public adulte diversifié",
+            "intervenant sur scène",
+            "écran de présentation abstrait",
+            "auditorium"
+          ],
+          "action": "assister à une conférence et échanger autour du machine learning",
+          "environment": "auditorium universitaire contemporain à Johannesburg, sans bâtiment identifiable",
+          "composition": "plan large horizontal, groupes répartis dans une même scène cohérente",
+          "visual_style": "photographie documentaire",
+          "mood_and_lighting": "communauté, ouverture et partage",
+          "color_palette": "tons neutres, bleu et lumière naturelle",
+          "must_include": [
+            "auditorium",
+            "public de conférence",
+            "présentation liée à l'IA"
+          ],
+          "must_avoid": [
+            "logo Deep Learning Indaba",
+            "visages de personnalités identifiables",
+            "texte ou programme inventé",
+            "promesse de prise en charge financière"
+          ],
+          "factual_basis": [
+            "édition 2027 à University of the Witwatersrand, Johannesburg",
+            "candidatures comme participant"
+          ],
+          "uncertainties": [
+            "conditions de financement de la participation à vérifier"
+          ]
+        },
+        "generation_prompt": "Create a documentary event photograph in a wide 16:9 frame. Adult students, researchers and practitioners exchange ideas in small groups during a break at a university machine-learning gathering. Use one coherent foyer scene with natural interactions, neutral badges without writing, soft daylight and subtle blue accents. Avoid identifiable speakers, event logos, readable signage or any suggestion that travel funding is guaranteed.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-017-V1",
+      "opportunity_id": "TI-OPP-017",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Road to SWEAT 2027 – Pitch Competition\",\n  \"description\": \"Road to SWEAT 2027 est une compétition de pitch destinée aux startups en phase pré-seed ou seed. Les candidatures sélectionnées participeront aux qualifications en ligne SWEAT100, puis à des demi-finales et à une finale en direct lors de SWEAT Africa. Les fondateurs peuvent présenter leur innovation à des investisseurs africains et internationaux et concourir pour une part d’un prix annoncé pouvant atteindre un million de rands.\",\n  \"category\": \"Concours de startups\",\n  \"organizer\": \"SWEAT Africa\",\n  \"location\": \"Candidatures internationales ; finale à Boschendal, Cape Winelands, Afrique du Sud\",\n  \"start_date\": \"2027-03-16\",\n  \"deadline\": \"2027-01-22\",\n  \"target_audience\": \"Startups pré-seed ou seed, quel que soit leur pays, répondant aux critères de traction, chiffre d’affaires, levée et participation des fondateurs.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Candidature gratuite. Le formulaire accepte des entreprises de n’importe quel pays, mais impose notamment une preuve de traction et des plafonds de levée et de revenus. Finale de SWEAT Africa les 16–17 mars 2027.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Fondateurs de startup présentant leur entreprise à des investisseurs",
+          "scene": "Une fondatrice ou un fondateur présente un pitch devant un petit groupe d'investisseurs dans un cadre professionnel.",
+          "actors_and_objects": [
+            "fondateurs adultes",
+            "investisseurs",
+            "écran de pitch sans texte lisible",
+            "prototype ou produit"
+          ],
+          "action": "présenter une startup et convaincre un jury d'investisseurs",
+          "environment": "salle de pitch ou scène de festival entrepreneurial",
+          "composition": "présentateur au premier plan, jury visible, cadrage horizontal",
+          "visual_style": "photographie éditoriale premium",
+          "mood_and_lighting": "ambition, confiance, croissance",
+          "color_palette": "noir doux, bleu profond et lumière chaude",
+          "must_include": [
+            "fondateur de startup",
+            "présentation orale",
+            "jury ou investisseurs"
+          ],
+          "must_avoid": [
+            "logos SWEAT",
+            "billets ou montants de financement inventés",
+            "présenter les finalistes comme déjà sélectionnés",
+            "texte lisible"
+          ],
+          "factual_basis": [
+            "Road to SWEAT 2027 Pitch Competition",
+            "parcours de sélection en ligne puis finale à SWEAT Africa"
+          ],
+          "uncertainties": [
+            "candidature réservée aux startups répondant aux critères de traction et de stade"
+          ]
+        },
+        "generation_prompt": "Create a polished startup event photograph in a wide 16:9 landscape composition. An early-stage startup founder is presenting a company and product idea to a small panel of investors in a professional pitch room or entrepreneurial festival setting. The founder stands beside a simple display while the investors listen attentively. Frame the presenter in the foreground and keep the panel clearly visible, capturing a confident but realistic business-pitch moment. Use warm key lighting on the presenter, balanced room illumination, deep-blue and soft-charcoal tones with warm highlights. Keep the screen free of legible text. Do not include a SWEAT logo, currency symbols, invented investment amounts or any suggestion that the startup has already reached the finals. No headline or typography.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-017-V2",
+      "opportunity_id": "TI-OPP-017",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"Road to SWEAT 2027 – Pitch Competition\",\n  \"description\": \"Road to SWEAT 2027 est une compétition de pitch destinée aux startups en phase pré-seed ou seed. Les candidatures sélectionnées participeront aux qualifications en ligne SWEAT100, puis à des demi-finales et à une finale en direct lors de SWEAT Africa. Les fondateurs peuvent présenter leur innovation à des investisseurs africains et internationaux et concourir pour une part d’un prix annoncé pouvant atteindre un million de rands.\",\n  \"category\": \"Concours de startups\",\n  \"organizer\": \"SWEAT Africa\",\n  \"location\": \"Candidatures internationales ; finale à Boschendal, Cape Winelands, Afrique du Sud\",\n  \"start_date\": \"2027-03-16\",\n  \"deadline\": \"2027-01-22\",\n  \"target_audience\": \"Startups pré-seed ou seed, quel que soit leur pays, répondant aux critères de traction, chiffre d’affaires, levée et participation des fondateurs.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Candidature gratuite. Le formulaire accepte des entreprises de n’importe quel pays, mais impose notamment une preuve de traction et des plafonds de levée et de revenus. Finale de SWEAT Africa les 16–17 mars 2027.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Fondateurs de startup présentant leur entreprise à des investisseurs",
+          "scene": "Deux fondateurs répètent leur présentation devant un écran neutre avant une séance de sélection.",
+          "actors_and_objects": [
+            "fondateurs adultes",
+            "investisseurs",
+            "écran de pitch sans texte lisible",
+            "prototype ou produit"
+          ],
+          "action": "présenter une startup et convaincre un jury d'investisseurs",
+          "environment": "salle de pitch ou scène de festival entrepreneurial",
+          "composition": "plan moyen de côté, fondateurs et support de présentation visibles",
+          "visual_style": "illustration éditoriale semi-réaliste",
+          "mood_and_lighting": "préparation, énergie et ambition",
+          "color_palette": "bleu nuit, gris et lumière chaude",
+          "must_include": [
+            "fondateur de startup",
+            "présentation orale",
+            "jury ou investisseurs"
+          ],
+          "must_avoid": [
+            "logos SWEAT",
+            "billets ou montants de financement inventés",
+            "présenter les finalistes comme déjà sélectionnés",
+            "texte lisible"
+          ],
+          "factual_basis": [
+            "Road to SWEAT 2027 Pitch Competition",
+            "parcours de sélection en ligne puis finale à SWEAT Africa"
+          ],
+          "uncertainties": [
+            "candidature réservée aux startups répondant aux critères de traction et de stade"
+          ]
+        },
+        "generation_prompt": "Create a semi-realistic editorial illustration in a wide 16:9 frame. Two startup founders rehearse a pitch beside a laptop and a simple neutral presentation screen in a professional workspace. Show preparation and discussion around a generic product rather than a confirmed final-stage event. Dynamic but credible lighting, deep navy, soft grey and warm highlights. No logos, invented investment figures, readable business metrics or finalist badges.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-018-V1",
+      "opportunity_id": "TI-OPP-018",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AT SPARK AFRICA 2027 – Innovation Challenge\",\n  \"description\": \"AT SPARK AFRICA met en lumière des innovations de technologies d’assistance développées par de jeunes entreprises africaines, des équipes de recherche et des équipes étudiantes d’universités africaines. Les candidatures doivent expliquer le problème traité, le fonctionnement de la solution, son caractère innovant et son impact potentiel. Huit finalistes sont attendus à Dakar pour présenter leurs projets dans le cadre d’AT EXPO AFRICA.\",\n  \"category\": \"Concours d’innovation\",\n  \"organizer\": \"AT EXPO AFRICA\",\n  \"location\": \"Dakar, Sénégal\",\n  \"start_date\": \"2027-06-03\",\n  \"deadline\": \"2027-01-31\",\n  \"target_audience\": \"Jeunes entreprises enregistrées en Afrique, groupes de recherche et équipes étudiantes d’universités africaines travaillant sur les technologies d’assistance.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Échéance le 31 janvier 2027. Événement AT EXPO AFRICA du 3 au 5 juin 2027 à Dakar. La page prévoit une session de pitch et une candidature par e-mail ; vérifier les critères détaillés pour les entreprises et les équipes universitaires.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Équipe étudiante africaine présentant une technologie d'assistance",
+          "scene": "Une équipe montre un prototype d'aide à l'accessibilité à un petit groupe de visiteurs dans un espace d'exposition technologique.",
+          "actors_and_objects": [
+            "étudiants ou jeunes chercheurs adultes",
+            "prototype d'assistance",
+            "visiteurs",
+            "table de démonstration"
+          ],
+          "action": "démontrer une solution technologique améliorant l'accessibilité",
+          "environment": "salon d'innovation ou espace universitaire",
+          "composition": "prototype au premier plan, équipe en interaction, format paysage",
+          "visual_style": "photographie documentaire réaliste",
+          "mood_and_lighting": "inclusion, ingéniosité, impact humain",
+          "color_palette": "bleu, blanc et accents chauds",
+          "must_include": [
+            "prototype de technologie d'assistance",
+            "équipe africaine",
+            "démonstration à des visiteurs"
+          ],
+          "must_avoid": [
+            "stéréotypes du handicap",
+            "montrer une personne comme simple accessoire",
+            "logo AT EXPO AFRICA",
+            "inventer le produit précis"
+          ],
+          "factual_basis": [
+            "AT SPARK AFRICA 2027",
+            "technologies d'assistance et candidatures d'entreprises, chercheurs ou équipes étudiantes"
+          ],
+          "uncertainties": [
+            "la solution précise n'est pas indiquée dans la fiche"
+          ]
+        },
+        "generation_prompt": "Create a respectful documentary event photograph in a wide 16:9 landscape frame. An African student or research team is demonstrating an assistive technology prototype at a university innovation showcase or technology exhibition. Show a practical accessibility device or tool on a demonstration table while team members explain how it works to a small group of interested visitors. Keep the prototype clearly visible in the foreground and capture a natural, inclusive interaction. Use soft bright exhibition lighting, realistic materials, blue and white tones with warm human colors. Do not invent the exact product or use disability as a stereotype; no person should appear merely as a prop. Keep the venue unbranded, with no event logo or legible labels. No text overlay.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-018-V2",
+      "opportunity_id": "TI-OPP-018",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AT SPARK AFRICA 2027 – Innovation Challenge\",\n  \"description\": \"AT SPARK AFRICA met en lumière des innovations de technologies d’assistance développées par de jeunes entreprises africaines, des équipes de recherche et des équipes étudiantes d’universités africaines. Les candidatures doivent expliquer le problème traité, le fonctionnement de la solution, son caractère innovant et son impact potentiel. Huit finalistes sont attendus à Dakar pour présenter leurs projets dans le cadre d’AT EXPO AFRICA.\",\n  \"category\": \"Concours d’innovation\",\n  \"organizer\": \"AT EXPO AFRICA\",\n  \"location\": \"Dakar, Sénégal\",\n  \"start_date\": \"2027-06-03\",\n  \"deadline\": \"2027-01-31\",\n  \"target_audience\": \"Jeunes entreprises enregistrées en Afrique, groupes de recherche et équipes étudiantes d’universités africaines travaillant sur les technologies d’assistance.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Échéance le 31 janvier 2027. Événement AT EXPO AFRICA du 3 au 5 juin 2027 à Dakar. La page prévoit une session de pitch et une candidature par e-mail ; vérifier les critères détaillés pour les entreprises et les équipes universitaires.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Équipe étudiante africaine présentant une technologie d'assistance",
+          "scene": "Des concepteurs observent un utilisateur tester un prototype d'assistance et discutent des améliorations possibles.",
+          "actors_and_objects": [
+            "étudiants ou jeunes chercheurs adultes",
+            "prototype d'assistance",
+            "visiteurs",
+            "table de démonstration"
+          ],
+          "action": "démontrer une solution technologique améliorant l'accessibilité",
+          "environment": "salon d'innovation ou espace universitaire",
+          "composition": "plan moyen à hauteur des personnes, prototype entre les participants",
+          "visual_style": "illustration éditoriale réaliste",
+          "mood_and_lighting": "respect, collaboration et amélioration",
+          "color_palette": "tons naturels, bleu doux et blanc",
+          "must_include": [
+            "prototype de technologie d'assistance",
+            "équipe africaine",
+            "démonstration à des visiteurs"
+          ],
+          "must_avoid": [
+            "stéréotypes du handicap",
+            "montrer une personne comme simple accessoire",
+            "logo AT EXPO AFRICA",
+            "inventer le produit précis"
+          ],
+          "factual_basis": [
+            "AT SPARK AFRICA 2027",
+            "technologies d'assistance et candidatures d'entreprises, chercheurs ou équipes étudiantes"
+          ],
+          "uncertainties": [
+            "la solution précise n'est pas indiquée dans la fiche"
+          ]
+        },
+        "generation_prompt": "Create a respectful realistic editorial illustration in a 16:9 landscape frame. A small design team discusses a generic assistive technology prototype with an adult user who is testing it, all interacting as equal collaborators. Focus on the shared device and feedback process rather than a medical setting. Natural expressions, inclusive workspace, soft daylight and gentle blue-white palette. Do not invent a specific disability, device, logo or clinical context.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-019-V1",
+      "opportunity_id": "TI-OPP-019",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"NewSpace Africa Conference 2027 – Startup Pitch Competition\",\n  \"description\": \"La NewSpace Africa Startup Pitch Competition invite des startups du secteur spatial africain à présenter leur entreprise et leur projet devant un jury. Les candidatures doivent inclure un pitch deck de cinq à dix diapositives. Cinq finalistes seront sélectionnés et invités à pitcher en direct lors de la NewSpace Africa Conference 2027 à Dakar.\",\n  \"category\": \"Concours de startups spatiales\",\n  \"organizer\": \"NewSpace Africa Conference / Space in Africa\",\n  \"location\": \"Dakar, Sénégal\",\n  \"start_date\": \"2027-04-20\",\n  \"deadline\": \"2027-01-30\",\n  \"target_audience\": \"Startups du secteur spatial et des technologies spatiales en Afrique.\",\n  \"application_status\": \"announced_not_yet_open\",\n  \"notes\": \"Le calendrier officiel indexé annonce l’ouverture des candidatures le 28 décembre 2026, une clôture le 30 janvier 2027 et une finale de pitch le 20 avril 2027. Au 27 décembre, l’appel est annoncé mais son portail n’est pas encore ouvert. La page web a présenté une protection anti-robot lors de la vérification.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Une startup africaine du secteur spatial présente une innovation devant un jury",
+          "scene": "Des fondateurs expliquent un concept de technologie spatiale à un panel, avec une maquette technique générique sur la table.",
+          "actors_and_objects": [
+            "fondateurs adultes",
+            "maquette technique spatiale abstraite",
+            "jury",
+            "pitch deck"
+          ],
+          "action": "présenter une entreprise et un projet de technologie spatiale",
+          "environment": "espace de conférence technologique générique à Dakar",
+          "composition": "maquette au premier plan, fondateurs derrière et jury visible",
+          "visual_style": "photographie technologique éditoriale",
+          "mood_and_lighting": "ambition et exploration, éclairage d'exposition froid",
+          "color_palette": "bleu nuit, argent et blanc",
+          "must_include": [
+            "startup spatiale africaine",
+            "présentation devant un jury",
+            "support de pitch"
+          ],
+          "must_avoid": [
+            "fusée au décollage",
+            "logo d'agence spatiale",
+            "satellite spécifique inventé",
+            "logo NewSpace Africa"
+          ],
+          "factual_basis": [
+            "Startup Pitch Competition du secteur spatial africain",
+            "pitch deck de cinq à dix diapositives",
+            "cinq finalistes annoncés"
+          ],
+          "uncertainties": [
+            "la technologie exacte de chaque startup n'est pas précisée; ouverture annoncée le 28 décembre 2026"
+          ]
+        },
+        "generation_prompt": "Create a premium technology event photograph in a wide 16:9 frame. African space-sector startup founders pitch a project to a judging panel, with a generic space-technology hardware model on the table and a neutral presentation display behind them. Do not assume the product is a satellite or rocket. Cool exhibition lighting, precise metallic detail, midnight-blue and silver tones. No agency emblem, event logo, launch scene, readable slide or invented sponsor.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-019-V2",
+      "opportunity_id": "TI-OPP-019",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"NewSpace Africa Conference 2027 – Startup Pitch Competition\",\n  \"description\": \"La NewSpace Africa Startup Pitch Competition invite des startups du secteur spatial africain à présenter leur entreprise et leur projet devant un jury. Les candidatures doivent inclure un pitch deck de cinq à dix diapositives. Cinq finalistes seront sélectionnés et invités à pitcher en direct lors de la NewSpace Africa Conference 2027 à Dakar.\",\n  \"category\": \"Concours de startups spatiales\",\n  \"organizer\": \"NewSpace Africa Conference / Space in Africa\",\n  \"location\": \"Dakar, Sénégal\",\n  \"start_date\": \"2027-04-20\",\n  \"deadline\": \"2027-01-30\",\n  \"target_audience\": \"Startups du secteur spatial et des technologies spatiales en Afrique.\",\n  \"application_status\": \"announced_not_yet_open\",\n  \"notes\": \"Le calendrier officiel indexé annonce l’ouverture des candidatures le 28 décembre 2026, une clôture le 30 janvier 2027 et une finale de pitch le 20 avril 2027. Au 27 décembre, l’appel est annoncé mais son portail n’est pas encore ouvert. La page web a présenté une protection anti-robot lors de la vérification.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Une startup africaine du secteur spatial présente une innovation devant un jury",
+          "scene": "Une équipe examine des diapositives de présentation et une maquette de composant spatial dans un espace de travail.",
+          "actors_and_objects": [
+            "fondateurs adultes",
+            "maquette technique spatiale abstraite",
+            "jury",
+            "pitch deck"
+          ],
+          "action": "présenter une entreprise et un projet de technologie spatiale",
+          "environment": "espace de conférence technologique générique à Dakar",
+          "composition": "vue trois-quarts, ordinateur et maquette au premier plan, équipe visible",
+          "visual_style": "illustration éditoriale 3D sobre",
+          "mood_and_lighting": "précision et ambition entrepreneuriale",
+          "color_palette": "bleu profond, argent et gris clair",
+          "must_include": [
+            "startup spatiale africaine",
+            "présentation devant un jury",
+            "support de pitch"
+          ],
+          "must_avoid": [
+            "fusée au décollage",
+            "logo d'agence spatiale",
+            "satellite spécifique inventé",
+            "logo NewSpace Africa"
+          ],
+          "factual_basis": [
+            "Startup Pitch Competition du secteur spatial africain",
+            "pitch deck de cinq à dix diapositives",
+            "cinq finalistes annoncés"
+          ],
+          "uncertainties": [
+            "la technologie exacte de chaque startup n'est pas précisée; ouverture annoncée le 28 décembre 2026"
+          ]
+        },
+        "generation_prompt": "Create a refined 3D editorial illustration in a wide 16:9 landscape frame. A small African space-tech startup team prepares a pitch deck beside a generic aerospace component model in a contemporary workspace. Show the laptop presentation as abstract unreadable slides and keep the hardware deliberately non-specific. Three-quarter view, careful product details, navy, silver and pale grey. No rocket launch, identifiable satellite, agency insignia, event logo or legible text.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    },
+    {
+      "example_id": "TI-OPP-020-V1",
+      "opportunity_id": "TI-OPP-020",
+      "variant_id": 1,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AfricaTech Prize 2027 – VivaTech, RFI et France 24\",\n  \"description\": \"L’AfricaTech Prize récompense les startups basées en Afrique qui utilisent la technologie pour répondre à des défis économiques, sociaux ou environnementaux. Les entreprises candidates peuvent venir de secteurs variés comme la fintech, la santé, le climat, l’agriculture, l’IA, la robotique ou la deeptech. Les 30 meilleures candidatures recevront un pass VivaTech ; six finalistes seront invités à Paris pour pitcher devant un jury d’investisseurs et de décideurs.\",\n  \"category\": \"Prix de l’innovation / startup\",\n  \"organizer\": \"VivaTech, RFI et France 24\",\n  \"location\": \"Startups basées en Afrique ; finale à Paris, France\",\n  \"start_date\": \"2027-06-17\",\n  \"deadline\": \"2027-02-10\",\n  \"target_audience\": \"Startups fondées en 2017 ou après, basées dans un pays africain, commercialisant leur produit sur au moins un marché africain et présentant une traction commerciale démontrable.\",\n  \"application_status\": \"open\",\n  \"notes\": \"La page précise aussi moins de 100 employés et plus de 100 000 USD levés. Clôture le 10 février 2027. Les six finalistes sont invités à VivaTech du 16 au 19 juin 2027 ; soutien au voyage jusqu’à 1 500 € et hébergement annoncés pour les finalistes.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Startup africaine présentant une innovation technologique à impact commercial",
+          "scene": "Une équipe fondatrice présente un produit technologique à des investisseurs et partenaires lors d'un grand salon de l'innovation.",
+          "actors_and_objects": [
+            "fondateurs adultes",
+            "prototype ou produit technologique",
+            "investisseurs",
+            "espace d'exposition"
+          ],
+          "action": "démontrer une solution technologique et présenter sa traction commerciale",
+          "environment": "salon international de l'innovation, sans reproduire une marque ou un stand réel",
+          "composition": "équipe et produit au premier plan, visiteurs et scène en arrière-plan",
+          "visual_style": "photographie événementielle premium",
+          "mood_and_lighting": "croissance, impact, reconnaissance",
+          "color_palette": "bleu profond, blanc et accents lumineux",
+          "must_include": [
+            "startup basée en Afrique",
+            "produit technologique",
+            "présentation devant des partenaires"
+          ],
+          "must_avoid": [
+            "logos VivaTech, RFI ou France 24",
+            "inventer un secteur précis",
+            "affirmer une sélection ou un prix déjà obtenu",
+            "texte ou chiffres commerciaux lisibles",
+            "ne pas choisir un secteur (santé, agriculture, fintech, etc.) pour cette startup en particulier"
+          ],
+          "factual_basis": [
+            "AfricaTech Prize 2027",
+            "startups africaines avec produit commercialisé et traction démontrable",
+            "finale annoncée à Paris"
+          ],
+          "uncertainties": [
+            "le produit et le secteur varient selon la startup; seuls les candidats sélectionnés participent au pitch final"
+          ]
+        },
+        "generation_prompt": "Create a high-end realistic editorial event photograph in a wide 16:9 frame. A team of African startup founders demonstrates an existing but visually generic technology product to business visitors at a large innovation exhibition. Keep the product and professional interaction in focus without assigning a sector, device type or company identity. Bright balanced exhibition lighting, natural skin tones, deep-blue and white palette. No VivaTech, RFI or France 24 logos, invented metrics, readable signs or finalist claims.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "direct_scene"
+    },
+    {
+      "example_id": "TI-OPP-020-V2",
+      "opportunity_id": "TI-OPP-020",
+      "variant_id": 2,
+      "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AfricaTech Prize 2027 – VivaTech, RFI et France 24\",\n  \"description\": \"L’AfricaTech Prize récompense les startups basées en Afrique qui utilisent la technologie pour répondre à des défis économiques, sociaux ou environnementaux. Les entreprises candidates peuvent venir de secteurs variés comme la fintech, la santé, le climat, l’agriculture, l’IA, la robotique ou la deeptech. Les 30 meilleures candidatures recevront un pass VivaTech ; six finalistes seront invités à Paris pour pitcher devant un jury d’investisseurs et de décideurs.\",\n  \"category\": \"Prix de l’innovation / startup\",\n  \"organizer\": \"VivaTech, RFI et France 24\",\n  \"location\": \"Startups basées en Afrique ; finale à Paris, France\",\n  \"start_date\": \"2027-06-17\",\n  \"deadline\": \"2027-02-10\",\n  \"target_audience\": \"Startups fondées en 2017 ou après, basées dans un pays africain, commercialisant leur produit sur au moins un marché africain et présentant une traction commerciale démontrable.\",\n  \"application_status\": \"open\",\n  \"notes\": \"La page précise aussi moins de 100 employés et plus de 100 000 USD levés. Clôture le 10 février 2027. Les six finalistes sont invités à VivaTech du 16 au 19 juin 2027 ; soutien au voyage jusqu’à 1 500 € et hébergement annoncés pour les finalistes.\"\n}\n\nORIENTATION VISUELLE INTERNE : utiliser un point de vue ou un cadrage alternatif à la scène directe, tout en conservant exactement les mêmes faits et sans ajouter de produit, lieu, personne ou technologie non confirmé.",
+      "target": {
+        "visual_brief": {
+          "main_subject": "Startup africaine présentant une innovation technologique à impact commercial",
+          "scene": "Une petite équipe présente un produit générique sur une table de réunion à un investisseur.",
+          "actors_and_objects": [
+            "fondateurs adultes",
+            "prototype ou produit technologique",
+            "investisseurs",
+            "espace d'exposition"
+          ],
+          "action": "démontrer une solution technologique et présenter sa traction commerciale",
+          "environment": "salon international de l'innovation, sans reproduire une marque ou un stand réel",
+          "composition": "plan moyen autour de la table, produit au centre et personnes en interaction",
+          "visual_style": "photographie documentaire premium",
+          "mood_and_lighting": "sérieux, crédibilité et ambition",
+          "color_palette": "bleu profond, bois clair et lumière naturelle",
+          "must_include": [
+            "startup basée en Afrique",
+            "produit technologique",
+            "présentation devant des partenaires"
+          ],
+          "must_avoid": [
+            "logos VivaTech, RFI ou France 24",
+            "inventer un secteur précis",
+            "affirmer une sélection ou un prix déjà obtenu",
+            "texte ou chiffres commerciaux lisibles",
+            "ne pas choisir un secteur (santé, agriculture, fintech, etc.) pour cette startup en particulier"
+          ],
+          "factual_basis": [
+            "AfricaTech Prize 2027",
+            "startups africaines avec produit commercialisé et traction démontrable",
+            "finale annoncée à Paris"
+          ],
+          "uncertainties": [
+            "le produit et le secteur varient selon la startup; seuls les candidats sélectionnés participent au pitch final"
+          ]
+        },
+        "generation_prompt": "Create a premium documentary photograph in a wide 16:9 composition. A small team of African founders explains the value of a generic technology product to an investor across a meeting table. Keep the product abstract and unbranded, without assigning it to health, agriculture, finance or another sector. Medium-wide framing, natural professional interaction, deep-blue and warm wood tones. No company logo, media branding, invented funding figures, sales metrics or finalist badge.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
+          "logo_policy": "The official EventLink logo is added afterward by a separate compositing step.",
+          "factual_policy": "Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them."
+        }
+      },
+      "visual_approach": "alternative_composition"
+    }
+  ]
+}
