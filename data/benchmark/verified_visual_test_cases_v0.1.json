@@ -1,0 +1,32 @@
+[
+  {
+    "test_id": "ZIMG-VAL-001",
+    "opportunity_id": "TI-OPP-005",
+    "source_title": "Continental Youth AI Challenge 2026–2027",
+    "source_facts": [
+      "The challenge invites young innovators to propose an AI solution for an African challenge.",
+      "Displayed themes include African languages, agriculture and food sovereignty, health, education, employment, climate, commerce, public services, and open innovation.",
+      "Registration is announced as free.",
+      "A global grand prize and category prizes are announced."
+    ],
+    "critical_distinctions": [
+      "Free registration does not mean the proposed solution is open-source or free to use.",
+      "The source does not specify a particular AI product, physical device, prototype, or application sector.",
+      "A generic workspace is an illustrative setting, not a claim about the actual event venue."
+    ],
+    "allowed_visual_choices": [
+      "Young innovators collaborating",
+      "One laptop with abstract, non-readable AI/data visualization",
+      "Generic neutral workspace used only as an illustrative setting",
+      "Semi-realistic 3D editorial illustration"
+    ],
+    "forbidden_unverified_claims": [
+      "Open-source requirement or free software",
+      "Specific application sector",
+      "Named product, device, organization, venue, institution, or partner",
+      "Specific prize, statistic, deadline, logo, or award already won"
+    ],
+    "approved_prompt_for_generator_test": "Create a polished semi-realistic 3D editorial illustration in a wide 16:9 landscape frame. Show a small team of young innovators collaborating around one laptop in a contemporary, neutral shared workspace. They are developing an artificial-intelligence solution for a challenge affecting communities across Africa. The laptop displays only an abstract, non-readable AI visualization made of connected nodes and flowing data lines. Keep the application and use case intentionally unspecified: do not depict a clinic, farm, school, financial service, robot, or any other single sector. Show active discussion, one person pointing toward the screen and others contributing. Use one coherent scene, a medium-wide three-quarter camera view, clear visual hierarchy with the team and laptop as central subjects, subtle depth, warm natural daylight, restrained midnight-blue and cyan accents, and natural colors. This is an editorial illustration of an open AI challenge, not a documentary depiction of the actual event, venue, or participants. Do not invent an event venue, organizer branding, logos, award ceremony, trophy, prize amount, deadline, named institution, specific product, physical prototype, or sector-specific AI application. No readable text, letters, numbers, signage, watermark, or collage panels. One unified scene.",
+    "status": "human-reviewed prompt; not a raw uncorrected QLoRA output"
+  }
+]
