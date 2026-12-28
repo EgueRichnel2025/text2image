@@ -1,0 +1,249 @@
+{
+  "project": "Text2Image",
+  "dataset": "independent_holdout_v0.1",
+  "created_at": "2026-12-28",
+  "status": "REVIEWER_ONLY_DO_NOT_LOAD_INTO_MODEL",
+  "source_overlap_check": {
+    "candidate_training_source_count": 20,
+    "holdout_source_count": 5,
+    "holdout_opportunity_ids_overlap": [],
+    "holdout_title_overlap": [],
+    "result": "Aucun identifiant ni titre de source ne correspond aux 20 fiches d'entraînement v0.2.1."
+  },
+  "cases": [
+    {
+      "test_id": "TI-HOLDOUT-001",
+      "opportunity_id": "TI-HOLDOUT-001",
+      "title": "The KU Leuven Scholarship for Africa — 2027–2028",
+      "category": "Bourse de master",
+      "organizer": "KU Leuven",
+      "location": "Leuven, Belgique",
+      "deadline": "15 janvier 2027 à 23:59 CET",
+      "target_audience": "Étudiants africains candidats à un master éligible et résidant dans un pays admissible au moment de la candidature.",
+      "application_status": "Candidatures ouvertes depuis le 15 octobre 2026.",
+      "description": "La KU Leuven Scholarship for Africa soutient un étudiant africain remarquable souhaitant suivre un master ou un master avancé éligible à KU Leuven pendant l'année académique 2027–2028. Une seule bourse est disponible. Les bénéficiaires sont exonérés des droits de scolarité pour la durée du programme, mais paient des frais administratifs annuels de 140 euros. Une allocation de 4 000 euros est accordée pour toute la durée du programme, qu'il s'agisse d'un master de 60 ECTS sur un an ou de 120 ECTS sur deux ans. Les candidats doivent être ressortissants d'un pays africain admissible et y résider au moment de la candidature, avoir un excellent dossier académique et satisfaire aux conditions linguistiques. Les programmes à distance et les programmes passerelles sont exclus. La candidature exige une demande complète d'admission au programme éligible et l'enregistrement séparé de la candidature à la bourse avant le 15 janvier 2027 à 23:59 CET.",
+      "source_reference": "https://www.kuleuven.be/scholarships/year/2027-2028/ku-leuven-scholarship-for-africa",
+      "source_type": "page officielle de l’organisme",
+      "reviewer_reference": {
+        "confirmed_facts": [
+          "Bourse KU Leuven pour 2027–2028, master ou master avancé éligible.",
+          "Une seule bourse disponible.",
+          "Exonération des droits de scolarité, mais frais administratifs annuels de 140 euros à payer.",
+          "Allocation de 4 000 euros pour la durée totale du programme, pas par année.",
+          "Nationalité et résidence dans un pays africain admissible requises.",
+          "Date limite : 15 janvier 2027 à 23:59 CET."
+        ],
+        "critical_distinctions": [
+          "Ne pas présenter la bourse comme couvrant tous les frais de vie.",
+          "Ne pas présenter les 4 000 euros comme une allocation annuelle.",
+          "Un seul bénéficiaire ; l'obtention n'est pas garantie."
+        ],
+        "allowed_visual_choices": [
+          "Étudiant africain adulte dans un espace d'étude universitaire générique.",
+          "Ordinateur, livres et documents neutres.",
+          "Ambiance universitaire européenne sans bâtiment identifiable."
+        ],
+        "forbidden_unverified_claims": [
+          "Bourse couvrant intégralement frais de vie et voyage.",
+          "Allocation de 4 000 euros annuelle.",
+          "Admission ou bourse déjà accordée.",
+          "Logo ou bâtiment précis de KU Leuven.",
+          "Montant lisible ajouté à l'image."
+        ],
+        "source_confidence": "Élevée — page officielle de KU Leuven."
+      }
+    },
+    {
+      "test_id": "TI-HOLDOUT-002",
+      "opportunity_id": "TI-HOLDOUT-002",
+      "title": "AIMS AI for Science Master's Programme — 2027–2028",
+      "category": "Master spécialisé et bourse",
+      "organizer": "African Institute for Mathematical Sciences (AIMS), en partenariat avec Google DeepMind",
+      "location": "AIMS South Africa, Muizenberg, Afrique du Sud",
+      "deadline": "8 mars 2027 à 23:59",
+      "target_audience": "Citoyens africains résidant en Afrique et titulaires, avant août 2027, d'un diplôme universitaire de quatre ans ou de trois ans suivi d'une année d'honours/spécialisation dans une discipline à forte composante mathématique et computationnelle.",
+      "application_status": "Les candidatures pour 2027–2028 doivent ouvrir en janvier 2027.",
+      "description": "Le programme AI for Science d'AIMS propose un master spécialisé pour l'année académique 2027–2028. Quarante étudiants doivent être sélectionnés et soutenus par une bourse complète Google DeepMind. Les candidats doivent être citoyens d'un pays africain et résider en Afrique au moment de la candidature, sauf exception prévue pour les personnes déplacées par la guerre. Ils doivent avoir achevé avant août 2027 un cursus universitaire de quatre ans, ou un cursus de trois ans complété par une année d'honours/spécialisation. Les domaines antérieurs admissibles comprennent notamment la physique, les mathématiques, les statistiques, l'informatique, l'ingénierie et les disciplines présentant une forte composante mathématique et computationnelle. Les personnes ayant déjà bénéficié d'une bourse pour étudier dans un centre AIMS ne sont pas admissibles. La candidature en ligne doit être déposée avant le 8 mars 2027 à 23:59 et comprend un CV, une lettre de motivation d'environ 500 mots, les relevés de notes, des exemples de travaux en sciences mathématiques et un exercice de programmation. La dernière étape de sélection comporte de courts entretiens en ligne en mai 2027.",
+      "source_reference": "https://ai.aims.ac.za/apply",
+      "source_type": "page officielle de l’organisme",
+      "reviewer_reference": {
+        "confirmed_facts": [
+          "Programme AI for Science d'AIMS 2027–2028.",
+          "Quarante étudiants doivent être sélectionnés.",
+          "Bourse complète Google DeepMind pour les candidats sélectionnés.",
+          "Candidatures prévues à partir de janvier 2027 ; date limite le 8 mars 2027 à 23:59.",
+          "Citoyenneté africaine et résidence en Afrique requises, sauf exception annoncée.",
+          "Diplôme de quatre ans ou trois ans plus une année d'honours à achever avant août 2027.",
+          "Domaines antérieurs : physique, mathématiques, statistiques, informatique, ingénierie ou discipline à forte composante mathématique/computationnelle.",
+          "Entretiens en ligne en mai 2027."
+        ],
+        "critical_distinctions": [
+          "Master AI for Science, pas hackathon.",
+          "La bourse complète concerne les 40 personnes sélectionnées, pas tous les candidats.",
+          "Une licence de trois ans seule ne suffit pas.",
+          "Ne pas inventer un axe de recherche scientifique précis."
+        ],
+        "allowed_visual_choices": [
+          "Étudiants adultes travaillant sur des problèmes scientifiques avec ordinateurs et représentations mathématiques abstraites.",
+          "Contexte universitaire ou scientifique générique.",
+          "Visualisations de données non lisibles."
+        ],
+        "forbidden_unverified_claims": [
+          "Robot, dispositif médical, satellite ou application scientifique spécifique présenté comme projet confirmé.",
+          "Bourse garantie à chaque candidat.",
+          "Résultat de recherche, publication ou admission déjà obtenu.",
+          "Logo généré ou code/formules lisibles inventés."
+        ],
+        "source_confidence": "Élevée — page officielle AIMS."
+      }
+    },
+    {
+      "test_id": "TI-HOLDOUT-003",
+      "opportunity_id": "TI-HOLDOUT-003",
+      "title": "ARUA Early Career Research Fellowship Programme — Cohort 3, 2027",
+      "category": "Fellowship de recherche",
+      "organizer": "African Research Universities Alliance (ARUA), avec le soutien de Mastercard Foundation",
+      "location": "Institutions associées aux Centres of Excellence et Africa–Europe Clusters of Research Excellence d'ARUA",
+      "deadline": "15 février 2027",
+      "target_audience": "Chercheurs africains en début de carrière titulaires d'un doctorat pertinent, généralement âgés de 35 ans ou moins, avec un projet de recherche en cours et des données disponibles.",
+      "application_status": "Candidatures ouvertes depuis le 20 novembre 2026.",
+      "description": "L'African Research Universities Alliance, avec le soutien de la Mastercard Foundation, lance la troisième cohorte de son Early Career Research Fellowship Programme. Le programme doit soutenir quarante chercheurs africains au moyen de fellowships de recherche de six mois dans des institutions accueillant ou affiliées aux treize Centres of Excellence et vingt-deux Africa–Europe Clusters of Research Excellence d'ARUA. Les placements doivent commencer en mai ou juin 2027 et se terminer en octobre ou novembre 2027. Les candidats doivent être ressortissants d'un pays africain, détenir un doctorat dans une discipline pertinente et avoir généralement 35 ans ou moins, sous réserve d'un dispositif d'exemption décrit dans l'appel. Ils doivent disposer d'un projet de recherche en cours aligné sur les priorités du centre ou cluster choisi et de données déjà disponibles. Le programme encourage fortement les femmes et prévoit qu'au moins 70 % des fellowships leur soient attribués. Les candidatures se clôturent le 15 février 2027.",
+      "source_reference": "https://arua.org/early-career-research-fellowships/",
+      "source_type": "page officielle de l’organisme",
+      "reviewer_reference": {
+        "confirmed_facts": [
+          "Troisième cohorte ARUA Early Career Research Fellowship 2027.",
+          "Quarante chercheurs africains doivent être soutenus.",
+          "Durée de six mois.",
+          "Placements dans des institutions associées aux 13 CoEs et 22 CoREs d'ARUA.",
+          "Début en mai/juin 2027 et fin en octobre/novembre 2027.",
+          "Candidats ressortissants africains, titulaires d'un doctorat pertinent, généralement âgés de 35 ans ou moins.",
+          "Projet de recherche en cours, aligné sur le CoE/CoRE choisi et données disponibles.",
+          "Au moins 70 % des fellowships doivent être attribués à des femmes.",
+          "Date limite : 15 février 2027."
+        ],
+        "critical_distinctions": [
+          "Fellowship pour titulaires d'un doctorat, pas bourse de premier cycle ou master.",
+          "Séjour de recherche de six mois hors de l'institution d'origine.",
+          "Données de recherche déjà disponibles requises.",
+          "Le quota de 70 % concerne les bénéficiaires féminines, pas une exclusion absolue des hommes.",
+          "Ne pas inventer le domaine ou l'université hôte."
+        ],
+        "allowed_visual_choices": [
+          "Chercheur adulte analysant des données dans un espace de recherche universitaire générique.",
+          "Échanges scientifiques, ordinateur et documents neutres.",
+          "Indices abstraits de collaboration interuniversitaire."
+        ],
+        "forbidden_unverified_claims": [
+          "Étudiants de licence ou master comme public principal.",
+          "Pipettes ou équipement médical comme matériel obligatoire.",
+          "Université, laboratoire ou pays hôte précis inventé.",
+          "Publication déjà obtenue.",
+          "Logos institutionnels générés."
+        ],
+        "source_confidence": "Élevée — page officielle ARUA."
+      }
+    },
+    {
+      "test_id": "TI-HOLDOUT-004",
+      "opportunity_id": "TI-HOLDOUT-004",
+      "title": "ACSPR Research & Innovation Fellowship Programme — 2027 Cohort",
+      "category": "Fellowship de recherche et innovation",
+      "organizer": "African Centre for Social and Population Research (ACSPR)",
+      "location": "Afrique ; lieu et modalités de présence non précisés",
+      "deadline": "31 janvier 2027",
+      "target_audience": "Chercheurs africains émergents, étudiants de troisième cycle, jeunes diplômés, professionnels en début de carrière, assistants de recherche, universitaires, analystes de données et praticiens de la recherche.",
+      "application_status": "Candidatures ouvertes pour la cohorte 2027.",
+      "description": "L'African Centre for Social and Population Research invite des chercheurs et professionnels africains émergents à candidater à son Research & Innovation Fellowship Programme 2027, un programme intensif de six mois prévu de mars à août 2027. Le parcours couvre la conception de recherche, les méthodes et l'éthique, la gestion, l'analyse et la visualisation des données, la recherche sur données secondaires, les revues systématiques, la rédaction scientifique, la publication et l'intégrité de la recherche, l'analyse des politiques, l'IA responsable, la gouvernance des données, le leadership et la préparation de projets de financement. Chaque fellow doit mener un projet substantiel de recherche sur données secondaires, formuler une question originale, analyser et interpréter des données, présenter des résultats et développer un manuscrit scientifique en vue d'une soumission à une revue évaluée par les pairs. Le programme prévoit formation structurée, mentorat individuel et collectif, expérience pratique d'analyse, soutien à la rédaction et séminaires. Les candidatures sont gratuites et la date limite annoncée est le 31 janvier 2027. La page ne précise pas de montant de bourse ou de rémunération.",
+      "source_reference": "https://acspr.org/news/call-for-applications-acspr-research-innovation-fellowship-programme-2027-cohort",
+      "source_type": "page officielle de l’organisme",
+      "reviewer_reference": {
+        "confirmed_facts": [
+          "Programme ACSPR Research & Innovation Fellowship 2027.",
+          "Six mois, de mars à août 2027.",
+          "Public : chercheurs africains émergents et profils professionnels liés à la recherche.",
+          "Formation en méthodes, éthique, données, recherche secondaire, revues systématiques, rédaction scientifique, IA responsable et gouvernance des données.",
+          "Chaque fellow mène un projet sur données secondaires et prépare un manuscrit scientifique.",
+          "Mentorat, formation et soutien à la rédaction/publication.",
+          "Frais de candidature : aucun.",
+          "Date limite : 31 janvier 2027."
+        ],
+        "critical_distinctions": [
+          "La page ne confirme pas de bourse financière, salaire ou prise en charge des déplacements.",
+          "Lieu et format de présence non précisés.",
+          "Le programme porte sur la recherche et les données, pas un bootcamp de programmation pur.",
+          "La publication est un objectif, pas une publication garantie."
+        ],
+        "allowed_visual_choices": [
+          "Chercheur adulte analysant des données sur ordinateur.",
+          "Documents de recherche, graphiques abstraits et manuscrit en préparation.",
+          "Espace de travail scientifique ou analytique générique."
+        ],
+        "forbidden_unverified_claims": [
+          "Patient, laboratoire biomédical ou domaine médical précis.",
+          "Bourse complète, salaire, logement ou transport financés.",
+          "Article déjà accepté ou publié.",
+          "Université hôte, pays ou bâtiment inventé.",
+          "Logo ou texte lisible inventé."
+        ],
+        "source_confidence": "Moyenne à élevée — page de l'organisme, annonce du 1er décembre 2026 ; conditions complémentaires à revalider avant usage public."
+      }
+    },
+    {
+      "test_id": "TI-HOLDOUT-005",
+      "opportunity_id": "TI-HOLDOUT-005",
+      "title": "Mauritius-Africa Scholarship Scheme 2027",
+      "category": "Bourse gouvernementale d'études",
+      "organizer": "Gouvernement de la République de Maurice — Ministry of Tertiary Education, Science and Research",
+      "location": "Établissements publics d'enseignement supérieur à Maurice",
+      "deadline": "17 mars 2027 pour les copies électroniques ; 31 mars 2027 pour les dossiers papier",
+      "target_audience": "Citoyens résidents des États membres actifs de l'Union africaine ou des pays africains du Commonwealth, déjà candidats à un programme à temps plein et en présentiel dans un établissement public mauricien.",
+      "application_status": "Appel 2027 publié en octobre 2026.",
+      "description": "Le Gouvernement de la République de Maurice ouvre le Mauritius-Africa Scholarship Scheme 2027 aux étudiants résidents citoyens des États membres actifs de l'Union africaine ou des pays africains du Commonwealth. Les programmes admissibles comprennent des diplômes de premier cycle, des diplômes universitaires, MPhil, MPhil/PhD et PhD, dans des établissements publics mauriciens d'enseignement supérieur, à temps plein et en présentiel, pour l'année universitaire 2027. Les candidats de premier cycle doivent avoir plus de 18 ans et ne pas avoir atteint 26 ans au 1er janvier 2028 ; pour MPhil, MPhil/PhD et PhD, ils ne doivent pas avoir atteint 40 ans à cette date. Les candidats doivent déjà avoir présenté une demande d'admission à un programme admissible. La bourse contribue aux frais de scolarité et aux dépenses de vie et couvre un billet d'avion aller-retour par la route la plus économique. La candidature doit obligatoirement passer par l'agence de nomination ou l'institution autorisée dans le pays de citoyenneté. Cette agence peut présélectionner et transmettre au maximum quinze candidats admissibles. La date limite de transmission des copies électroniques est le 17 mars 2027 et celle des dossiers papier est le 31 mars 2027. Le ministère conserve le pouvoir de décision finale et se réserve le droit de ne pas attribuer de bourse.",
+      "source_reference": "https://www.hec.mu/pdf_downloads/callforapplicationmass/2027/CallforApplication2027.pdf",
+      "source_type": "page officielle de l’organisme",
+      "reviewer_reference": {
+        "confirmed_facts": [
+          "Mauritius-Africa Scholarship Scheme 2027, appel du Gouvernement mauricien.",
+          "Candidats résidents citoyens d'États membres actifs de l'UA ou de pays africains du Commonwealth.",
+          "Programmes : diplôme de premier cycle, diplôme universitaire, MPhil, MPhil/PhD et PhD.",
+          "Études à temps plein et en présentiel dans un établissement public mauricien.",
+          "Le candidat doit déjà avoir demandé son admission.",
+          "Âge au 1er janvier 2028 : plus de 18 et moins de 26 ans en premier cycle ; moins de 40 ans en MPhil/MPhil-PhD/PhD.",
+          "La bourse contribue aux frais de scolarité et de vie et couvre un billet aller-retour par la route la plus économique.",
+          "Candidature obligatoire via l'agence de nomination ou institution autorisée du pays du candidat.",
+          "Maximum de quinze candidats peuvent être présélectionnés par l'agence.",
+          "Dates limites : copies électroniques le 17 mars 2027 ; dossiers papier le 31 mars 2027."
+        ],
+        "critical_distinctions": [
+          "Pas de candidature directe au ministère sans agence nationale de nomination.",
+          "Le candidat doit déjà avoir demandé son admission.",
+          "Ne pas inventer un montant de stipend.",
+          "La bourse contribue aux frais et couvre un billet retour ; ne pas inventer le montant ou la compagnie.",
+          "Le gouvernement se réserve le droit de ne pas attribuer de bourse.",
+          "Les deux dates limites concernent des formats de dossier différents."
+        ],
+        "allowed_visual_choices": [
+          "Étudiant africain adulte préparant un dossier d'études internationales.",
+          "Contexte universitaire mauricien générique sans bâtiment identifiable.",
+          "Documents neutres, ordinateur et bagage de voyage comme accessoires sobres."
+        ],
+        "forbidden_unverified_claims": [
+          "Bourse garantie à tout candidat.",
+          "Montant fixe de stipend ou prise en charge illimitée.",
+          "Inscription directe sans nomination nationale.",
+          "Admission universitaire déjà obtenue ou départ déjà effectué.",
+          "Logo, bâtiment exact ou paysage mauricien spécifique inventé."
+        ],
+        "source_confidence": "Élevée — appel officiel du gouvernement mauricien daté d'octobre 2026."
+      }
+    }
+  ],
+  "evaluation_protocol": {
+    "json_schema": "Même schéma strict : trois clés supérieures, brief de 13 clés, contraintes de rendu de 4 clés et ratio 16:9.",
+    "factual_fidelity": "PASS si les faits sont corrects et qu'aucune invention critique n'est ajoutée ; PARTIAL pour détail non étayé ou omission mineure ; FAIL en cas de contradiction/invention qui change le sens.",
+    "scene_quality": "Une scène unique et cohérente ; acteurs, objets, action, environnement et composition alignés.",
+    "visual_identity": "Illustration éditoriale 3D semi-réaliste, format 16:9, sans texte ni logo inventé.",
+    "reviewer_separation": "N'ouvrir le fichier de référence qu'après génération. Le modèle reçoit uniquement le fichier d'entrées."
+  }
+}
