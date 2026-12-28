@@ -6,6 +6,7 @@
 - Nouveau notebook Kaggle v0.2 avec traçage du prompt système et archive de résultats vérifiée en fin d'exécution.
 - Correction du manifeste : l'étape de validation structurelle est marquée `passed` avant la validation sémantique.
 - Ajout d'une revue factuelle explicite, liée par SHA-256 aux artefacts ; le mode de génération de production refuse les plans non approuvés ou modifiés.
+- Préparation d'un dataset candidat v0.2.2 corrigé sur les 40 cibles ; l'ancien v0.2.1 et son adaptateur restent inchangés.
 
 ## 0.3.0 — restructuration du dépôt
 - Centralisation du code, des données, des notebooks, de la documentation et des artefacts v0.2.1.

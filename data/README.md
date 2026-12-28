@@ -4,7 +4,12 @@
 benchmark/opportunities_pilot_v0.1.json contains the source opportunity records used by the pilot. The Markdown rendering and opportunity template sit alongside it.
 
 ## Training data
-training/ contains the original v0.1 and v0.2 archives, the v0.2.1 candidate archive and its expanded JSON pair file. Do not overwrite historical versions.
+
+- `visual_planning_pairs_pilot_v0.2.1_candidate.json` and its ZIP archive are the immutable source used for adapter v0.2.1 training.
+- `visual_planning_pairs_pilot_v0.2.2_candidate.json` and its ZIP archive are a semantic-cleanup candidate derived from v0.2.1. It preserves the same 40 example IDs but corrects unsupported gendering, palette/light separation, and one repeated phrase.
+- `benchmark/reports/AUDIT_DATASET_V0.2.2_CANDIDATE_2026-12-28.md` records the changes and limits.
+
+Do not overwrite historical data or adapters. v0.2.2 has not been used for training; a human annotation review and a separate training decision remain required.
 
 ## Benchmark data
 benchmark/ contains earlier visual briefs and prompt revisions, controlled visual test cases and the independent holdout. The holdout input and reviewer reference are deliberately stored in separate subdirectories.
