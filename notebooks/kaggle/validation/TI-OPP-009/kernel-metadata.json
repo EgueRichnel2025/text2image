@@ -1,0 +1,17 @@
+{
+  "id": "cephasegue/text2image-ti-opp-009-validation",
+  "title": "Text2Image TI-OPP-009 Validation",
+  "code_file": "text2image-ti-opp-009-validation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "cephasegue/text2image-eventlink-pilot"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

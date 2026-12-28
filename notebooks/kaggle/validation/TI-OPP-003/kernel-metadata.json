@@ -1,0 +1,16 @@
+{
+  "id": "habiregue/text2image-ti-opp-003-validation",
+  "title": "Text2Image \u2014 Validation TI-OPP-003",
+  "code_file": "text2image-ti-opp-003-validation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "habiregue/text2image-eventlink-pilot"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
