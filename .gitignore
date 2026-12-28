@@ -33,3 +33,9 @@ temp/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated notebooks and Python build metadata
+notebooks/generated/
+*.egg-info/
+build/
+dist/
