@@ -1,0 +1,279 @@
+{
+  "project": "Text2Image",
+  "component": "visual_planner",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_license": "Apache-2.0 (model card; vérifier les conditions avant redistribution)",
+  "method": "QLoRA NF4 4-bit + PEFT LoRA",
+  "created_at_utc": "2026-12-28T18:52:48.528346+00:00",
+  "gpu": "Tesla T4",
+  "gpu_vram_gib": 14.56219482421875,
+  "compute_dtype": "torch.bfloat16",
+  "dataset": {
+    "dataset_version": "0.2.1-candidate",
+    "total_examples": 40,
+    "dataset_archive_sha256": "e85b88423be279d057e8ebb56346566900966cced500423b71cd59128b9b1bf9",
+    "source_groups": 20,
+    "train_source_groups": 16,
+    "validation_source_groups": 2,
+    "internal_dev_source_groups": 2,
+    "train_examples": 32,
+    "validation_examples": 4,
+    "internal_dev_examples": 4,
+    "seed": 20261228,
+    "train_example_ids": [
+      "TI-OPP-001-V1",
+      "TI-OPP-001-V2",
+      "TI-OPP-002-V1",
+      "TI-OPP-002-V2",
+      "TI-OPP-003-V1",
+      "TI-OPP-003-V2",
+      "TI-OPP-004-V1",
+      "TI-OPP-004-V2",
+      "TI-OPP-006-V1",
+      "TI-OPP-006-V2",
+      "TI-OPP-007-V1",
+      "TI-OPP-007-V2",
+      "TI-OPP-008-V1",
+      "TI-OPP-008-V2",
+      "TI-OPP-009-V1",
+      "TI-OPP-009-V2",
+      "TI-OPP-010-V1",
+      "TI-OPP-010-V2",
+      "TI-OPP-012-V1",
+      "TI-OPP-012-V2",
+      "TI-OPP-013-V1",
+      "TI-OPP-013-V2",
+      "TI-OPP-014-V1",
+      "TI-OPP-014-V2",
+      "TI-OPP-016-V1",
+      "TI-OPP-016-V2",
+      "TI-OPP-017-V1",
+      "TI-OPP-017-V2",
+      "TI-OPP-018-V1",
+      "TI-OPP-018-V2",
+      "TI-OPP-019-V1",
+      "TI-OPP-019-V2"
+    ],
+    "validation_example_ids": [
+      "TI-OPP-011-V1",
+      "TI-OPP-011-V2",
+      "TI-OPP-015-V1",
+      "TI-OPP-015-V2"
+    ],
+    "internal_dev_example_ids": [
+      "TI-OPP-005-V1",
+      "TI-OPP-005-V2",
+      "TI-OPP-020-V1",
+      "TI-OPP-020-V2"
+    ],
+    "internal_dev_source_ids": [
+      "TI-OPP-005",
+      "TI-OPP-020"
+    ]
+  },
+  "training": {
+    "epochs_completed": 8,
+    "best_validation_loss": 1.345904678106308,
+    "learning_rate": 0.0001,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "max_length": 2048
+  },
+  "internal_dev_comparison": {
+    "baseline_format_pass_rate": 0.0,
+    "finetuned_format_pass_rate": 1.0,
+    "internal_dev_examples": 4,
+    "best_validation_loss": 1.345904678106308
+  },
+  "baseline_dev_results": [
+    {
+      "opportunity_id": "TI-OPP-005",
+      "example_id": "TI-OPP-005-V1",
+      "variant_id": 1,
+      "prediction": "{\n  \"visual_brief\": {\n    \"main_subject\": \"Jeunes innovateurs en train de concevoir une solution d'IA pour un enjeu africain\",\n    \"scene\": \"Une salle de conférence ouverte, avec des écrans projetés montrant des défis africains, des équipes de jeunes innovateurs assis ou debout, en train de discuter et de concevoir des solutions d'IA, sous un ciel bleu et un soleil doux\",\n    \"actors_and_objects\": \"Jeunes innovateurs en jeans et chemises, écrans montrant des défis africains, un tableau de présentation, un ordinateur portable, des outils de conception d'IA, un écran de l'organisateur\",\n    \"action\": \"Les jeunes innovateurs sont en train de collaborer sur un projet d'IA, avec des écrans montrant des défis africains, des équipes de travail, et une ambiance de brainstorming\",\n    \"environment\": \"Salle de conférence moderne, lumière naturelle, ambiance créative, avec des éléments de design et de technologie\",\n    \"composition\": \"Équilibre entre la scène centrale (jeunes innovateurs) et les éléments secondaires (écrans, ordinateurs), avec une composition narrative et un contraste entre l'humain et la technologie\",\n    \"visual_style\": \"Modern, minimaliste, avec des couleurs pastel et des textures de surface\",\n    \"mood_and_lighting\": \"Séduisant, inspirant, avec des éclairages directs et éclairages d'ambiance\",\n    \"color_palette\": \"Bleu ciel, gris neutre, vert et orange pour les écrans et les outils de conception\",\n    \"must_include\": [\"jeunes innovateurs\", \"écrans\", \"ordinateurs\", \"tableau de présentation\"],\n    \"must_avoid\": [\"mosaïque de fenêtres\", \"scènes passe-partout\", \"éléments décoratifs non liés au contenu\"],\n    \"factual_basis\": \"Faites référence aux informations fournies dans la fiche source, sans modification ou invention de contenu\",\n    \"uncertainties\": \"L'exactitude des dates et des délais est incertaine, ainsi que la disponibilité des écrans et des outils de conception\"\n  },\n  \"generation_prompt\": \"A modern and creative scene of young innovators working on an AI solution for a pressing African challenge. The scene is set in a sleek conference room with large screens displaying African challenges, the young innovators in jeans and shirts, working together on laptops and tablets. The lighting is warm and inviting, with a soft blue sky and a sunny day. The composition balances the human element with technology, with a focus on the collaborative process. The color palette is pastel with a touch of green and orange. The mood is inspiring and innovative. The visual style is minimalistic and modern, with a focus on clarity and storytelling. The scene shows the young innovators in the center, surrounded by screens and tools, with a clear narrative of their work. The environment is contemporary and professional, with a sense of creativity and innovation.\",\n  \"rendering_constraints\": {\n    \"aspect_ratio\": \"16:9\",\n    \"text_policy\": \"No text overlay\",\n    \"logo_policy\": \"No logo required\",\n    \"factual_policy\": \"No fictional elements\"\n  }\n}",
+      "json_valid": true,
+      "top_level_schema_ok": true,
+      "brief_is_object": true,
+      "brief_schema_ok": true,
+      "brief_types_ok": false,
+      "brief_missing_keys": [],
+      "brief_extra_keys": [],
+      "prompt_nonempty": true,
+      "rendering_schema_ok": true,
+      "format_pass": false
+    },
+    {
+      "opportunity_id": "TI-OPP-005",
+      "example_id": "TI-OPP-005-V2",
+      "variant_id": 2,
+      "prediction": "{\n  \"visual_brief\": {\n    \"main_subject\": \"Jeunes innovateurs en Afrique en train de concevoir une solution d'IA pour un enjeu africain\",\n    \"scene\": \"Une scène urbaine africaine, à l'ombre d'un arbre, avec des jeunes innovateurs assis autour d'une table de travail, regardant un écran montrant leurs projets d'IA. Le fond est un espace public, avec des écrans partagés et des étagères de livres et de documents.\",\n    \"actors_and_objects\": \"Jeunes innovateurs en Afrique, un écran interactif, des livres et documents, un arbre, des écrans partagés, un tableau de travail, des écrans de présentation, un écran de l'organisateur, un écran de la page officielle, un écran de la deadline\",\n    \"action\": \"Les jeunes innovateurs sont en train de discuter et de tester leurs solutions d'IA, avec des écrans montrant les détails de leur projet.\",\n    \"environment\": \"Un espace public, avec des écrans partagés et des étagères de livres et de documents. Le temps est hivernal, avec une lumière douce et un cadrage réaliste.\",\n    \"composition\": \"Une composition réaliste et lisible, avec une attention particulière aux éléments de l'IA et de l'innovation.\",\n    \"visual_style\": \"Style réaliste, avec des textures et des couleurs vives, mais sans éléments trop décoratifs.\",\n    \"mood_and_lighting\": \"Un mélange de lumière douce et d'ombre, pour créer un effet réaliste et émotionnel.\",\n    \"color_palette\": \"Couleurs vives et contrastées, avec des teintes de gris et de bleu pour rappeler l'innovation et l'avenir.\",\n    \"must_include\": [\"jeunes innovateurs\", \"écran interactif\", \"livres et documents\", \"tableau de travail\", \"écrans partagés\", \"écran de l'organisateur\", \"écran de la page officielle\", \"écran de la deadline\"],\n    \"must_avoid\": [\"mosaïque de fenêtres\", \"scènes passe-partout\", \"produits non confirmés\", \"technologies non étayés\"],\n    \"factual_basis\": \"Les faits de la fiche source sont strictement conservés, sans ajout de contenu non vérifié.\",\n    \"uncertainties\": \"L'exactitude des dates et des délais est incertaine, ainsi que la disponibilité des écrans et des documents.\"\n  },\n  \"generation_prompt\": \"A realistic scene of young African innovators working on an AI solution for a pressing African issue. They are sitting around a table with a shared screen showing their project details. The background is a public space with shelves of books and documents. The lighting is soft and natural, with a mix of shadows and highlights. The style is realistic with vibrant colors and realistic textures. The mood is innovative and forward-thinking. The color palette includes bright and contrasting colors with gray and blue tones. The scene should be clear and readable, focusing on the key elements of the AI challenge and the young innovators. The prompt should include specific details such as the shared screen, the books and documents, the table, and the public space. Avoid any elements that are not supported by the source data, such as fictional locations or technologies.\",\n  \"rendering_constraints\": {\n    \"aspect_ratio\": \"16:9\",\n    \"text_policy\": \"No text overlay\",\n    \"logo_policy\": \"No logo placement\",\n    \"factual_policy\": \"No fictional elements\"\n  }\n}",
+      "json_valid": true,
+      "top_level_schema_ok": true,
+      "brief_is_object": true,
+      "brief_schema_ok": true,
+      "brief_types_ok": false,
+      "brief_missing_keys": [],
+      "brief_extra_keys": [],
+      "prompt_nonempty": true,
+      "rendering_schema_ok": true,
+      "format_pass": false
+    },
+    {
+      "opportunity_id": "TI-OPP-020",
+      "example_id": "TI-OPP-020-V1",
+      "variant_id": 1,
+      "prediction": "{\n  \"visual_brief\": {\n    \"main_subject\": \"AfricaTech Prize 2027 - VivaTech, RFI et France 24\",\n    \"scene\": \"Une scène de finale de prix, avec des startups africaines en train de présenter leurs solutions technologiques à un jury d'investisseurs et de décideurs, à Paris, France.\",\n    \"actors_and_objects\": \"Six startups africaines en train de présenter leurs projets, un jury d'investisseurs et de décideurs, un podium, des écrans montrant les défis économiques, sociaux et environnementaux qu'elles combattent, un décor architectural de Paris.\",\n    \"action\": \"Les startups présentent leurs solutions technologiques devant un jury, avec des écrans montrant les défis qu'elles combattent.\",\n    \"environment\": \"Un environnement urbain de Paris, avec des bâtiments architecturaux, des rues, et des écrans lumineux.\",\n    \"composition\": \"Une composition dynamique, avec une focalisation sur les startups en train de présenter leurs projets, et un cadre narratif qui montre l'activité centrale de l'opportunité.\",\n    \"visual_style\": \"Un style réaliste, avec des textures et des couleurs vives, en écho à l'innovation et à l'audace des startups africaines.\",\n    \"mood_and_lighting\": \"Un mélange de lumière vive et de lumière tamisée, pour créer un effet dramatique et inspirant.\",\n    \"color_palette\": \"Un palette de couleurs vives et contrastantes, avec des teintes bleues et vertes pour rappeler l'innovation et l'environnement, et des teintes dorées et blanches pour rappeler l'audace et l'innovation.\",\n    \"must_include\": [\"six startups africaines\", \"jury d'investisseurs et de décideurs\", \"écrans montrant les défis économiques, sociaux et environnementaux\", \"décor architectural de Paris\"],\n    \"must_avoid\": [\"scènes passe-partout\", \"mosaïques de fenêtres\", \"scènes trop abstraites\"],\n    \"factual_basis\": \"Les faits confirmés incluent la date de la finale (2027-06-17), le lieu (Paris, France), les startups basées en Afrique, et le fait que les six finalistes reçoivent un pass VivaTech.\",\n    \"uncertainties\": \"L'exactitude des données de l'entreprise, la date exacte de la finale, et la quantité exacte de startups incluses dans la scène sont incertaines.\"\n  },\n  \"generation_prompt\": \"A realistic scene of a final round of the AfricaTech Prize 2027, featuring six African startups presenting their technological solutions to a panel of investors and industry leaders in Paris, France. The scene captures the dynamic energy of the event with vibrant colors and detailed textures. The startups are central to the composition, surrounded by screens showing the challenges they address, and a architectural backdrop of Paris. The lighting is a mix of bright and soft light to create a dramatic and inspiring atmosphere. The color palette includes bold blues and greens for innovation and environmental themes, with gold and white accents for audacity and innovation. The focus is on the startups' presentation, with a clear narrative flow and a realistic visual style.\",\n  \"rendering_constraints\": {\n    \"aspect_ratio\": \"16:9\",\n    \"text_policy\": \"No text or logos\",\n    \"logo_policy\": \"No logo or branding\",\n    \"factual_policy\": \"No fictional elements\"\n  }\n}",
+      "json_valid": true,
+      "top_level_schema_ok": true,
+      "brief_is_object": true,
+      "brief_schema_ok": true,
+      "brief_types_ok": false,
+      "brief_missing_keys": [],
+      "brief_extra_keys": [],
+      "prompt_nonempty": true,
+      "rendering_schema_ok": true,
+      "format_pass": false
+    },
+    {
+      "opportunity_id": "TI-OPP-020",
+      "example_id": "TI-OPP-020-V2",
+      "variant_id": 2,
+      "prediction": "{\n  \"visual_brief\": {\n    \"main_subject\": \"AfricaTech Prize 2027\",\n    \"scene\": \"Une salle de conférence à Paris, France, où des startups africaines présentent leurs projets à un jury d'investisseurs et de décideurs.\",\n    \"actors_and_objects\": \"Des startups africaines (exemples : RFI, France 24, VivaTech) en train de présenter leurs solutions technologiques, des écrans montrant des données de croissance, un tableau de sélection des finalistes, et des invités en tenue professionnelle.\",\n    \"action\": \"Les startups démontrent leurs innovations, les invités discutent avec les présentateurs, et le public regarde avec curiosité.\",\n    \"environment\": \"Un cadre professionnel, avec des écrans, des tables de conférence, et un décor minimaliste et futuriste.\",\n    \"composition\": \"Un équilibre entre la scène centrale (les startups) et des éléments de contexte (écrans, invités).\",\n    \"visual_style\": \"Minimaliste, futuriste, avec des couleurs sobres et un contraste élevé entre les écrans et les éléments de l'environnement.\",\n    \"mood_and_lighting\": \"Un ambiance calme et inspirante, avec des écrans lumineux et des éclairages directs sur les présentateurs.\",\n    \"color_palette\": \"Bleu et gris pour un look minimaliste, avec des accents de vert et orange pour souligner les startups.\",\n    \"must_include\": [\"AfricaTech Prize 2027\", \"startups africaines\", \"écrans de présentation\", \"invités\", \"tableaux de sélection\"],\n    \"must_avoid\": [\"mosaïque de fenêtres\", \"scènes passe-partout\", \"produits non confirmés\"],\n    \"factual_basis\": \"Les faits sont tirés de la fiche source, sans ajout de contenu non confirmé.\",\n    \"uncertainties\": \"Le nombre exact de startups, le nom des entreprises, et la date précise de la finale sont inconnus.\"\n  },\n  \"generation_prompt\": \"A futuristic conference hall in Paris, France, where African startups are presenting their technological solutions to a panel of investors and industry leaders. The scene features sleek, minimalist tables with screens displaying data and growth metrics. The main subject is the AfricaTech Prize 2027, with the startups at the center of attention. The environment is professional and modern, with high-tech lighting on the presenters. The color palette is a mix of blue and gray, with accents of green and orange to highlight the startups. The mood is inspiring and innovative, with a focus on the future of technology in Africa. The composition balances the central action of the startups with the surrounding environment. The visual style is minimalistic and futuristic, with a strong emphasis on the technology and innovation present in the scene.\",\n  \"rendering_constraints\": {\n    \"aspect_ratio\": \"16:9\",\n    \"text_policy\": \"Texte minimaliste, sans éléments de publicité ou de logos.\",\n    \"logo_policy\": \"Pas de logos ou d'icônes non confirmés.\",\n    \"factual_policy\": \"Toutes les informations sont vérifiées et confirmées par la fiche source.\"\n  }\n}",
+      "json_valid": true,
+      "top_level_schema_ok": true,
+      "brief_is_object": true,
+      "brief_schema_ok": true,
+      "brief_types_ok": false,
+      "brief_missing_keys": [],
+      "brief_extra_keys": [],
+      "prompt_nonempty": true,
+      "rendering_schema_ok": true,
+      "format_pass": false
+    }
+  ],
+  "finetuned_dev_results": [
+    {
+      "opportunity_id": "TI-OPP-005",
+      "example_id": "TI-OPP-005-V1",
+      "variant_id": 1,
+      "prediction": "{\"visual_brief\":{\"main_subject\":\"Jeunes innovateurs proposant une solution d'IA pour un enjeu africain\",\"scene\":\"Un jeune inventeur examine un ordinateur portable et une carte de conception abstraite.\",\"actors_and_objects\":[\"jeune inventeur adulte\",\"ordinateur portable\",\"carte de conception abstraite\",\"ordinateur de bureau\"],\"action\":\"développer et présenter une proposition d'IA pour un problème africain\",\"environment\":\"espace de travail universitaire ou de recherche abstrait\",\"composition\":\"plan moyen large, inventeur au premier plan, carte de conception visible\",\"visual_style\":\"illustration éditoriale 3D semi-réaliste\",\"mood_and_lighting\":\"créativité, ingéniosité, énergie\",\"color_palette\":\"bleu profond, vert naturel et lumière chaude\",\"must_include\":[\"jeunes innovateurs\",\"problème africain\",\"solution d'IA\"],\"must_avoid\":[\"prototype de robot ou de machine à l'ordinateur\",\"logo QUI VIVE\",\"texte lisible\",\"données personnelles identifiables\",\"clôture de concours\"],\"factual_basis\":[\"Continental Youth AI Challenge 2026–2027\",\"défis africains\",\"inscription gratuite\",\"prix global et par catégorie\"],\"uncertainties\":[\"la liste des thèmes affichés sur la page officielle est incomplète\"]},\"generation_prompt\":\"Create a polished semi-realistic 3D editorial illustration in a wide 16:9 landscape composition. Show a young inventor examining a laptop and an abstract design card on a desk. The scene should represent the idea of developing an AI solution for a meaningful African challenge, with clear evidence of a creative process rather than a finished prototype or a robot. Use a medium-wide composition, natural daylight, deep blue and warm green tones, soft focus and readable space. Do not show a machine learning model, event logo, readable text, identifiable people or dates.\",\"rendering_constraints\":{\"aspect_ratio\":\"16:9\",\"text_policy\":\"No readable text, titles, dates, statistics, names or logos inside the generated image.\",\"logo_policy\":\"The official EventLink logo is added afterward by a separate compositing step.\",\"factual_policy\":\"Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them.\"}}",
+      "json_valid": true,
+      "top_level_schema_ok": true,
+      "brief_is_object": true,
+      "brief_schema_ok": true,
+      "brief_types_ok": true,
+      "brief_missing_keys": [],
+      "brief_extra_keys": [],
+      "prompt_nonempty": true,
+      "rendering_schema_ok": true,
+      "format_pass": true
+    },
+    {
+      "opportunity_id": "TI-OPP-005",
+      "example_id": "TI-OPP-005-V2",
+      "variant_id": 2,
+      "prediction": "{\"visual_brief\":{\"main_subject\":\"Jeunes innovateurs proposant une solution d'IA pour un enjeu africain\",\"scene\":\"Un jeune inventeur examine un ordinateur portable et des documents d'idée abstraits.\",\"actors_and_objects\":[\"jeune inventeur adulte\",\"ordinateur portable\",\"documents d'idée abstraits\",\"croquis ou schémas d'IA\"],\"action\":\"développer et tester une proposition d'IA\",\"environment\":\"espace de conception abstrait, sans imagerie générique identifiable\",\"composition\":\"vue trois-quarts sur l'inventeur et les supports d'idée abstraits\",\"visual_style\":\"illustration éditoriale 3D semi-réaliste\",\"mood_and_lighting\":\"créativité, ingéniosité et engagement\",\"color_palette\":\"bleu profond, blanc et accents naturels\",\"must_include\":[\"jeunes innovateurs\",\"proposition d'IA\",\"enjeu africain\"],\"must_avoid\":[\"prototype de machine d'IA générique\",\"logos QUI VIVE\",\"texte inventé\",\"données personnelles identifiables\",\"logo ou vignette de présentation\"],\"factual_basis\":[\"Continental Youth AI Challenge 2026–2027\",\"défis africains\",\"inscription gratuite\",\"prix global et catégories\"],\"uncertainties\":[\"le grand prix de 50 000 USD et les neuf prix de catégorie sont mentionnés dans la description mais non précisés\"]},\"generation_prompt\":\"Create a polished semi-realistic 3D editorial illustration in a wide 16:9 landscape composition. An adult young innovator examines a laptop and abstract idea documents on a desk. The scene is a polished conceptual workspace, not a generic AI prototype or event stage. Use a three-quarter view with the inventor and abstract idea materials as the central focus. Soft blue, white and natural light. No readable text, logos, identifiable people, invented products, data or generic AI machine imagery.\",\"rendering_constraints\":{\"aspect_ratio\":\"16:9\",\"text_policy\":\"No readable text, titles, dates, statistics, names or logos inside the generated image.\",\"logo_policy\":\"The official EventLink logo is added afterward by a separate compositing step.\",\"factual_policy\":\"Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them.\"}}",
+      "json_valid": true,
+      "top_level_schema_ok": true,
+      "brief_is_object": true,
+      "brief_schema_ok": true,
+      "brief_types_ok": true,
+      "brief_missing_keys": [],
+      "brief_extra_keys": [],
+      "prompt_nonempty": true,
+      "rendering_schema_ok": true,
+      "format_pass": true
+    },
+    {
+      "opportunity_id": "TI-OPP-020",
+      "example_id": "TI-OPP-020-V1",
+      "variant_id": 1,
+      "prediction": "{\"visual_brief\":{\"main_subject\":\"Une startup africaine présente son produit ou son concept de technologie.\",\"scene\":\"Une équipe de développeurs discute autour d'une table de travail, avec des prototypes de logiciels ou de dispositifs physiques.\",\"actors_and_objects\":[\"équipe de développeurs\",\"ordinateurs\",\"prototype de logiciel ou appareil physique\"],\"action\":\"discuter et tester des concepts technologiques\",\"environment\":\"espace de développement ou de prototypage abstrait, sans infrastructure industrielle identifiable\",\"composition\":\"plan moyen horizontal, équipe et prototypes dans le même plan, avec une vue légère sur la lumière et l'espace\",\"visual_style\":\"illustration éditoriale 3D semi-réaliste\",\"mood_and_lighting\":\"innovation, collaboration et vision\",\"color_palette\":\"bleu nuit, vert et blanc\",\"must_include\":[\"équipe de développeurs\",\"prototype ou concept technologique\"],\"must_avoid\":[\"prototype réel inventé\",\"logos VivaTech\",\"logo AfricaTech\",\"texte lisible en image\"],\"factual_basis\":[\"AfricaTech Prize\",\"secteurs comme fintech, santé, climat et IA\",\"pass VivaTech\",\"finaliste invitation à Paris\"],\"uncertainties\":[\"la liste des candidatures retenues ne précise pas les secteurs\"]},\"generation_prompt\":\"Create a polished semi-realistic 3D editorial illustration in a wide 16:9 landscape composition. Show a small African startup team discussing and testing a software prototype or a physical device during a development phase. Keep the scene abstract, with no identifiable industrial infrastructure, and include a few team members in the same composition. Use a medium-wide horizontal layout, natural daylight and a calm, collaborative atmosphere. Do not show a real product, an invented logo, readable text, a prize trophy or event logo.\",\"rendering_constraints\":{\"aspect_ratio\":\"16:9\",\"text_policy\":\"No readable text, titles, dates, statistics, names or logos inside the generated image.\",\"logo_policy\":\"The official EventLink logo is added afterward by a separate compositing step.\",\"factual_policy\":\"Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them.\"}}",
+      "json_valid": true,
+      "top_level_schema_ok": true,
+      "brief_is_object": true,
+      "brief_schema_ok": true,
+      "brief_types_ok": true,
+      "brief_missing_keys": [],
+      "brief_extra_keys": [],
+      "prompt_nonempty": true,
+      "rendering_schema_ok": true,
+      "format_pass": true
+    },
+    {
+      "opportunity_id": "TI-OPP-020",
+      "example_id": "TI-OPP-020-V2",
+      "variant_id": 2,
+      "prediction": "{\"visual_brief\":{\"main_subject\":\"Candidate AfricaTech Prize startup founders\",\"scene\":\"A small team of three founders reviewing a business plan and a prototype at a desk in a shared workspace.\",\"actors_and_objects\":[\"three founders\",\"business plan notebook\",\"prototype device\",\"desk with laptop and coffee\"],\"action\":\"review and refine a business proposal for a startup in Africa\",\"environment\":\"shared office workspace in a city, not a specific location listed in the source material\",\"composition\":\"wide landscape view with three people and two devices in the foreground, one large screen visible in the background\",\"visual_style\":\"illustration\",\"mood_and_lighting\":\"professional, collaborative, focused\",\"color_palette\":\"soft blue, warm wood and metal accents\",\"must_include\":[\"founders\",\"prototype device\",\"business plan review\"],\"must_avoid\":[\"AfricaTech Prize logo\",\"AfricaTech Prize certificate\",\"AfricaTech Prize trophy\",\"Africa Prize logo\",\"Africa Prize certificate\",\"Africa Prize trophy\",\"AfricaTech logo\",\"Africa flag\",\"Africa map\",\"AfricaTech website\"],\"factual_basis\":[\"AfricaTech Prize 2027\",\"startups based in Africa using technology to address economic, social or environmental challenges\"],\"uncertainties\":[\"the prize is awarded to startups, not individuals; the final 30 candidates will receive a VivaTech pass\"]},\"generation_prompt\":\"Create a polished wide-landscape illustration in a professional, neutral office setting. Three founding members of a candidate AfricaTech Prize startup review a business plan and a prototype device at a desk. Show them refining a proposal for a startup in Africa, with a laptop, notebook and a small prototype visible. Use a wide composition with two people and one large screen in the foreground, and a soft-blue, wood-and-metal workspace. Avoid a specific African city, AfricaTech logo, prize certificate, trophy, website, flag, map or readable text. Use a warm, collaborative mood with natural lighting and a single desk.\",\"rendering_constraints\":{\"aspect_ratio\":\"16:9\",\"text_policy\":\"No readable text, titles, dates, statistics, names or logos inside the generated image.\",\"logo_policy\":\"The official EventLink event card logo is added afterward by a separate compositing step.\",\"factual_policy\":\"Preserve the source facts. Keep unspecified products, places, people and technologies generic; do not invent them.\"}}",
+      "json_valid": true,
+      "top_level_schema_ok": true,
+      "brief_is_object": true,
+      "brief_schema_ok": true,
+      "brief_types_ok": true,
+      "brief_missing_keys": [],
+      "brief_extra_keys": [],
+      "prompt_nonempty": true,
+      "rendering_schema_ok": true,
+      "format_pass": true
+    }
+  ],
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.6661304011940956,
+      "validation_loss": 2.22839617729187,
+      "optimizer_steps": 8,
+      "elapsed_seconds": 255.1947832107544
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.0618345327675343,
+      "validation_loss": 1.9132441878318787,
+      "optimizer_steps": 16,
+      "elapsed_seconds": 509.82979130744934
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.7156015001237392,
+      "validation_loss": 1.6509391367435455,
+      "optimizer_steps": 24,
+      "elapsed_seconds": 764.9722807407379
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.4142384715378284,
+      "validation_loss": 1.4663966298103333,
+      "optimizer_steps": 32,
+      "elapsed_seconds": 1019.4145181179047
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.1894096173346043,
+      "validation_loss": 1.3701556622982025,
+      "optimizer_steps": 40,
+      "elapsed_seconds": 1273.6413841247559
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.0386995561420918,
+      "validation_loss": 1.3476710319519043,
+      "optimizer_steps": 48,
+      "elapsed_seconds": 1527.789526462555
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.8962131068110466,
+      "validation_loss": 1.345904678106308,
+      "optimizer_steps": 56,
+      "elapsed_seconds": 1781.9005954265594
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.7644061930477619,
+      "validation_loss": 1.3660637736320496,
+      "optimizer_steps": 64,
+      "elapsed_seconds": 2036.668628692627
+    }
+  ],
+  "warning": "Le corpus de 40 cibles synthétiques issues de 20 fiches est trop petit pour prouver une généralisation. Résultat expérimental ; enrichir et relire le corpus avant intégration en production."
+}
