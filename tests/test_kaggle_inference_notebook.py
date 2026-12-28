@@ -4,8 +4,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_DIR = ROOT / "notebooks/kaggle/inference/v0_2_0"
-NOTEBOOK_PATH = NOTEBOOK_DIR / "Text2Image_Visual_Planner_Inference_Kaggle_V0_2.ipynb"
+NOTEBOOK_DIR = ROOT / "notebooks/kaggle/inference/v0_3_1"
+NOTEBOOK_PATH = NOTEBOOK_DIR / "Text2Image_Visual_Planner_Inference_Kaggle_V0_3_1.ipynb"
 METADATA_PATH = NOTEBOOK_DIR / "kernel-metadata.json"
 
 
@@ -22,6 +22,11 @@ class KaggleInferenceNotebookTests(unittest.TestCase):
         cls.all_source = "\n".join(
             "".join(cell.get("source", [])) for cell in cls.notebook["cells"]
         )
+
+    def test_notebook_cells_have_unique_stable_ids(self):
+        cell_ids = [cell.get("id") for cell in self.notebook["cells"]]
+        self.assertTrue(all(isinstance(cell_id, str) and cell_id for cell_id in cell_ids))
+        self.assertEqual(len(cell_ids), len(set(cell_ids)))
 
     def test_notebook_code_cells_compile(self):
         for index, source in enumerate(self.code_cells):
@@ -46,9 +51,9 @@ class KaggleInferenceNotebookTests(unittest.TestCase):
         self.assertIn("plan_opportunity", self.all_source)
 
     def test_notebook_uses_prompt_v03_and_records_its_fingerprint(self):
-        self.assertIn("grounded_coherence_v0.3", self.all_source)
+        self.assertIn("grounded_coherence_v0.3.1", self.all_source)
         self.assertIn("planner_system_prompt_sha256", self.all_source)
-        self.assertIn("text2image_gpu_prompt_v0_3", self.all_source)
+        self.assertIn("text2image_gpu_prompt_v0_3_1", self.all_source)
 
     def test_final_cell_builds_and_verifies_recovery_archive(self):
         final_cell = "".join(self.notebook["cells"][-1]["source"])
