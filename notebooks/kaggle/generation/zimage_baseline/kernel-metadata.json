@@ -1,0 +1,16 @@
+{
+  "id": "habiregue/text2image-z-image-turbo-baseline",
+  "title": "Text2Image Z-Image-Turbo Baseline",
+  "code_file": "text2image-zimage-turbo-baseline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "habiregue/text2image-eventlink-pilot"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
