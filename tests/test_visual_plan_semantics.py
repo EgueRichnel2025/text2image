@@ -133,6 +133,17 @@ class VisualPlanSemanticTests(unittest.TestCase):
         self.assertIn("lighting_description_conflict", codes)
         self.assertTrue(all(issue["severity"] == "warning" for issue in issues))
 
+    def test_common_instruction_bigrams_are_not_repetition_warnings(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a wide 16:9 editorial illustration. Show a neutral team and use a "
+            "balanced view. Do not show a logo. Do not add text. Show a main subject and "
+            "use a clear scene. Review a draft and avoid a stage."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        self.assertNotIn("repeated_prompt_phrases", {issue["code"] for issue in issues})
+
+
     def test_repeated_prompt_phrase_is_a_warning(self):
         plan = valid_plan()
         plan["generation_prompt"] = plan["generation_prompt"].replace(
