@@ -1,0 +1,335 @@
+{
+  "version": "0.3",
+  "created_at": "2026-12-28",
+  "language": "en",
+  "purpose": "Version 0.3: targeted refinement for TI-OPP-001 after V0.2 still produced pseudo-text on the paper and laptop screen. The paper is shown from its completely blank reverse side, and the laptop is fully closed. Other entries and FLUX prompts are preserved.",
+  "shared_generation_settings": {
+    "width": 1024,
+    "height": 576,
+    "aspect_ratio": "16:9",
+    "logo_overlay": false,
+    "embedded_text": false,
+    "same_seed_per_opportunity_across_models": true,
+    "seed_rule": "20261227 + numeric suffix of opportunity_id"
+  },
+  "models": {
+    "flux2_klein_4b": {
+      "model_id": "black-forest-labs/FLUX.2-klein-4B",
+      "prompt_format": "JSON object serialized as a string before inference",
+      "num_inference_steps": 4,
+      "guidance_scale": 1.0,
+      "negative_prompt": null
+    },
+    "z_image_turbo": {
+      "model_id": "Tongyi-MAI/Z-Image-Turbo",
+      "prompt_format": "Detailed natural-language paragraph",
+      "num_inference_steps": 9,
+      "guidance_scale": 0.0,
+      "negative_prompt": null,
+      "note": "The official example uses 9 requested steps, corresponding to 8 DiT forward passes."
+    }
+  },
+  "prompts": [
+    {
+      "opportunity_id": "TI-OPP-001",
+      "flux2_klein_4b_prompt": {
+        "subject": "An African university student preparing an application for an academic scholarship",
+        "action": "Reviewing academic documents and organizing an application beside an open laptop",
+        "setting": "A bright, quiet contemporary library or study space, with no identifiable institution or country",
+        "composition": "Wide 16:9 editorial photograph, medium shot, student placed on the right third, application papers and books visible in the foreground, gentle background depth",
+        "visual_style": "Credible editorial photography, natural human proportions, realistic skin and materials",
+        "lighting": "Soft daylight from a nearby window",
+        "color_palette": "Natural warm neutrals, deep blue accents and restrained warm highlights",
+        "visual_priority": "The student actively studying and the scholarship application documents",
+        "constraints": "Unbranded environment; papers and screens contain no legible generated text; no institutional logo, invented flag, specific campus, or graduation scene; do not add a logo or typography"
+      },
+      "z_image_turbo_prompt": "Create a realistic editorial photograph in a wide 16:9 landscape composition. Show a young adult African university student preparing an academic scholarship application at a desk in a bright, contemporary library or quiet study space. The student is seated on the right third of the frame, with a focused, quietly hopeful expression, holding one ordinary white sheet as if reviewing an application document. IMPORTANT CAMERA-SIDE PAPER RULE: the side of the sheet facing the camera is only the completely blank reverse side. It is a smooth, uninterrupted, matte-white surface with absolutely no marks. The printed side, if any, faces the student and is fully hidden from the camera. The paper is angled slightly away, partly covered by the student's fingers, and kept just outside the sharpest plane of focus. Any additional sheets are stacked face-down inside a closed, plain deep-blue folder; show only the unmarked folder cover and a few clean page edges. Do not show the front of any form, letter, application page, notebook page, or printed document. The laptop is FULLY CLOSED, with its plain, unbranded matte lid facing the camera. There is no visible display, screen, keyboard interface, illuminated text, logo, or device branding. Academic books may appear as simple unbranded objects, but all spines face away or are completely blank. Keep the student's face and natural hands as the main visual focus; the paper is secondary and slightly soft. Use a medium-wide shot, believable human proportions, realistic skin and paper textures, soft daylight from large windows, gentle background depth, and a restrained palette of warm natural neutrals with subtle deep-blue accents. The entire environment is generic and unbranded: no institution names, signs, flags, campus identifiers, logos, badges, seals, stamps, icons, signatures, QR codes, watermarks, borders, decorative graphics, or brand marks. No visible text, letters, numbers, handwriting, printed marks, ruled lines, boxes, symbols, interface elements, or typography anywhere in the image. Do not depict graduation, a completed degree, a specific university, a specific country, or any factual detail not supplied by the opportunity. Photorealistic editorial photography."
+    },
+    {
+      "opportunity_id": "TI-OPP-002",
+      "flux2_klein_4b_prompt": {
+        "subject": "An African woman undergraduate student pursuing university studies",
+        "action": "Studying at a desk with a laptop and books while planning her academic path",
+        "setting": "A contemporary university campus study area in the United Kingdom, represented generically without a recognizable real building",
+        "composition": "Wide 16:9 landscape frame, student slightly left of center, study materials in the foreground and a softly visible campus environment behind her",
+        "visual_style": "Realistic university editorial photography",
+        "lighting": "Clean natural daylight, balanced exposure",
+        "color_palette": "Deep blue, pale stone, natural skin tones and soft daylight",
+        "visual_priority": "The student and her active university study context",
+        "constraints": "Do not show a university logo, coat of arms, readable text, scholarship amount, acceptance certificate or claim of full funding; no identifiable real campus"
+      },
+      "z_image_turbo_prompt": "Create a polished, realistic editorial photograph in a wide 16:9 landscape frame. An African woman undergraduate student is studying at a desk in a contemporary university setting in the United Kingdom. She works with an open laptop and several academic books, concentrating on her studies and planning her university journey. Place her slightly left of center, with the study materials clearly visible in the foreground and a softly blurred, generic campus environment in the background. Natural daylight, credible architecture, realistic skin and hands, a calm academic atmosphere, deep-blue and pale-stone tones. The campus must not resemble a specific identifiable university. Keep the scene unbranded, with no readable text, crest, logo, award amount, acceptance certificate or suggestion that the scholarship covers every expense. No logo or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-003",
+      "flux2_klein_4b_prompt": {
+        "subject": "A small team of young African innovators developing a sustainability-focused idea",
+        "action": "Collaborating around a table to demonstrate a practical prototype and discuss an entrepreneurial solution",
+        "setting": "A neutral innovation workshop or coworking studio",
+        "composition": "Wide 16:9 medium-wide frame, the young team and its prototype clearly visible around the center of the table",
+        "visual_style": "Contemporary documentary photography, authentic collaborative moment",
+        "lighting": "Soft daylight with balanced indoor fill",
+        "color_palette": "Natural greens, deep blue and warm neutral tones",
+        "visual_priority": "The people collaborating and the tangible prototype",
+        "constraints": "Use a generic prototype; no official SDG icons, invented metrics, unsupported sector-specific claims, brand logos or readable text; do not depict a final award ceremony"
+      },
+      "z_image_turbo_prompt": "Create a contemporary documentary-style photograph in a wide 16:9 landscape composition. Show a small team of young African adult innovators collaborating around a worktable in a neutral innovation studio. They are discussing and demonstrating a tangible prototype for a sustainability-related idea, with one person explaining the concept while others examine the prototype and a laptop. Use a medium-wide view so the people, teamwork and prototype are all clear. Soft natural daylight, authentic expressions, realistic hands and materials, natural green accents, deep blue and warm neutral colors. The prototype should remain generic rather than implying a specific technology or sector. Do not include official SDG symbols, invented statistics, brand marks, readable screen text or an award ceremony. No logo or headline."
+    },
+    {
+      "opportunity_id": "TI-OPP-004",
+      "flux2_klein_4b_prompt": {
+        "subject": "A team of young African adults presenting a social or environmental innovation",
+        "action": "Pitching a practical prototype to a small judging panel",
+        "setting": "A contemporary innovation hub or demonstration space in Africa, without identifiable venue branding",
+        "composition": "Wide 16:9 event photograph, presenting team and prototype in the foreground, a small panel listening in the middle background",
+        "visual_style": "Credible event photography with natural expressions and realistic details",
+        "lighting": "Bright indoor event lighting, soft and even",
+        "color_palette": "Deep blue, amber accents and natural warm tones",
+        "visual_priority": "The prototype demonstration and interaction between presenters and judges",
+        "constraints": "Maximum of four visible team members; no country flags, AACOSE logo, invented funding promise, readable presentation text or claim that this is the actual final event"
+      },
+      "z_image_turbo_prompt": "Create a realistic event photograph in a wide 16:9 landscape frame. A small team of young African adults is pitching a practical social or environmental innovation to a judging panel inside a modern innovation hub. The presenters stand beside a tangible prototype and explain how it addresses a real-world problem; a few judges listen attentively in the background. Keep the prototype and the interaction between team and panel as the visual focus. Use a balanced event-lighting setup, authentic expressions, believable body language, deep-blue and amber accents with natural warm tones. Show no more than four presenters. Keep the venue generic and unbranded, with no national flags, logos, readable presentation text, unsupported prize claims or implication that this is the actual final showcase. No logo or title text."
+    },
+    {
+      "opportunity_id": "TI-OPP-005",
+      "flux2_klein_4b_prompt": {
+        "subject": "A small team of young developers designing an artificial-intelligence solution for an African challenge",
+        "action": "Reviewing and testing a software prototype on a laptop",
+        "setting": "A contemporary digital innovation workspace",
+        "composition": "Wide 16:9 medium shot, team and laptop grouped in the foreground, abstract data visualization softly visible behind them",
+        "visual_style": "Semi-realistic editorial 3D illustration with credible human proportions and clean technical detail",
+        "lighting": "Soft cinematic studio lighting",
+        "color_palette": "Midnight blue, cyan and restrained orange highlights",
+        "visual_priority": "The developers, software prototype and abstract AI data context",
+        "constraints": "Data graphics must remain abstract and non-readable; no humanoid robot cliché, company logo, invented numbers or single-sector implication"
+      },
+      "z_image_turbo_prompt": "Create a semi-realistic editorial 3D illustration in a wide 16:9 landscape composition. Show a small team of young developers in a modern digital workspace, gathered around a laptop while designing and testing an artificial-intelligence software prototype for an African challenge. Their attention is on the screen and on each other's ideas. Add subtle abstract data visualizations in the background to suggest AI and computing, without turning the scene into a science-fiction environment. Use a medium camera distance, clear human proportions, natural gestures, detailed but believable devices, soft cinematic lighting, a midnight-blue and cyan palette with restrained orange accents. Keep all data graphics abstract and non-readable. No humanoid robot, brand logo, invented statistics, readable text or suggestion that the challenge belongs to only one sector. No typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-006",
+      "flux2_klein_4b_prompt": {
+        "subject": "A diverse group of African students, researchers and entrepreneurs imagining future solutions for the continent",
+        "action": "Collaborating around a table, arranging concept sketches and discussing possible projects",
+        "setting": "A bright collaborative workshop",
+        "composition": "Wide 16:9 slightly elevated view, group distributed naturally around the table, a simple stylized map silhouette of Africa and project sketches visible",
+        "visual_style": "Contemporary editorial illustration, clean shapes with human warmth",
+        "lighting": "Bright diffuse daylight",
+        "color_palette": "Natural greens, ochre and deep blue",
+        "visual_priority": "The collaborative group, their ideas and the shared future-planning activity",
+        "constraints": "Map must be a simple non-political silhouette without borders; no national boundaries, flags, Open Innovation Africa logo, invented awards or claim that full submissions are already open"
+      },
+      "z_image_turbo_prompt": "Create a contemporary editorial illustration in a wide 16:9 landscape frame. A diverse group of African students, researchers and entrepreneurs is gathered around a large table in a bright collaborative workshop, imagining practical ideas for the continent's future. They exchange sketches, discuss concepts and arrange project notes together. Include a simple stylized silhouette of Africa as a visual reference on the table, with no national borders or political details. Use a slightly elevated camera angle so the group and their shared work are easy to read. Warm human expressions, clean illustrative forms, diffuse daylight, natural greens, ochre and deep blue. Do not include flags, political map boundaries, organization logos, invented prizes or any wording that suggests full project submissions are already open. No legible text or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-007",
+      "flux2_klein_4b_prompt": {
+        "subject": "Young African innovators developing a scientific or engineering solution for the energy sector",
+        "action": "Examining and testing a technical prototype on a laboratory workbench",
+        "setting": "A generic industrial engineering workshop with safe, orderly equipment",
+        "composition": "Wide 16:9 medium shot, the prototype prominent in the foreground and the team interacting behind it",
+        "visual_style": "Realistic industrial editorial photography",
+        "lighting": "Controlled workshop lighting with soft highlights on metal surfaces",
+        "color_palette": "Steel grey, deep blue and subtle safety orange",
+        "visual_priority": "The technical prototype, the young team and the engineering environment",
+        "constraints": "No hazardous activity, company branding, oil-company logos, readable labels or implication that applications are already open in December 2026"
+      },
+      "z_image_turbo_prompt": "Create a realistic industrial editorial photograph in a wide 16:9 landscape composition. Show a small team of young African adult innovators examining and testing a technical prototype on a workbench inside a clean, generic engineering laboratory. The prototype suggests energy infrastructure or storage technology without representing a specific commercial product. Place the device prominently in the foreground and show the team discussing it in the middle of the frame. Use orderly laboratory equipment, safe working conditions, believable tools and materials, controlled workshop lighting, steel-grey surfaces, deep-blue details and subtle safety-orange accents. Do not show dangerous procedures, company branding, oil-company marks, readable labels or signs. Do not imply that the application window is already open in December 2026. No logo or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-008",
+      "flux2_klein_4b_prompt": {
+        "subject": "A young engineering intern working on space technology and artificial intelligence",
+        "action": "Analyzing technical data at a computer workstation",
+        "setting": "A modern aerospace laboratory with a small satellite model in the background",
+        "composition": "Wide 16:9 medium shot, intern in the foreground, workstation visible and satellite model clearly recognizable behind",
+        "visual_style": "Photorealistic technology editorial photography",
+        "lighting": "Cool, balanced laboratory lighting with realistic screen reflections",
+        "color_palette": "Midnight blue, white and brushed metal",
+        "visual_priority": "The intern's technical work and the satellite model",
+        "constraints": "Generic unbranded laboratory; no astronaut, rocket launch, company logo, readable screen text or suggestion that the internship is remote"
+      },
+      "z_image_turbo_prompt": "Create a photorealistic technology editorial photograph in a wide 16:9 landscape frame. A young engineering intern is working at a computer workstation inside a modern aerospace laboratory, carefully analyzing technical data. A small satellite model is visible in the background, clearly suggesting space engineering without becoming a dramatic space scene. Frame the intern in a medium shot, with the workstation in view and the satellite model recognizable over one shoulder. Use realistic screen reflections, precise but generic laboratory equipment, cool balanced lighting, midnight-blue, white and brushed-metal tones. Keep the workplace unbranded. Do not show an astronaut, rocket launch, company logo, readable screen text or remote-work setup. No logo or title."
+    },
+    {
+      "opportunity_id": "TI-OPP-009",
+      "flux2_klein_4b_prompt": {
+        "subject": "An international team of developers collaborating in an online AI hackathon",
+        "action": "Coding and assembling a working software prototype during a remote development sprint",
+        "setting": "Several personal workspaces connected through a virtual collaboration session",
+        "composition": "Wide 16:9 panoramic editorial illustration, a clear multi-window arrangement showing a few participants at their computers, not a grid of tiny unreadable thumbnails",
+        "visual_style": "Polished digital editorial illustration",
+        "lighting": "Consistent soft lighting across the connected workspaces",
+        "color_palette": "Blue, violet and cyan",
+        "visual_priority": "Remote collaboration, coding activity and prototype building",
+        "constraints": "All interface elements abstract and unreadable; no common physical room, date, AI Solution Makers logo, invented prize or legible code"
+      },
+      "z_image_turbo_prompt": "Create a polished digital editorial illustration in a wide 16:9 panoramic composition. Depict an international team of adult developers collaborating remotely during an online AI hackathon. Show a few connected personal workspaces as a balanced multi-window composition: participants working at laptops, discussing ideas through video calls and assembling a software prototype. Make each participant large enough to recognize as part of the collaboration; avoid a crowded grid of tiny thumbnails. Use clear visual hierarchy, realistic workstations, soft consistent lighting, and a blue, violet and cyan palette. Keep every interface abstract and unreadable. Do not place all participants in one physical room. No event logo, date, readable code, invented prize, headline or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-010",
+      "flux2_klein_4b_prompt": {
+        "subject": "A multidisciplinary team participating in an international AI and automation hackathon",
+        "action": "Designing and demonstrating an AI-powered software automation prototype together",
+        "setting": "A contemporary collaborative digital workspace with a generic software demonstration on a screen",
+        "composition": "Wide 16:9 landscape photograph, team in active discussion around a laptop, a large display with abstract workflow graphics behind them",
+        "visual_style": "Realistic editorial technology photography",
+        "lighting": "Soft professional indoor lighting",
+        "color_palette": "Deep blue, cyan and restrained luminous accents",
+        "visual_priority": "The team and the software automation demonstration",
+        "constraints": "No physical robot, Australian flag, Fundex logo, readable interface text, or suggestion that every international participant qualifies for prizes"
+      },
+      "z_image_turbo_prompt": "Create a realistic editorial technology photograph in a wide 16:9 landscape frame. Show a multidisciplinary team of adults collaborating during an international AI and automation hackathon. They are designing and demonstrating a software automation prototype around a laptop, while a larger screen behind them displays simple abstract workflow diagrams. Capture active discussion and practical teamwork, with the people and software demonstration as the clear focus. Use a contemporary, unbranded workspace, believable devices, soft professional lighting, deep-blue and cyan tones with restrained luminous accents. Keep the automation concept digital rather than depicting a physical robot. Do not show an Australian flag, event logo, readable interface text or any claim that all international participants are eligible for prizes. No title or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-011",
+      "flux2_klein_4b_prompt": {
+        "subject": "Young developers building an artificial-intelligence demonstration during a practical online hackathon",
+        "action": "Learning, coding, testing a prototype and receiving guidance from a mentor",
+        "setting": "A contemporary digital workshop or collaborative learning space",
+        "composition": "Wide 16:9 medium-wide documentary photograph, small team working at laptops, mentor interacting with the group, screen kept in the background",
+        "visual_style": "Natural documentary photography",
+        "lighting": "Soft daylight and neutral indoor fill",
+        "color_palette": "Blue, green and natural light tones",
+        "visual_priority": "Hands-on learning, mentor interaction and the AI prototype",
+        "constraints": "No national flags, Africoders logo, readable screen text or unsupported claim of unrestricted worldwide eligibility; do not depict an official final venue"
+      },
+      "z_image_turbo_prompt": "Create a natural documentary photograph in a wide 16:9 landscape composition. A small team of young adult developers is taking part in a practical AI hackathon, working together at laptops to build and test a software demonstration. A mentor stands beside the team and offers guidance while the participants discuss their ideas. Show a real learning moment rather than a staged award ceremony. Use a contemporary digital workshop, medium-wide framing, natural expressions, believable hands and devices, soft daylight and a blue-and-green color palette. Keep the screens abstract and non-readable. Do not show national flags, the Africoders logo, a specific official venue or a claim of unrestricted worldwide eligibility. No legible text or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-012",
+      "flux2_klein_4b_prompt": {
+        "subject": "An African artificial-intelligence researcher preparing and sharing original scientific work",
+        "action": "Reviewing a research manuscript and discussing findings with a small group of peers",
+        "setting": "A generic university research room",
+        "composition": "Wide 16:9 scientific editorial photograph, researcher and manuscript in the foreground, a few colleagues and an abstract presentation screen in the background",
+        "visual_style": "Credible academic editorial photography",
+        "lighting": "Soft daylight with restrained indoor fill",
+        "color_palette": "Deep blue, white and warm wood",
+        "visual_priority": "The researcher's work, paper manuscript and peer discussion",
+        "constraints": "No conference-stage implication, acceptance award, Deep Learning Indaba logo, readable invented equations or fabricated research results"
+      },
+      "z_image_turbo_prompt": "Create a credible academic editorial photograph in a wide 16:9 landscape frame. Show an African researcher working on an artificial-intelligence or machine-learning manuscript in a generic university research room. The researcher reviews printed pages beside a laptop and discusses the work with a small group of peers. An abstract presentation screen may appear in the background, but the setting should feel like research collaboration rather than a confirmed conference stage. Use natural expressions, realistic printed pages and devices, soft daylight, deep-blue and white tones with warm wood accents. Do not show an acceptance medal, award, event logo, invented equations, readable fabricated results or a claim that the article has already been accepted. No title text."
+    },
+    {
+      "opportunity_id": "TI-OPP-013",
+      "flux2_klein_4b_prompt": {
+        "subject": "A facilitator leading a practical artificial-intelligence workshop",
+        "action": "Guiding a small group of adult participants through a hands-on computer exercise",
+        "setting": "A collaborative training room with laptops and a board containing simple abstract diagrams",
+        "composition": "Wide 16:9 side-angle documentary photograph, facilitator and participants visible together, focus on the interaction and practical activity",
+        "visual_style": "Realistic workshop documentary photography",
+        "lighting": "Bright diffuse indoor daylight",
+        "color_palette": "Light neutral tones with blue and green accents",
+        "visual_priority": "The facilitator, engaged participants and hands-on learning",
+        "constraints": "Do not depict only a lecture; board diagrams remain non-readable; no specific workshop topic, Deep Learning Indaba logo, readable text or invented programme"
+      },
+      "z_image_turbo_prompt": "Create a realistic documentary photograph in a wide 16:9 landscape composition. A facilitator is guiding a small group of adult participants through a practical artificial-intelligence workshop in a collaborative training room. Participants work on laptops, exchange ideas and follow simple abstract diagrams on a board. Use a side-angle or three-quarter camera view so the facilitator and the group are both visible, emphasizing active participation rather than a one-way lecture. Bright diffuse daylight, natural expressions, realistic devices, light neutral colors with blue and green accents. Keep all board marks and screens non-readable. Do not invent the workshop's exact topic or programme, and do not include event branding, logos or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-014",
+      "flux2_klein_4b_prompt": {
+        "subject": "An African researcher documenting and organizing a dataset for the research community",
+        "action": "Structuring data and preparing documentation at a computer workstation",
+        "setting": "A neutral research laboratory or quiet technical workspace",
+        "composition": "Wide 16:9 close-medium editorial photograph, researcher and laptop in focus, metadata sheets and abstract data visualizations arranged nearby",
+        "visual_style": "Photorealistic technology editorial photography",
+        "lighting": "Clean soft daylight",
+        "color_palette": "Blue, white and restrained green accents",
+        "visual_priority": "Dataset documentation, careful organization and the researcher's work",
+        "constraints": "No personal data, legible private information, invented dataset topic, assumed open license, Deep Learning Indaba logo or readable screen content"
+      },
+      "z_image_turbo_prompt": "Create a photorealistic technology editorial photograph in a wide 16:9 landscape frame. An African researcher is carefully documenting and organizing a dataset for the wider research community at a computer workstation. Show the researcher reviewing structured information on a laptop, with documentation sheets and subtle abstract data visualizations nearby. Use a close-medium composition with the person, computer and documentation all clearly visible. The environment is a neutral research laboratory or quiet technical workspace. Clean soft daylight, realistic devices and paper materials, precise and thoughtful atmosphere, blue and white tones with restrained green accents. Do not reveal personal data or legible private information, and do not imply a specific dataset subject or an open license. No organization logo, readable screen text or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-015",
+      "flux2_klein_4b_prompt": {
+        "subject": "A team of African startup founders demonstrating an artificial-intelligence product",
+        "action": "Showing a working product demonstration and speaking with visitors at a technology exhibition",
+        "setting": "A contemporary technology showcase or exhibition space",
+        "composition": "Wide 16:9 premium event photograph, founders and product demonstration in the foreground, visitors in the background",
+        "visual_style": "High-quality realistic event photography",
+        "lighting": "Balanced exhibition lighting with gentle highlights",
+        "color_palette": "Deep blue, cyan and neutral tones",
+        "visual_priority": "The founders, product and interaction with visitors",
+        "constraints": "Generic product interface with no readable text; no sponsor logos, Deep Learning Indaba branding, invented financial figures or depiction of the startup as already selected"
+      },
+      "z_image_turbo_prompt": "Create a premium realistic event photograph in a wide 16:9 landscape composition. A small team of African startup founders is demonstrating an artificial-intelligence product to visitors at a contemporary technology exhibition. One founder operates a laptop or display while another explains the product to interested attendees. Place the founders and their working demonstration prominently in the foreground, with a few visitors softly visible behind them. Use realistic devices, natural professional interaction, balanced exhibition lighting and a deep-blue, cyan and neutral color palette. Keep the product interface generic and non-readable. Do not include sponsor marks, event logos, invented revenue figures or any indication that the startup has already been selected. No logo or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-016",
+      "flux2_klein_4b_prompt": {
+        "subject": "A diverse community of students, researchers and practitioners attending a machine-learning conference",
+        "action": "Listening to a speaker presenting an artificial-intelligence topic in an auditorium",
+        "setting": "A contemporary university auditorium in Johannesburg",
+        "composition": "Wide 16:9 event photograph from the rear or middle of the auditorium, audience in the foreground and speaker with an abstract screen at the front",
+        "visual_style": "Realistic professional conference photography",
+        "lighting": "Balanced auditorium lighting with subtle stage illumination",
+        "color_palette": "Deep blue, restrained violet and warm stage light",
+        "visual_priority": "The audience community and the active conference presentation",
+        "constraints": "No identifiable speaker, university crest, Deep Learning Indaba logo, readable programme text or promise of travel funding"
+      },
+      "z_image_turbo_prompt": "Create a realistic professional conference photograph in a wide 16:9 landscape frame. A diverse audience of adult students, researchers and practitioners is attending a machine-learning conference in a contemporary university auditorium in Johannesburg. Show the scene from the rear or middle of the room, with audience members in the foreground and a speaker presenting an artificial-intelligence topic at the front beside a simple abstract display. Capture a genuine academic community atmosphere with balanced auditorium lighting, subtle stage illumination, deep-blue and restrained violet tones. Do not depict an identifiable public figure or specific speaker. Avoid university crests, event logos, readable programme text and any promise of travel funding. No title or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-017",
+      "flux2_klein_4b_prompt": {
+        "subject": "Startup founders pitching their early-stage company to a group of investors",
+        "action": "Presenting a business and product idea to a small investor panel",
+        "setting": "A professional pitch room or entrepreneurial festival stage",
+        "composition": "Wide 16:9 premium editorial event photograph, founder in the foreground, a small panel of investors clearly visible, simple presentation display behind",
+        "visual_style": "Polished realistic startup event photography",
+        "lighting": "Warm key light on the presenter with balanced room lighting",
+        "color_palette": "Deep blue, soft charcoal and warm highlights",
+        "visual_priority": "The founder's pitch and the investors listening",
+        "constraints": "No SWEAT logo, currency imagery, invented investment amounts, readable slide text or indication that the founders are already finalists"
+      },
+      "z_image_turbo_prompt": "Create a polished startup event photograph in a wide 16:9 landscape composition. An early-stage startup founder is presenting a company and product idea to a small panel of investors in a professional pitch room or entrepreneurial festival setting. The founder stands beside a simple display while the investors listen attentively. Frame the presenter in the foreground and keep the panel clearly visible, capturing a confident but realistic business-pitch moment. Use warm key lighting on the presenter, balanced room illumination, deep-blue and soft-charcoal tones with warm highlights. Keep the screen free of legible text. Do not include a SWEAT logo, currency symbols, invented investment amounts or any suggestion that the startup has already reached the finals. No headline or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-018",
+      "flux2_klein_4b_prompt": {
+        "subject": "An African student or research team demonstrating an assistive technology prototype",
+        "action": "Showing how a practical accessibility device or tool works to a small group of visitors",
+        "setting": "A university innovation showcase or technology exhibition",
+        "composition": "Wide 16:9 documentary event photograph, assistive prototype in the foreground, team demonstrating it and visitors engaged nearby",
+        "visual_style": "Respectful realistic documentary photography",
+        "lighting": "Soft bright exhibition lighting",
+        "color_palette": "Blue, white and warm human tones",
+        "visual_priority": "The assistive technology and the team's demonstration",
+        "constraints": "Do not invent the exact product; represent disability respectfully without stereotypes; no person used as a prop, event logo or readable labels"
+      },
+      "z_image_turbo_prompt": "Create a respectful documentary event photograph in a wide 16:9 landscape frame. An African student or research team is demonstrating an assistive technology prototype at a university innovation showcase or technology exhibition. Show a practical accessibility device or tool on a demonstration table while team members explain how it works to a small group of interested visitors. Keep the prototype clearly visible in the foreground and capture a natural, inclusive interaction. Use soft bright exhibition lighting, realistic materials, blue and white tones with warm human colors. Do not invent the exact product or use disability as a stereotype; no person should appear merely as a prop. Keep the venue unbranded, with no event logo or legible labels. No text overlay."
+    },
+    {
+      "opportunity_id": "TI-OPP-019",
+      "flux2_klein_4b_prompt": {
+        "subject": "African space-technology startup founders presenting a satellite-related project",
+        "action": "Pitching their venture and a satellite model to a judging panel",
+        "setting": "A generic space-technology conference in Dakar",
+        "composition": "Wide 16:9 technology event photograph, satellite model prominent in the foreground, founders behind it and judges visible in the background",
+        "visual_style": "Premium photorealistic technology editorial photography",
+        "lighting": "Cool exhibition lighting with clear highlights on the satellite model",
+        "color_palette": "Midnight blue, silver and clean white",
+        "visual_priority": "The satellite model, startup founders and pitch interaction",
+        "constraints": "No rocket launch, agency emblem, NewSpace Africa logo, invented sponsor marks or claim that the application portal is already open before its announced opening date"
+      },
+      "z_image_turbo_prompt": "Create a premium photorealistic technology event photograph in a wide 16:9 landscape composition. African space-technology startup founders are pitching a satellite-related project to a judging panel at a generic space-technology conference in Dakar. Place a detailed but generic satellite model prominently in the foreground, with the founders presenting behind it and a few judges visible in the background. The image should communicate a startup pitch, not a rocket launch or a science-fiction scene. Use cool exhibition lighting, precise metallic detail, midnight-blue, silver and clean-white tones. Avoid agency emblems, event logos, invented sponsor marks and any wording that suggests the application portal opened before its announced date. No logo or typography."
+    },
+    {
+      "opportunity_id": "TI-OPP-020",
+      "flux2_klein_4b_prompt": {
+        "subject": "African startup founders presenting a commercially active technology product",
+        "action": "Demonstrating their product and discussing it with investors and business partners",
+        "setting": "A large international innovation exhibition, with no identifiable brand or actual booth",
+        "composition": "Wide 16:9 premium event photograph, founders and product in the foreground, business visitors and exhibition environment softly visible behind",
+        "visual_style": "High-end realistic editorial event photography",
+        "lighting": "Bright professional exhibition lighting with natural skin tones",
+        "color_palette": "Deep blue, white and restrained luminous accents",
+        "visual_priority": "The African founding team, their product demonstration and business interaction",
+        "constraints": "Do not assign a specific technology sector; no VivaTech, RFI or France 24 logos, invented business metrics, prize claim, readable signage or official brand booth"
+      },
+      "z_image_turbo_prompt": "Create a high-end realistic editorial event photograph in a wide 16:9 landscape frame. A team of African startup founders is presenting a commercially active technology product at a large international innovation exhibition. One founder demonstrates the product while others speak with investors and business partners; the product and the human interaction are the clear focus. Show a professional exhibition environment and a few visitors softly in the background, without copying any identifiable event booth. Use bright balanced exhibition lighting, natural skin tones, deep-blue and white colors with restrained luminous accents. Keep the sector and product details generic because no specific industry is stated. Do not include VivaTech, RFI or France 24 logos, invented sales figures, prize claims, readable signage or branded booths. No title or typography."
+    }
+  ],
+  "updated_at": "2026-12-27"
+}
