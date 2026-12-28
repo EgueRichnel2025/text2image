@@ -1,0 +1,38 @@
+[
+  {
+    "opportunity_id": "TI-OPP-005",
+    "source_file": "image.png",
+    "archived_file": "outputs/visual_validation_huggingface/TI-OPP-005_hf_v1_photorealistic.png",
+    "width": 1280,
+    "height": 720,
+    "format": "PNG",
+    "sha256": "ff1b70b4ebce6b3a55bb7cdf20f9a533e89cf5b75073bb09f6eca0bcd6e699b4",
+    "source": "Hugging Face official Tongyi-MAI/Z-Image-Turbo Space",
+    "generation_model": "Tongyi-MAI/Z-Image-Turbo",
+    "seed": 20261232,
+    "dimensions_setting": "1280x720 (16:9)",
+    "steps_setting": 8,
+    "time_shift": 3.0,
+    "logo_composited": false,
+    "review": "Premier test avec prompt contrôlé ; rendu photoréaliste, ne respecte pas la direction 3D demandée.",
+    "important_limit": "Prompt rédigé/ajusté manuellement ; ce test ne valide pas la sortie brute du planificateur QLoRA."
+  },
+  {
+    "opportunity_id": "TI-OPP-005",
+    "source_file": "image_1.png",
+    "archived_file": "outputs/visual_validation_huggingface/TI-OPP-005_hf_v2_stylized_3d.png",
+    "width": 1280,
+    "height": 720,
+    "format": "PNG",
+    "sha256": "072a75a788d2b437e9202bb89ed09a3210a987ac9968c8df8313d6436de32d9c",
+    "source": "Hugging Face official Tongyi-MAI/Z-Image-Turbo Space",
+    "generation_model": "Tongyi-MAI/Z-Image-Turbo",
+    "seed": 20261232,
+    "dimensions_setting": "1280x720 (16:9)",
+    "steps_setting": 8,
+    "time_shift": 3.0,
+    "logo_composited": false,
+    "review": "Second test avec prompt renforçant explicitement une illustration 3D stylisée ; rendu évalué visuellement comme satisfaisant.",
+    "important_limit": "Prompt rédigé/ajusté manuellement ; ce test ne valide pas la sortie brute du planificateur QLoRA."
+  }
+]
