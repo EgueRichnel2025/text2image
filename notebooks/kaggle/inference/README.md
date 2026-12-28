@@ -70,3 +70,43 @@ kaggle kernels push -p notebooks/kaggle/inference/v0_3_1
 ```
 
 Utiliser la version Kaggle retournée par la soumission pour suivre statut, journaux et sorties ; ne pas supposer que le numéro de version reste constant.
+
+
+## Baseline training-matched — notebook v0.4
+
+Location: `v0_4_0/`
+
+Ce run revient au prompt système `original_v0.2`, exactement celui qui correspond au format appris par l'adaptateur v0.2.1. Les changements v0.3 et v0.3.1 ont été essayés sur T4 et ont échoué au contrat structurel ; leurs versions et leurs sorties restent conservées pour analyse.
+
+- Même modèle et même adaptateur, sans entraînement.
+- Même lot de trois fiches de développement ; aucun holdout.
+- Prompt version lu dynamiquement depuis `ACTIVE_SYSTEM_PROMPT_VERSION` et empreinte SHA-256 enregistrée.
+- Archive automatique `text2image_gpu_training_matched_v0_2_artifacts.zip` vérifiée à la dernière cellule.
+
+Génération reproductible :
+
+```bash
+python3 scripts/notebooks/create_kaggle_inference_notebook_v0_4.py
+kaggle kernels push -p notebooks/kaggle/inference/v0_4_0
+```
+
+Le but est d'obtenir une baseline structurelle reproductible ; la validation sémantique peut toujours bloquer les contradictions.
+
+
+## Baseline training-matched — notebook v0.4
+
+Location: `v0_4_0/`
+
+Ce run revient au prompt système `original_v0.2`, exactement celui qui correspond au format appris par l'adaptateur v0.2.1. Les changements v0.3 et v0.3.1 ont été essayés sur T4 et ont échoué au contrat structurel ; leurs versions et leurs sorties restent conservées pour analyse.
+
+- Même modèle et même adaptateur, sans entraînement.
+- Même lot de trois fiches de développement ; aucun holdout.
+- Version du prompt lue dynamiquement depuis `ACTIVE_SYSTEM_PROMPT_VERSION` et empreinte SHA-256 enregistrée.
+- Archive automatique `text2image_gpu_training_matched_v0_2_artifacts.zip` vérifiée à la dernière cellule.
+
+Génération reproductible :
+
+```bash
+python3 scripts/notebooks/create_kaggle_inference_notebook_v0_4.py
+kaggle kernels push -p notebooks/kaggle/inference/v0_4_0
+```

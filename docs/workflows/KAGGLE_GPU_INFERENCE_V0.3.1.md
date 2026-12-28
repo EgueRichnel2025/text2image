@@ -26,12 +26,16 @@ kaggle kernels push -p notebooks/kaggle/inference/v0_3_1
 
 Après soumission, relever le numéro de version renvoyé et utiliser explicitement ce numéro pour `kaggle kernels status`, `kaggle kernels logs` et `kaggle kernels output`. Ne pas se fier au statut d'une version précédente.
 
-## Critères de réussite
+## Résultat réel — Kaggle version 5
 
-1. Les trois sorties passent le contrat structurel JSON avec les types exacts.
-2. `generation_prompt` est en anglais uniquement et ne demande aucun texte lisible.
-3. La validation sémantique ne relève aucune contradiction bloquante.
-4. Les plans retenus restent `ready_for_factual_review` ; la revue factuelle humaine reste obligatoire.
-5. L'archive finale affiche `INTEGRITY: OK`.
+L'exécution s'est achevée mais les trois fiches ont été bloquées au contrôle structurel :
 
-Un échec sur une fiche est conservé comme échec : ne pas assouplir le contrat ni supprimer les contrôles pour obtenir artificiellement un taux de passage de 100 %.
+| Fiche | Résultat | Motif principal |
+|---|---|---|
+| TI-OPP-001 | Bloquée | `rendering_constraints` rendu comme liste, `aspect_ratio` déplacé à la racine, plusieurs champs absents, `composition` en liste |
+| TI-OPP-004 | Bloquée | JSON tronqué/invalide à la colonne 2019 |
+| TI-OPP-009 | Bloquée | JSON tronqué/invalide à la colonne 2823 |
+
+L'archive a été créée et vérifiée (`INTEGRITY: OK`, 14 fichiers), mais aucun plan n'a atteint la validation sémantique. Aucun rendu image n'a été lancé. Le run est documenté dans `outputs/kaggle/inference-v0_3_1/REVIEW_GPU_PROMPT_V0.3.1.md`.
+
+**Décision : prompt v0.3.1 désactivé.** Le prompt actif revient à `original_v0.2`, apparié à l'entraînement de l'adaptateur v0.2.1. Le notebook v0.4 rejoue les trois fiches avec ce couple connu pour établir une baseline reproductible.

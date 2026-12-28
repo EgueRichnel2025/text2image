@@ -22,6 +22,10 @@ La version v0.3.1 est un prompt plus court, organisé d'abord autour des types e
 - Couleurs/matériaux dans `color_palette`, ambiance/lumière dans `mood_and_lighting`.
 - Un prompt anglais qui reprend exactement la scène et la lumière du brief.
 
+## Résultat d'évaluation et statut
+
+Le run Kaggle v0.3.1 (version 5) a échoué sur les trois fiches au contrat structurel : `rendering_constraints` devenait une liste, `aspect_ratio` remontait à la racine, plusieurs champs requis disparaissaient et certaines réponses étaient tronquées. Le prompt v0.3.1 est donc conservé comme expérience historique, mais **n'est plus le prompt actif**. Le pipeline revient au prompt `original_v0.2`, qui correspond à l'adaptateur entraîné et avait passé la validation structurelle lors du run v0.2.
+
 ## Compatibilité et versioning
 
 - `original_v0.2` et `grounded_coherence_v0.3` sont conservés pour la traçabilité.

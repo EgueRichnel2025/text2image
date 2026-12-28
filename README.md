@@ -170,9 +170,11 @@ Guide détaillé : [docs/workflows/PIPELINE_EVENTLINK_V0.1.md](docs/workflows/PI
 Un notebook privé Kaggle exécute le pipeline sur trois fiches de développement avec l'adaptateur v0.2.1 et un accélérateur Tesla T4. Il ne réalise aucun entraînement et ne charge pas le holdout indépendant.
 
 - Notebook historique : `notebooks/kaggle/inference/v0_1_0/`
-- Notebook de validation du prompt v0.3 : `notebooks/kaggle/inference/v0_2_0/`
-- Notebook de validation schema-first v0.3.1 : `notebooks/kaggle/inference/v0_3_1/`
+- Notebook historique de validation prompt v0.3 : `notebooks/kaggle/inference/v0_2_0/`
+- Notebook historique schema-first v0.3.1 (échec du contrat) : `notebooks/kaggle/inference/v0_3_1/`
+- Baseline courante training-matched v0.4 : `notebooks/kaggle/inference/v0_4_0/`
 - Guide v0.1 : [docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md](docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md)
 - Guide du prompt v0.3 : [docs/prompting/SYSTEM_PROMPT_V0.3.md](docs/prompting/SYSTEM_PROMPT_V0.3.md)
 - Guide du prompt v0.3.1 : [docs/prompting/SYSTEM_PROMPT_V0.3.1.md](docs/prompting/SYSTEM_PROMPT_V0.3.1.md)
-- Générateurs reproductibles : `scripts/notebooks/create_kaggle_inference_notebook_v0_2.py` et `scripts/notebooks/create_kaggle_inference_notebook_v0_3_1.py`
+- Guide de la baseline actuelle : [docs/workflows/KAGGLE_GPU_INFERENCE_V0.4.md](docs/workflows/KAGGLE_GPU_INFERENCE_V0.4.md)
+- Générateurs reproductibles : `scripts/notebooks/create_kaggle_inference_notebook_v0_2.py`, `scripts/notebooks/create_kaggle_inference_notebook_v0_3_1.py` et `scripts/notebooks/create_kaggle_inference_notebook_v0_4.py`
