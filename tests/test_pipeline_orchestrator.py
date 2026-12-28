@@ -126,14 +126,18 @@ class PipelineOrchestratorTests(unittest.TestCase):
                 output_dir=tmp,
                 run_id="test-run",
             )
+            self.assertEqual(result.manifest["pipeline_version"], "0.2.0")
             self.assertEqual(result.manifest["status"], "ready_for_factual_review")
             self.assertEqual(result.manifest["stages"]["structural_validation"], "passed")
+            self.assertEqual(result.manifest["stages"]["semantic_validation"], "passed")
             self.assertEqual(result.manifest["stages"]["factual_review"], "pending")
             self.assertTrue(result.manifest["factual_review_required"])
             for filename in (
                 "source.json",
                 "planner_input.txt",
                 "planner_output_raw.txt",
+                "visual_plan_candidate.json",
+                "semantic_validation.json",
                 "visual_plan.json",
                 "generation_prompt.txt",
                 "z_image_prompts.json",
@@ -174,6 +178,55 @@ class PipelineOrchestratorTests(unittest.TestCase):
             self.assertEqual(manifest["status"], "blocked_invalid_planner_output")
             self.assertEqual(manifest["stages"]["structural_validation"], "failed")
             self.assertTrue(manifest["validation_errors"])
+
+    def test_semantic_error_blocks_generation_artifacts_but_preserves_candidate(self):
+        plan = valid_plan()
+        plan["visual_brief"]["must_include"].append("logo BID")
+        plan["rendering_constraints"]["text_policy"] = "No readable text or logos."
+        plan["rendering_constraints"]["logo_policy"] = (
+            "The official EventLink logo is added in a separate compositing step."
+        )
+        planner = FakePlanner(json.dumps(plan, ensure_ascii=False))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(PipelineExecutionError) as raised:
+                plan_opportunity(
+                    sample_opportunity(), planner, output_dir=tmp, run_id="semantic-block"
+                )
+            artifact_dir = raised.exception.artifact_dir
+            manifest = json.loads((artifact_dir / "manifest.json").read_text(encoding="utf-8"))
+            semantic = json.loads(
+                (artifact_dir / "semantic_validation.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(manifest["status"], "blocked_semantic_validation")
+            self.assertEqual(manifest["stages"]["semantic_validation"], "failed")
+            self.assertTrue((artifact_dir / "planner_output_raw.txt").is_file())
+            self.assertTrue((artifact_dir / "visual_plan_candidate.json").is_file())
+            self.assertFalse((artifact_dir / "visual_plan.json").exists())
+            self.assertFalse((artifact_dir / "z_image_prompts.json").exists())
+            self.assertIn(
+                "required_logo_conflicts_with_rendering_policy",
+                {issue["code"] for issue in semantic["issues"]},
+            )
+
+    def test_semantic_warnings_are_persisted_without_blocking_factual_review(self):
+        plan = valid_plan()
+        plan["visual_brief"]["color_palette"] = "bleu profond et lumière crue"
+        planner = FakePlanner(json.dumps(plan, ensure_ascii=False))
+        with tempfile.TemporaryDirectory() as tmp:
+            result = plan_opportunity(
+                sample_opportunity(), planner, output_dir=tmp, run_id="semantic-warning"
+            )
+            self.assertEqual(result.manifest["status"], "ready_for_factual_review")
+            self.assertEqual(
+                result.manifest["stages"]["semantic_validation"], "passed_with_warnings"
+            )
+            semantic = json.loads(
+                (result.artifact_dir / "semantic_validation.json").read_text(encoding="utf-8")
+            )
+            self.assertIn(
+                "lighting_descriptor_in_color_palette",
+                {issue["code"] for issue in semantic["issues"]},
+            )
 
     def test_nonpositive_generation_limit_is_rejected(self):
         planner = FakePlanner(json.dumps(valid_plan(), ensure_ascii=False))

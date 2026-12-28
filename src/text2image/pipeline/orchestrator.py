@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from text2image.planner.contracts import validate_visual_plan
+from text2image.planner.semantic_validation import validate_visual_plan_semantics
 
 from .source import build_planner_input, normalize_opportunity
 
@@ -66,8 +67,9 @@ def plan_opportunity(
 ) -> PlanningResult:
     """Generate and persist a structured visual plan for one source opportunity.
 
-    Structural validation is automated. Factual validation is deliberately
-    left pending for a separate review against the saved source record.
+    Structural and deterministic semantic validation are automated. Semantic
+    errors block prompt export; warnings are persisted for human review.
+    Factual validation remains pending against the saved source record.
     """
     if max_new_tokens <= 0:
         raise ValueError('max_new_tokens must be positive')
@@ -86,7 +88,7 @@ def plan_opportunity(
     _write_text(artifact_dir / "planner_input.txt", planner_input + "\n")
 
     manifest: dict[str, Any] = {
-        "pipeline_version": "0.1.0",
+        "pipeline_version": "0.2.0",
         "opportunity_id": source["opportunity_id"],
         "run_id": run_id,
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -101,6 +103,7 @@ def plan_opportunity(
             "source_ingestion": "completed",
             "visual_planning": "running",
             "structural_validation": "not_started",
+            "semantic_validation": "not_started",
             "factual_review": "not_started",
             "image_generation": "not_started",
         },
@@ -138,6 +141,30 @@ def plan_opportunity(
         )
 
     visual_plan = json.loads(raw_output)
+    _write_json(artifact_dir / "visual_plan_candidate.json", visual_plan)
+    manifest["stages"]["semantic_validation"] = "running"
+    _write_json(artifact_dir / "manifest.json", manifest)
+
+    semantic_issues = validate_visual_plan_semantics(visual_plan, source=source)
+    semantic_errors = [issue for issue in semantic_issues if issue["severity"] == "error"]
+    semantic_warnings = [issue for issue in semantic_issues if issue["severity"] == "warning"]
+    semantic_status = "failed" if semantic_errors else (
+        "passed_with_warnings" if semantic_warnings else "passed"
+    )
+    _write_json(
+        artifact_dir / "semantic_validation.json",
+        {"status": semantic_status, "issues": semantic_issues},
+    )
+    manifest["stages"]["semantic_validation"] = semantic_status
+    manifest["semantic_validation_issues"] = semantic_issues
+    if semantic_errors:
+        manifest["status"] = "blocked_semantic_validation"
+        _write_json(artifact_dir / "manifest.json", manifest)
+        raise PipelineExecutionError(
+            "planner_output_failed_semantic_validation",
+            artifact_dir,
+        )
+
     _write_json(artifact_dir / "visual_plan.json", visual_plan)
     _write_text(artifact_dir / "generation_prompt.txt", visual_plan["generation_prompt"] + "\n")
     _write_json(
