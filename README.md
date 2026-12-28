@@ -157,3 +157,11 @@ Elle charge la fiche EventLink, construit l'entrée contextualisée du planner Q
 Chaque exécution est conservée dans `outputs/pipeline/<OPPORTUNITY_ID>/<RUN_ID>/`. Le statut `ready_for_factual_review` ne vaut pas approbation factuelle : une revue humaine de la sortie reste obligatoire avant la génération d'image.
 
 Guide détaillé : [docs/workflows/PIPELINE_EVENTLINK_V0.1.md](docs/workflows/PIPELINE_EVENTLINK_V0.1.md).
+
+## Inférence GPU Kaggle
+
+Un notebook privé Kaggle exécute le pipeline sur trois fiches de développement avec l'adaptateur v0.2.1 et un accélérateur Tesla T4. Il ne réalise aucun entraînement et ne charge pas le holdout indépendant.
+
+- Notebook et métadonnées : `notebooks/kaggle/inference/v0_1_0/`
+- Guide d'exécution : [docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md](docs/workflows/KAGGLE_GPU_INFERENCE_V0.1.md)
+- Générateur reproductible : `scripts/notebooks/create_kaggle_inference_notebook_v0_1.py`
