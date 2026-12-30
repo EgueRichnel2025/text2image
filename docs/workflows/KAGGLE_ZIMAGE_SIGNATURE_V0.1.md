@@ -20,3 +20,7 @@ Le cas `TI-OPP-005` utilise le prompt de recherche du benchmark `prompts_pilot_v
 ## Utilisation
 
 Pousser le dossier `notebooks/kaggle/generation/v0_1_0` avec `kaggle kernels push -p ...`, puis activer/réutiliser l'accélérateur GPU défini dans `kernel-metadata.json`. L'archive ZIP dans `/kaggle/working` contient les rendus et leurs métadonnées.
+
+## Récupération du ZIP
+
+À la fin de l'exécution, la dernière cellule vérifie l'intégrité du ZIP, affiche son contenu et produit un lien `Archive ZIP` directement cliquable dans la sortie du notebook. Ce lien permet de télécharger l'archive depuis la session Kaggle sans passer par le panneau latéral `Output`. Le ZIP reste aussi enregistré sous `/kaggle/working/text2image_eventlink_zimage_signature_v0_1.zip`.
