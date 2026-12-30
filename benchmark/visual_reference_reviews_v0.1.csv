@@ -1,0 +1,6 @@
+reference_id,opportunity_id,reviewer_id,subject_fidelity,important_elements,scene_coherence,no_contradiction,no_unsupported_facts,visual_quality,landscape_16_9,overall_verdict,comments
+TI-OPP-001-RAW-V0.4,TI-OPP-001,,,,,,,,,,
+TI-OPP-001-COMPOSITED-V2.5,TI-OPP-001,,,,,,,,,,
+TI-OPP-009-MOSAIC-LEGACY,TI-OPP-009,,,,,,,,,,
+TI-OPP-005-HF-V1-PHOTOREALISTIC,TI-OPP-005,,,,,,,,,,
+TI-OPP-005-HF-V2-STYLIZED-3D,TI-OPP-005,,,,,,,,,,

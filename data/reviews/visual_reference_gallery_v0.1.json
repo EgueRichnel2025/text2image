@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "title": "Text2Image — Références visuelles historiques",
+  "warning": "Les cinq images sont des références historiques. Elles proviennent d'itérations antérieures, de prompts manuels ou de compositings expérimentaux. Elles ne sont pas approuvées pour la production et ne doivent pas être utilisées comme preuve d'approbation du nouveau pipeline.",
+  "references": [
+    {
+      "reference_id": "TI-OPP-001-RAW-V0.4",
+      "opportunity_id": "TI-OPP-001",
+      "title": "TI-OPP-001 — rendu brut v0.4",
+      "image_path": "artifacts/visual_examples/pilot_v0.4/TI-OPP-001_raw_v0.4.png",
+      "origin": "Ancienne génération Z-Image-Turbo, pilote v0.4",
+      "production_status": "reference_only_not_approved",
+      "prior_assessment": "Composition photographique crédible et sujet clair. Des faux caractères et fausses rubriques restent visibles sur la feuille et l'écran.",
+      "limitation": "Prompt et génération antérieurs au plan source-grounded actuel. Les pseudo-textes peuvent suggérer des informations officielles inexistantes. Ne pas publier."
+    },
+    {
+      "reference_id": "TI-OPP-001-COMPOSITED-V2.5",
+      "opportunity_id": "TI-OPP-001",
+      "title": "TI-OPP-001 — ancien compositing v2.5",
+      "image_path": "artifacts/visual_examples/pilot_v0.4/TI-OPP-001_final_v2.5.png",
+      "origin": "Compositing expérimental PIL/OpenCV appliqué à l'ancienne image brute v0.4",
+      "production_status": "reference_only_not_approved",
+      "prior_assessment": "Les titres et champs du formulaire paraissent plus lisibles que dans l'image brute.",
+      "limitation": "Les libellés ajoutés ne sont pas garantis par la fiche source. Le rapport d'évaluation historique indique explicitement de ne pas publier cette sortie."
+    },
+    {
+      "reference_id": "TI-OPP-009-MOSAIC-LEGACY",
+      "opportunity_id": "TI-OPP-009",
+      "title": "TI-OPP-009 — ancien rendu en mosaïque",
+      "image_path": "artifacts/visual_examples/pilot_v0.4/TI-OPP-009/TI-OPP-009.png",
+      "origin": "Ancienne génération Z-Image-Turbo, itération pilote v0.4",
+      "production_status": "reference_only_not_approved",
+      "prior_assessment": "La revue historique a identifié une mosaïque 3 × 3, contrairement à la règle de représentation par une scène unique et cohérente.",
+      "limitation": "Cette version précède les règles de casting et de composition corrigées. Elle sert uniquement de contre-exemple visuel."
+    },
+    {
+      "reference_id": "TI-OPP-005-HF-V1-PHOTOREALISTIC",
+      "opportunity_id": "TI-OPP-005",
+      "title": "TI-OPP-005 — test Hugging Face v1 photoréaliste",
+      "image_path": "artifacts/visual_examples/zimage_validation/TI-OPP-005_hf_v1_photorealistic.png",
+      "origin": "Démonstration officielle Hugging Face Tongyi-MAI/Z-Image-Turbo",
+      "production_status": "reference_only_not_approved",
+      "prior_assessment": "Rendu photoréaliste et visuellement cohérent, mais qui ne respecte pas la direction artistique 3D stylisée visée.",
+      "limitation": "Prompt rédigé et ajusté manuellement. Ce test ne valide pas la sortie du planificateur QLoRA ni l'ancrage factuel du nouveau pipeline."
+    },
+    {
+      "reference_id": "TI-OPP-005-HF-V2-STYLIZED-3D",
+      "opportunity_id": "TI-OPP-005",
+      "title": "TI-OPP-005 — test Hugging Face v2 3D stylisé",
+      "image_path": "artifacts/visual_examples/zimage_validation/TI-OPP-005_hf_v2_stylized_3d.png",
+      "origin": "Démonstration officielle Hugging Face Tongyi-MAI/Z-Image-Turbo",
+      "production_status": "reference_only_not_approved",
+      "prior_assessment": "Référence visuelle interne jugée satisfaisante à titre provisoire pour l'illustration 3D stylisée : scène lisible, collaboration identifiable, visualisation abstraite et absence de logo inventé gênant.",
+      "limitation": "Prompt écrit et ajusté manuellement. Le résultat valide uniquement une capacité visuelle du générateur sur ce prompt, pas l'autonomie du planificateur ni l'approbation factuelle de l'opportunité."
+    }
+  ]
+}

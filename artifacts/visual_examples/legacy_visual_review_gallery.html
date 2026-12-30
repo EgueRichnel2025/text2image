@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text2Image — Références visuelles historiques</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f3f5f8;
+      color: #172033;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 36px clamp(20px, 5vw, 72px) 28px; background: #122846; color: white; }
+    header h1 { max-width: 1000px; margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+    header p { max-width: 950px; margin: 0; color: #d8e2ef; line-height: 1.6; }
+    .warning-panel { margin: 24px auto; max-width: 1500px; padding: 16px 20px; width: calc(100% - 40px); border-left: 5px solid #d97706; border-radius: 8px; background: #fff7e8; color: #713f12; line-height: 1.6; }
+    main { max-width: 1600px; margin: 0 auto; padding: 0 20px 50px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 22px; }
+    .card { background: white; overflow: hidden; border: 1px solid #e1e6ee; border-radius: 14px; box-shadow: 0 8px 28px rgba(17, 35, 59, .07); }
+    .image-frame { min-height: 220px; background: #e9edf3; display: flex; align-items: center; justify-content: center; }
+    .image-frame img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+    .card-body { padding: 20px 22px 24px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; padding: 5px 9px; border-radius: 999px; background: #eaf0f7; color: #254363; font-size: .72rem; font-weight: 700; letter-spacing: .03em; }
+    .badge.warning { background: #fff0d5; color: #8a4b08; }
+    h2 { margin: 14px 0 5px; font-size: 1.35rem; }
+    h3 { margin: 17px 0 5px; font-size: .86rem; text-transform: uppercase; letter-spacing: .05em; color: #43546b; }
+    p { line-height: 1.58; margin: 5px 0; }
+    .origin { color: #596b82; font-size: .9rem; }
+    dl { border-top: 1px solid #e7ebf1; margin: 18px 0 0; padding-top: 12px; }
+    dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 4px 0; font-size: .78rem; }
+    dt { color: #64748b; }
+    dd { margin: 0; overflow-wrap: anywhere; color: #25344b; }
+    .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .69rem; }
+    footer { max-width: 1500px; margin: 0 auto; padding: 0 20px 32px; color: #64748b; font-size: .82rem; }
+    @media (max-width: 520px) { .image-frame { min-height: 150px; } .card-body { padding: 16px; } dl div { grid-template-columns: 85px minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Text2Image — Références visuelles historiques</h1>
+    <p>Galerie de comparaison visuelle des anciens rendus conservés dans le dépôt Text2Image.</p>
+  </header>
+  <div class="warning-panel"><strong>Attention :</strong> Les cinq images sont des références historiques. Elles proviennent d&#x27;itérations antérieures, de prompts manuels ou de compositings expérimentaux. Elles ne sont pas approuvées pour la production et ne doivent pas être utilisées comme preuve d&#x27;approbation du nouveau pipeline.
+    Aucune carte de cette galerie ne constitue une approbation factuelle ou une autorisation de publication.
+  </div>
+  <main>
+    <section class="grid">
+      
+            <article class="card">
+              <div class="image-frame">
+                <img src="pilot_v0.4/TI-OPP-001_raw_v0.4.png"
+                     alt="TI-OPP-001 — rendu brut v0.4"
+                     loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="badges">
+                  <span class="badge warning">RÉFÉRENCE UNIQUEMENT</span>
+                  <span class="badge">TI-OPP-001</span>
+                </div>
+                <h2>TI-OPP-001 — rendu brut v0.4</h2>
+                <p class="origin">Ancienne génération Z-Image-Turbo, pilote v0.4</p>
+                <h3>Évaluation antérieure</h3>
+                <p>Composition photographique crédible et sujet clair. Des faux caractères et fausses rubriques restent visibles sur la feuille et l&#x27;écran.</p>
+                <h3>Limite connue</h3>
+                <p>Prompt et génération antérieurs au plan source-grounded actuel. Les pseudo-textes peuvent suggérer des informations officielles inexistantes. Ne pas publier.</p>
+                <dl>
+                  <div><dt>Dimensions</dt><dd>1024 × 576</dd></div>
+                  <div><dt>Format</dt><dd>PNG</dd></div>
+                  <div><dt>Taille</dt><dd>686837 octets</dd></div>
+                  <div><dt>SHA-256</dt><dd class="hash">26768e900f76f17e6bb0da1f4aa225764bc297f5460abfd8d4d868605d3aa59c</dd></div>
+                </dl>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="image-frame">
+                <img src="pilot_v0.4/TI-OPP-001_final_v2.5.png"
+                     alt="TI-OPP-001 — ancien compositing v2.5"
+                     loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="badges">
+                  <span class="badge warning">RÉFÉRENCE UNIQUEMENT</span>
+                  <span class="badge">TI-OPP-001</span>
+                </div>
+                <h2>TI-OPP-001 — ancien compositing v2.5</h2>
+                <p class="origin">Compositing expérimental PIL/OpenCV appliqué à l&#x27;ancienne image brute v0.4</p>
+                <h3>Évaluation antérieure</h3>
+                <p>Les titres et champs du formulaire paraissent plus lisibles que dans l&#x27;image brute.</p>
+                <h3>Limite connue</h3>
+                <p>Les libellés ajoutés ne sont pas garantis par la fiche source. Le rapport d&#x27;évaluation historique indique explicitement de ne pas publier cette sortie.</p>
+                <dl>
+                  <div><dt>Dimensions</dt><dd>1024 × 576</dd></div>
+                  <div><dt>Format</dt><dd>PNG</dd></div>
+                  <div><dt>Taille</dt><dd>657853 octets</dd></div>
+                  <div><dt>SHA-256</dt><dd class="hash">46e02753eb5351f120855ba869e62ed89f61087517d71a2a6896d5101b68ba38</dd></div>
+                </dl>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="image-frame">
+                <img src="pilot_v0.4/TI-OPP-009/TI-OPP-009.png"
+                     alt="TI-OPP-009 — ancien rendu en mosaïque"
+                     loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="badges">
+                  <span class="badge warning">RÉFÉRENCE UNIQUEMENT</span>
+                  <span class="badge">TI-OPP-009</span>
+                </div>
+                <h2>TI-OPP-009 — ancien rendu en mosaïque</h2>
+                <p class="origin">Ancienne génération Z-Image-Turbo, itération pilote v0.4</p>
+                <h3>Évaluation antérieure</h3>
+                <p>La revue historique a identifié une mosaïque 3 × 3, contrairement à la règle de représentation par une scène unique et cohérente.</p>
+                <h3>Limite connue</h3>
+                <p>Cette version précède les règles de casting et de composition corrigées. Elle sert uniquement de contre-exemple visuel.</p>
+                <dl>
+                  <div><dt>Dimensions</dt><dd>1024 × 576</dd></div>
+                  <div><dt>Format</dt><dd>PNG</dd></div>
+                  <div><dt>Taille</dt><dd>566574 octets</dd></div>
+                  <div><dt>SHA-256</dt><dd class="hash">9e904afee71671567990fa936891e0171bedd7b334ada4020b2e77f63a7df63a</dd></div>
+                </dl>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="image-frame">
+                <img src="zimage_validation/TI-OPP-005_hf_v1_photorealistic.png"
+                     alt="TI-OPP-005 — test Hugging Face v1 photoréaliste"
+                     loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="badges">
+                  <span class="badge warning">RÉFÉRENCE UNIQUEMENT</span>
+                  <span class="badge">TI-OPP-005</span>
+                </div>
+                <h2>TI-OPP-005 — test Hugging Face v1 photoréaliste</h2>
+                <p class="origin">Démonstration officielle Hugging Face Tongyi-MAI/Z-Image-Turbo</p>
+                <h3>Évaluation antérieure</h3>
+                <p>Rendu photoréaliste et visuellement cohérent, mais qui ne respecte pas la direction artistique 3D stylisée visée.</p>
+                <h3>Limite connue</h3>
+                <p>Prompt rédigé et ajusté manuellement. Ce test ne valide pas la sortie du planificateur QLoRA ni l&#x27;ancrage factuel du nouveau pipeline.</p>
+                <dl>
+                  <div><dt>Dimensions</dt><dd>1280 × 720</dd></div>
+                  <div><dt>Format</dt><dd>PNG</dd></div>
+                  <div><dt>Taille</dt><dd>1084872 octets</dd></div>
+                  <div><dt>SHA-256</dt><dd class="hash">ff1b70b4ebce6b3a55bb7cdf20f9a533e89cf5b75073bb09f6eca0bcd6e699b4</dd></div>
+                </dl>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="image-frame">
+                <img src="zimage_validation/TI-OPP-005_hf_v2_stylized_3d.png"
+                     alt="TI-OPP-005 — test Hugging Face v2 3D stylisé"
+                     loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="badges">
+                  <span class="badge warning">RÉFÉRENCE UNIQUEMENT</span>
+                  <span class="badge">TI-OPP-005</span>
+                </div>
+                <h2>TI-OPP-005 — test Hugging Face v2 3D stylisé</h2>
+                <p class="origin">Démonstration officielle Hugging Face Tongyi-MAI/Z-Image-Turbo</p>
+                <h3>Évaluation antérieure</h3>
+                <p>Référence visuelle interne jugée satisfaisante à titre provisoire pour l&#x27;illustration 3D stylisée : scène lisible, collaboration identifiable, visualisation abstraite et absence de logo inventé gênant.</p>
+                <h3>Limite connue</h3>
+                <p>Prompt écrit et ajusté manuellement. Le résultat valide uniquement une capacité visuelle du générateur sur ce prompt, pas l&#x27;autonomie du planificateur ni l&#x27;approbation factuelle de l&#x27;opportunité.</p>
+                <dl>
+                  <div><dt>Dimensions</dt><dd>1280 × 720</dd></div>
+                  <div><dt>Format</dt><dd>PNG</dd></div>
+                  <div><dt>Taille</dt><dd>1046891 octets</dd></div>
+                  <div><dt>SHA-256</dt><dd class="hash">072a75a788d2b437e9202bb89ed09a3210a987ac9968c8df8313d6436de32d9c</dd></div>
+                </dl>
+              </div>
+            </article>
+            
+    </section>
+  </main>
+  <footer>Galerie générée localement. Les originaux ne sont ni modifiés ni déplacés. Les empreintes SHA-256 identifient précisément les fichiers présentés.</footer>
+</body>
+</html>
