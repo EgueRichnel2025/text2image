@@ -286,7 +286,7 @@ if out_path.exists():
 out_path.write_text(json.dumps(notebook, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 metadata = {
-    "id": "habiregue/text2image-visual-planner-source-guardrails-v0-6",
+    "id": "habiregue/text2image-visual-planner-semantic-repair-v0-9",
     "title": "Text2Image Visual Planner Semantic Repair V0-9",
     "code_file": NOTEBOOK_NAME,
     "language": "python",
