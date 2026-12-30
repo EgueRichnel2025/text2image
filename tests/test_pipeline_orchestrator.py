@@ -322,6 +322,72 @@ class PipelineOrchestratorTests(unittest.TestCase):
             self.assertTrue((result.artifact_dir / "planner_output_semantically_accepted.txt").is_file())
             self.assertFalse(result.visual_plan["visual_brief"]["must_include"][-1].lower().startswith("logo"))
 
+    def test_semantic_repair_recovers_json_wrapped_in_markdown_before_revalidation(self):
+        invalid_plan = valid_plan()
+        invalid_plan["visual_brief"]["must_include"].append("logo sponsor")
+        repaired_plan = valid_plan()
+        wrapped_repair = (
+            "Voici la correction :\n```json\n"
+            + json.dumps(repaired_plan, ensure_ascii=False, indent=2)
+            + "\n```\nFin de la réponse."
+        )
+        planner = RepairingFakePlanner(
+            json.dumps(invalid_plan, ensure_ascii=False),
+            [wrapped_repair],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            result = plan_opportunity(
+                sample_opportunity(),
+                planner,
+                output_dir=tmp,
+                run_id="semantic-repair-wrapped-json",
+                max_semantic_repair_attempts=1,
+            )
+            self.assertEqual(result.manifest["status"], "ready_for_factual_review")
+            attempt = result.manifest["semantic_recovery"]["attempts"][0]
+            self.assertTrue(attempt["accepted"])
+            self.assertEqual(attempt["output_recovery"]["status"], "recovered")
+            self.assertEqual(
+                attempt["output_recovery"]["strategy"],
+                "extracted_wrapped_object_with_trailing_content",
+            )
+            artifact_dir = result.artifact_dir
+            raw_path = artifact_dir / "planner_output_semantic_repair_1.txt"
+            normalized_path = artifact_dir / "planner_output_semantic_repair_1_normalized.json"
+            self.assertIn("```json", raw_path.read_text(encoding="utf-8"))
+            self.assertEqual(json.loads(normalized_path.read_text(encoding="utf-8")), repaired_plan)
+            self.assertEqual(result.visual_plan, repaired_plan)
+
+    def test_incomplete_markdown_wrapped_semantic_repair_is_not_guessed(self):
+        invalid_plan = valid_plan()
+        invalid_plan["visual_brief"]["must_include"].append("logo sponsor")
+        truncated_json = json.dumps(valid_plan(), ensure_ascii=False, indent=2)[:-1]
+        planner = RepairingFakePlanner(
+            json.dumps(invalid_plan, ensure_ascii=False),
+            ["```json\n" + truncated_json + "\n```"],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(PipelineExecutionError) as raised:
+                plan_opportunity(
+                    sample_opportunity(),
+                    planner,
+                    output_dir=tmp,
+                    run_id="semantic-repair-truncated-json",
+                    max_semantic_repair_attempts=1,
+                )
+            artifact_dir = raised.exception.artifact_dir
+            manifest = json.loads((artifact_dir / "manifest.json").read_text(encoding="utf-8"))
+            attempt = manifest["semantic_recovery"]["attempts"][0]
+            self.assertEqual(manifest["status"], "blocked_semantic_validation")
+            self.assertEqual(
+                attempt["output_recovery"]["status"],
+                "not_recoverable_without_changing_content",
+            )
+            self.assertTrue(attempt["structural_validation_errors"])
+            self.assertFalse(
+                (artifact_dir / "visual_plan_candidate_semantic_repair_1.json").exists()
+            )
+
     def test_semantic_repair_that_still_fails_remains_blocked(self):
         invalid_plan = valid_plan()
         invalid_plan["visual_brief"]["must_include"].append("logo sponsor")
@@ -329,7 +395,7 @@ class PipelineOrchestratorTests(unittest.TestCase):
         still_invalid["visual_brief"]["actors_and_objects"].append("logo sponsor")
         planner = RepairingFakePlanner(
             json.dumps(invalid_plan, ensure_ascii=False),
-            [json.dumps(still_invalid, ensure_ascii=False)],
+            ["```json\n" + json.dumps(still_invalid, ensure_ascii=False) + "\n```"],
         )
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(PipelineExecutionError) as raised:
@@ -345,6 +411,10 @@ class PipelineOrchestratorTests(unittest.TestCase):
             semantic = json.loads((artifact_dir / "semantic_validation.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["status"], "blocked_semantic_validation")
             self.assertFalse(manifest["semantic_recovery"]["recovered"])
+            self.assertEqual(
+                manifest["semantic_recovery"]["attempts"][0]["output_recovery"]["status"],
+                "recovered",
+            )
             self.assertTrue((artifact_dir / "visual_plan_candidate_semantic_repair_1.json").is_file())
             self.assertFalse((artifact_dir / "z_image_prompts.json").exists())
             self.assertIn("required_logo_conflicts_with_rendering_policy", {item["code"] for item in semantic["issues"]})

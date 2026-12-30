@@ -25,6 +25,12 @@ kaggle kernels push -p notebooks/kaggle/inference/v0_8_0 --no-run
 
 Le kernel est privé et configuré pour un Tesla T4 avec Internet activé. Lancer ensuite le notebook depuis Kaggle. Il clone `main` au démarrage : il faut donc attendre que le code v0.6 soit présent dans `main` avant de lancer le kernel.
 
+## Fiabilité des réparations sémantiques
+
+Depuis le correctif postérieur au premier run v0.8, la réparation sémantique utilise la même récupération JSON déterministe que la sortie initiale. Une réponse entourée de Markdown ou de texte périphérique peut être extraite uniquement si elle contient un objet complet respectant déjà le contrat JSON. La réponse brute reste conservée et la version normalisée est archivée séparément.
+
+Toute sortie extraite repasse obligatoirement la validation structurelle puis l'intégralité des contrôles sémantiques. Une sortie tronquée, incomplète ou encore contraire aux règles reste bloquée ; aucune accolade, valeur, personne, interface, marque ou information manquante n'est devinée. Les réparations v0.6 rappellent explicitement que `generation_prompt` doit être exclusivement en anglais, que les interfaces doivent rester abstraites et illisibles, et que les logos ne peuvent jamais être demandés comme éléments positifs à dessiner.
+
 ## Critères d'analyse
 
 - conformité structurelle JSON ;

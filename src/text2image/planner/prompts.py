@@ -163,7 +163,24 @@ REPAIR_SYSTEM_PROMPT_V0_5 = """Tu es le réparateur de sortie JSON de Text2Image
 Retourne uniquement un objet JSON valide avec exactement trois clés racines : visual_brief, generation_prompt, rendering_constraints. visual_brief contient exactement main_subject (chaîne non vide), scene (chaîne non vide), actors_and_objects (liste de chaînes), action (chaîne non vide), environment (chaîne non vide), composition (chaîne non vide), visual_style (chaîne non vide), mood_and_lighting (chaîne non vide), color_palette (chaîne non vide), must_include (liste de chaînes), must_avoid (liste de chaînes), factual_basis (liste de chaînes), uncertainties (liste de chaînes). generation_prompt est un seul paragraphe en anglais de 150 caractères minimum. rendering_constraints est un objet avec exactement quatre chaînes : aspect_ratio, text_policy, logo_policy, factual_policy ; aspect_ratio vaut exactement 16:9. Ne place aucun champ à la racine sauf les trois clés prescrites. Le brief est en français. Aucun Markdown ni commentaire."""
 
 
-REPAIR_SYSTEM_PROMPT_V0_6 = """Avant toute réparation, vérifie les règles suivantes en plus du contrat JSON : ne présente pas un candidat comme bénéficiaire d'une bourse non encore attribuée ; distingue le pays de résidence, la citoyenneté et le pays d'études ; ne demande aucun document, écran ou donnée lisible ; conserve l'activité centrale de la source au lieu de remplacer systématiquement la scène par une candidature générique devant un ordinateur. Ne crée aucun acteur ou détail pour rendre la scène plus spectaculaire. """ + REPAIR_SYSTEM_PROMPT_V0_5
+REPAIR_SYSTEM_PROMPT_V0_6 = REPAIR_SYSTEM_PROMPT_V0_5 + """
+
+RÈGLES DE RÉPARATION V0.6 — PRIORITÉ ABSOLUE
+
+1. LANGUES : tous les champs de visual_brief restent en français. Le champ generation_prompt doit être rédigé exclusivement en anglais, dans un seul paragraphe fluide. Ne laisse aucune phrase française dans generation_prompt et ne traduis pas les clés JSON.
+
+2. TEXTE ET INTERFACES : l'image ne doit contenir aucun texte lisible. N'écris jamais qu'une interface, un écran, un formulaire, un document, un graphique, un tableau ou des données doivent être « readable », « legible » ou lisibles. Si un support est utile à la scène, demande uniquement des blocs, lignes ou formes abstraites et illisibles. N'emploie pas une instruction positive contenant « readable interface », « readable screen » ou une expression équivalente, même si une phrase voisine interdit ensuite le texte.
+
+3. LOGOS : aucun logo, mot-symbole, emblème ou marque ne doit être dessiné. Ne place aucun logo dans main_subject, scene, actors_and_objects, action, environment, composition ou must_include. Les logos à exclure peuvent être nommés dans must_avoid. logo_policy peut préciser que le fichier officiel sera ajouté séparément après la génération ; cette mention n'est jamais une demande de dessiner le logo.
+
+4. IDENTITÉ : n'invente pas le genre, l'âge, la nationalité, la résidence ou l'apparence. Lorsque la fiche ne les précise pas, utilise une représentation adulte neutre et cohérente avec le rôle source. Ne formule pas d'alternative de genre ou de casting.
+
+5. FIDÉLITÉ : ne présente pas un candidat comme bénéficiaire d'une bourse non encore attribuée. La fiche source est l'unique base factuelle. Une candidature ouverte n'est pas une sélection ou une attribution obtenue. Ne transforme pas une possibilité en résultat et ne crée aucun objet, rôle, lieu, prototype, partenaire, prix ou calendrier non justifié.
+
+6. SORTIE STRICTE : renvoie exactement un objet JSON complet avec les trois clés racines et tous les champs prévus par le contrat. N'ajoute aucun commentaire, préambule, balise Markdown ou clôture de bloc de code. Vérifie les virgules, guillemets, crochets et les deux accolades finales de l'objet racine. La sortie doit pouvoir être analysée directement par json.loads.
+
+AVANT DE RÉPONDRE, vérifie silencieusement : generation_prompt entièrement en anglais ; aucun texte lisible demandé ; aucun logo dans un champ positif ; aucun genre ou fait non confirmé ; objet JSON complet et sans Markdown. Si une correction ne peut pas respecter ces règles sans inventer d'information, conserve l'incertitude dans uncertainties plutôt que de deviner.
+"""
 
 
 ACTIVE_SYSTEM_PROMPT_VERSION = "grounded_coherence_v0.6"
