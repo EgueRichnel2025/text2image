@@ -24,7 +24,7 @@ class KaggleSemanticGuardrailsV09NotebookTests(unittest.TestCase):
             compile(source, f"kaggle-semantic-repair-v0.9-cell-{index}", "exec")
 
     def test_kernel_metadata_is_private_gpu_and_unique(self):
-        self.assertEqual(self.metadata["id"], "habiregue/text2image-visual-planner-source-guardrails-v0-6")
+        self.assertEqual(self.metadata["id"], "habiregue/text2image-visual-planner-semantic-repair-v0-9")
         self.assertEqual(self.metadata["title"], "Text2Image Visual Planner Semantic Repair V0-9")
         self.assertEqual(self.metadata["is_private"], "true")
         self.assertEqual(self.metadata["enable_gpu"], "true")
