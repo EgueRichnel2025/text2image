@@ -2,6 +2,7 @@
 
 - data/: reproducible builders for v0.2.1/v0.2.2 training candidates and the independent holdout.
 - notebooks/: source generators for Colab training and independent holdout notebooks.
+- notebooks/create_holdout_evaluation_notebook_v0_1.py: builds the Colab holdout notebook at its tracked path; each prediction is checkpointed on Drive and resume is bound to input, adapter, prompt, generation settings, and runtime fingerprints. Use `--force` only to intentionally regenerate the notebook file.
 - pipeline/plan_opportunity.py: run the Qwen visual planner for one EventLink opportunity and persist source, raw output, validated plan and Z-Image prompt artifacts.
 - pipeline/record_factual_review.py: record a human approval/rejection bound to source, plan and prompt SHA-256 fingerprints.
 - generation/: command-line Z-Image-Turbo image generation; production pipeline runs use `--approved-artifact-dir` and require a valid factual-review record.

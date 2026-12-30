@@ -140,6 +140,7 @@ Après le rendu, une revue humaine distincte peut enregistrer la fidélité fact
 - data/benchmark contient les briefs, prompts, exemples et cas de revue.
 - data/benchmark/holdout/v0.1/inputs contient uniquement les entrées destinées au modèle.
 - data/benchmark/holdout/v0.1/reviewer_reference contient le corrigé factuel réservé à l’évaluateur.
+- Le notebook `notebooks/colab/evaluation/Text2Image_Visual_Planner_Independent_Holdout_Evaluation_V0_1.ipynb` évalue l’adaptateur v0.2.1 sur cinq fiches indépendantes, sans entraînement. Il sauvegarde chaque prédiction sur Google Drive et peut reprendre un run interrompu si les empreintes des entrées, du prompt et de l’adaptateur correspondent.
 
 Ne jamais joindre reviewer_reference à un notebook d’entraînement ou d’inférence avant d’avoir sauvegardé les prédictions brutes. Après consultation des résultats, ce holdout devient un jeu de développement ; un futur test final doit utiliser de nouvelles sources.
 
