@@ -44,6 +44,14 @@ class KaggleEventLinkSignatureNotebookTests(unittest.TestCase):
         self.assertIn("research_baseline_not_approved", self.all_source)
         self.assertIn("publication_ready", self.all_source)
 
+    def test_final_cell_verifies_archive_and_exposes_direct_download_link(self):
+        final_cell = "".join(self.cells[-1].get("source", []))
+        self.assertIn("FileLink", final_cell)
+        self.assertIn("archive_path.is_file()", final_cell)
+        self.assertIn("archive_path.stat().st_size", final_cell)
+        self.assertIn("z.testzip()", final_cell)
+        self.assertIn("ARCHIVE SHA256", final_cell)
+
 
 if __name__ == "__main__":
     unittest.main()
