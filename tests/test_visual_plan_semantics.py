@@ -294,6 +294,161 @@ class VisualPlanSemanticTests(unittest.TestCase):
         codes = {item["code"] for item in validate_visual_plan_semantics(plan)}
         self.assertIn("lighting_descriptor_in_color_palette", codes)
 
+    def test_unsupported_australian_identity_is_blocking(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a polished wide 16:9 editorial illustration of an Australian "
+            "participant working on a virtual hackathon project. Use neutral colors "
+            "and soft lighting; do not include logos or readable text."
+        )
+        issues = validate_visual_plan_semantics(
+            plan,
+            source={"description": "A worldwide online hackathon for developers."},
+        )
+        issue = next(
+            item for item in issues
+            if item["code"] == "unsupported_country_or_nationality_attribute"
+        )
+        self.assertEqual(issue["severity"], "error")
+        self.assertIn("generation_prompt", issue["fields"])
+
+    def test_country_identity_is_allowed_when_source_names_it(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a polished wide 16:9 editorial illustration of an Australian "
+            "participant working on a project, with neutral colors and soft lighting."
+        )
+        issues = validate_visual_plan_semantics(
+            plan,
+            source={"description": "An Australian innovation programme for developers."},
+        )
+        self.assertNotIn(
+            "unsupported_country_or_nationality_attribute",
+            {item["code"] for item in issues},
+        )
+
+    def test_plural_brand_logo_in_actor_list_conflicts_with_no_logos_policy(self):
+        plan = valid_plan()
+        plan["visual_brief"]["actors_and_objects"] = ["participant", "logos AI Solution Makers"]
+        plan["rendering_constraints"]["text_policy"] = (
+            "No readable text, titles, dates, logos, or names inside the generated image."
+        )
+        plan["rendering_constraints"]["logo_policy"] = (
+            "The official logo must be added afterward by compositing."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        issue = next(
+            item for item in issues
+            if item["code"] == "required_logo_conflicts_with_rendering_policy"
+        )
+        self.assertEqual(issue["severity"], "error")
+        self.assertIn("visual_brief.actors_and_objects", issue["fields"])
+
+    def test_source_faithful_scholarship_plan_passes(self):
+        plan = {
+            "visual_brief": {
+                "main_subject": "Un candidat à un programme de bourse de la Banque islamique de développement",
+                "scene": "Une personne prépare en ligne une candidature à un programme de bourse depuis un espace de travail neutre.",
+                "actors_and_objects": ["un candidat", "un ordinateur portable", "une interface abstraite illisible"],
+                "action": "préparer une candidature en ligne",
+                "environment": "espace de travail neutre avec un ordinateur portable",
+                "composition": "plan moyen horizontal montrant un seul candidat devant son ordinateur",
+                "visual_style": "illustration éditoriale 3D semi-réaliste",
+                "mood_and_lighting": "ambiance concentrée, éclairage doux et naturel",
+                "color_palette": "bleu profond, or discret et blanc",
+                "must_include": ["un candidat", "un ordinateur portable", "une interface abstraite illisible"],
+                "must_avoid": ["logo BID ou logo inventé", "texte lisible", "nom ou identité personnelle", "certificat d'admission", "insigne universitaire"],
+                "factual_basis": [
+                    "La BID ouvre ses programmes de bourses pour l'année académique 2027–2028 aux ressortissants de ses pays membres, dont le Bénin.",
+                    "Les programmes annoncés couvrent les études de licence, la formation technique et professionnelle, le master ès sciences, les études doctorales et les recherches postdoctorales en hautes technologies.",
+                    "La candidature se fait en ligne sur le portail officiel de la BID.",
+                ],
+                "uncertainties": ["Les modalités précises de prise en charge doivent être vérifiées dans les détails de chaque programme."],
+            },
+            "generation_prompt": (
+                "Create a polished 16:9 semi-realistic 3D editorial illustration of one scholarship "
+                "applicant preparing an online application at a laptop in a neutral study space. "
+                "Show the person from a three-quarter rear view, with an abstract form represented "
+                "only by unreadable interface blocks on the screen. Use a deep blue, restrained gold, "
+                "and white palette with soft natural lighting. Do not include logos, legible text, names, "
+                "certificates, institutional seals, or evidence of acceptance."
+            ),
+            "rendering_constraints": {
+                "aspect_ratio": "16:9",
+                "text_policy": "No readable text, names, or logos.",
+                "logo_policy": "No generated logo; an official asset may be composited separately after review.",
+                "factual_policy": "Use only the supplied source record; do not imply admission or selection.",
+            },
+        }
+        source = {
+            "title": "Bourses d’études de la Banque islamique de développement 2027–2028",
+            "description": "La Banque islamique de développement ouvre ses programmes de bourses pour l’année académique 2027–2028 aux ressortissants de ses pays membres, dont le Bénin. Les programmes annoncés couvrent les études de licence et la formation technique et professionnelle, le master ès sciences, ainsi que les études doctorales et recherches postdoctorales en hautes technologies. La candidature se fait en ligne sur le portail officiel de la BID.",
+            "organizer": "Banque islamique de développement (BID)",
+            "location": "Candidats des pays membres, dont le Bénin ; études selon programme",
+            "target_audience": "Ressortissants des pays membres de la BID ; candidats à la licence, formation technique et professionnelle, master, doctorat ou recherche postdoctorale selon les critères de chaque programme.",
+            "notes": "Ne pas présenter cette bourse comme une prise en charge identique pour tous les niveaux.",
+            "category": "Bourse",
+        }
+        codes = {item["code"] for item in validate_visual_plan_semantics(plan, source=source)}
+        self.assertNotIn("unanchored_factual_basis_claim", codes)
+        self.assertNotIn("residency_nationality_mismatch", codes)
+        self.assertNotIn("unsupported_country_or_nationality_attribute", codes)
+        self.assertNotIn("required_logo_conflicts_with_rendering_policy", codes)
+        self.assertNotIn("generation_prompt_must_be_english", codes)
+
+    def test_source_faithful_ai_hackathon_plan_passes(self):
+        plan = {
+            "visual_brief": {
+                "main_subject": "Un participant préparant une démonstration d'intelligence artificielle",
+                "scene": "Une personne construit puis présente une démonstration d'IA lors d'un hackathon virtuel.",
+                "actors_and_objects": ["un participant", "un ordinateur portable", "une interface abstraite de démonstration", "une fenêtre de visioconférence représentant un panel"],
+                "action": "présenter une démonstration technique à un panel en ligne",
+                "environment": "espace de travail neutre évoquant un hackathon virtuel",
+                "composition": "un participant au premier plan devant son ordinateur, avec le panel représenté dans une fenêtre vidéo à l'écran",
+                "visual_style": "illustration éditoriale 3D semi-réaliste",
+                "mood_and_lighting": "ambiance concentrée et collaborative, éclairage doux de bureau",
+                "color_palette": "bleu nuit, vert et gris neutre",
+                "must_include": ["un participant", "un ordinateur portable", "une interface abstraite", "une fenêtre vidéo du panel"],
+                "must_avoid": ["logos et marques", "texte lisible", "données personnelles", "drapeaux", "prix ou frais inventés"],
+                "factual_basis": [
+                    "AI Solution Makers organise un hackathon virtuel de 72 heures autour de cinq axes techniques.",
+                    "Les participants construisent une démonstration sur un problème concret et la présentent à un panel.",
+                    "Deux sessions sont annoncées : du 6 au 8 janvier 2027 et du 5 au 7 février 2027.",
+                    "Les candidatures sont acceptées au fil de l'eau jusqu'à ce que les places soient remplies.",
+                ],
+                "uncertainties": ["La fiche source ne précise pas de date limite fixe."],
+            },
+            "generation_prompt": (
+                "Create a polished 16:9 semi-realistic 3D editorial illustration for a virtual AI hackathon. "
+                "Show one participant at a laptop presenting an abstract AI demonstration to a small "
+                "video-call panel displayed on a secondary screen. Keep every interface element as "
+                "unreadable shapes without letters, numbers, logos, flags, or personal data. Use a "
+                "midnight-blue, green, and neutral-gray palette with soft, even workspace lighting. "
+                "The scene is a conceptual illustration, not a depiction of a participant's nationality."
+            ),
+            "rendering_constraints": {
+                "aspect_ratio": "16:9",
+                "text_policy": "No readable text, logos, flags, or personal data.",
+                "logo_policy": "No generated logos; official assets require a separate approved compositing step.",
+                "factual_policy": "Use only the supplied source record; do not invent participants' identities or nationalities.",
+            },
+        }
+        source = {
+            "title": "AI Solution Makers Hackathon – éditions janvier et février 2027",
+            "description": "AI Solution Makers organise un hackathon virtuel de 72 heures autour de cinq axes techniques. Les participants travaillent seuls ou en équipe de quatre personnes maximum sur un problème concret, construisent une démonstration et la présentent à un panel. Deux sessions sont annoncées : du 6 au 8 janvier 2027 et du 5 au 7 février 2027. Les candidatures sont acceptées au fil de l’eau jusqu’à ce que les places soient remplies.",
+            "organizer": "AI Solution Makers",
+            "location": "En ligne ; participation annoncée worldwide",
+            "target_audience": "Développeurs, chercheurs, professionnels et équipes interdisciplinaires",
+            "notes": "La page n’indique pas de date limite fixe.",
+            "category": "Hackathon",
+        }
+        codes = {item["code"] for item in validate_visual_plan_semantics(plan, source=source)}
+        self.assertNotIn("unsupported_country_or_nationality_attribute", codes)
+        self.assertNotIn("required_logo_conflicts_with_rendering_policy", codes)
+        self.assertNotIn("prompt_requests_readable_text_conflicts_with_policy", codes)
+        self.assertNotIn("lighting_descriptor_in_color_palette", codes)
+        self.assertNotIn("ambiguous_composition_cardinality", codes)
+
 
 if __name__ == "__main__":
     unittest.main()
