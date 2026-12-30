@@ -64,18 +64,22 @@ def plan_opportunity(
     output_dir: str | Path = "outputs/pipeline",
     max_new_tokens: int = 1600,
     max_repair_attempts: int = 2,
+    max_semantic_repair_attempts: int = 1,
     run_id: str | None = None,
 ) -> PlanningResult:
     """Generate and persist a structured visual plan for one source opportunity.
 
-    Structural and deterministic semantic validation are automated. Semantic
-    errors block prompt export; warnings are persisted for human review.
-    Factual validation remains pending against the saved source record.
+    Structural and deterministic semantic validation are automated. Structural
+    and semantic failures block prompt export. A semantic failure may receive one
+    separately bounded correction, which must pass both gates again. Remaining
+    warnings are persisted; factual validation remains pending against the source.
     """
     if max_new_tokens <= 0:
         raise ValueError('max_new_tokens must be positive')
     if max_repair_attempts < 0 or max_repair_attempts > 2:
         raise ValueError("max_repair_attempts must be between 0 and 2")
+    if max_semantic_repair_attempts < 0 or max_semantic_repair_attempts > 1:
+        raise ValueError("max_semantic_repair_attempts must be between 0 and 1")
     source = normalize_opportunity(opportunity_record)
     planner_input = build_planner_input(source)
     safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", source["opportunity_id"])
@@ -207,14 +211,89 @@ def plan_opportunity(
 
     semantic_issues = validate_visual_plan_semantics(visual_plan, source=source)
     semantic_errors = [issue for issue in semantic_issues if issue["severity"] == "error"]
+    semantic_repair_attempts: list[dict[str, Any]] = []
+    semantic_repair_method = getattr(planner, "repair_raw", None)
+    semantic_candidate_output = accepted_output
+
+    # A semantic correction is a separate bounded stage from JSON recovery.
+    # Every candidate must first pass the full structural contract, then the
+    # complete semantic gate. No invalid candidate is exported as a prompt.
+    if semantic_errors and callable(semantic_repair_method):
+        for attempt_number in range(1, max_semantic_repair_attempts + 1):
+            error_lines = [
+                f"{issue['code']}: {issue['message']} (fields: {', '.join(issue['fields'])})"
+                for issue in semantic_errors
+            ]
+            attempt_record: dict[str, Any] = {
+                "attempt": attempt_number,
+                "input_semantic_errors": error_lines,
+            }
+            try:
+                repaired_output = semantic_repair_method(
+                    planner_input,
+                    semantic_candidate_output,
+                    error_lines,
+                    max_new_tokens=max_new_tokens,
+                )
+                if not isinstance(repaired_output, str):
+                    repaired_output = str(repaired_output)
+                repair_path = artifact_dir / f"planner_output_semantic_repair_{attempt_number}.txt"
+                _write_text(repair_path, repaired_output + "\n")
+                attempt_record["output_sha256"] = _sha256_text(repaired_output)
+
+                structural_errors = validate_visual_plan(repaired_output)
+                attempt_record["structural_validation_errors"] = structural_errors
+                if structural_errors:
+                    semantic_repair_attempts.append(attempt_record)
+                    continue
+
+                repaired_plan = json.loads(repaired_output)
+                repaired_plan_path = artifact_dir / f"visual_plan_candidate_semantic_repair_{attempt_number}.json"
+                _write_json(repaired_plan_path, repaired_plan)
+                repaired_issues = validate_visual_plan_semantics(repaired_plan, source=source)
+                repaired_errors = [
+                    issue for issue in repaired_issues if issue["severity"] == "error"
+                ]
+                attempt_record["output_semantic_issues"] = repaired_issues
+                attempt_record["accepted"] = not repaired_errors
+                semantic_repair_attempts.append(attempt_record)
+
+                semantic_candidate_output = repaired_output
+                visual_plan = repaired_plan
+                semantic_issues = repaired_issues
+                semantic_errors = repaired_errors
+                if not semantic_errors:
+                    accepted_output = repaired_output
+                    _write_text(
+                        artifact_dir / "planner_output_semantically_accepted.txt",
+                        accepted_output + "\n",
+                    )
+                    break
+            except Exception as exc:
+                attempt_record["repair_exception"] = {
+                    "type": type(exc).__name__,
+                    "message": str(exc),
+                }
+                semantic_repair_attempts.append(attempt_record)
+
     semantic_warnings = [issue for issue in semantic_issues if issue["severity"] == "warning"]
     semantic_status = "failed" if semantic_errors else (
         "passed_with_warnings" if semantic_warnings else "passed"
     )
+    semantic_recovery = {
+        "max_attempts": max_semantic_repair_attempts,
+        "attempts": semantic_repair_attempts,
+        "recovered": bool(semantic_repair_attempts) and not semantic_errors,
+    }
     _write_json(
         artifact_dir / "semantic_validation.json",
-        {"status": semantic_status, "issues": semantic_issues},
+        {
+            "status": semantic_status,
+            "issues": semantic_issues,
+            "recovery": semantic_recovery,
+        },
     )
+    manifest["semantic_recovery"] = semantic_recovery
     manifest["stages"]["semantic_validation"] = semantic_status
     manifest["semantic_validation_issues"] = semantic_issues
     if semantic_errors:

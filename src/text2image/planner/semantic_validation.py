@@ -22,10 +22,16 @@ _SINGLE_ONLY_PHRASES = (
     "single person",
     "only one person",
     "one person only",
+    "one adult participant",
+    "one participant only",
+    "single adult participant",
+    "un seul participant",
+    "une seule personne visible",
     "single individual",
     "one individual only",
     "one character only",
     "lone person",
+    "one participant",
 )
 _GROUP_PHRASES = (
     "groupe",
@@ -142,10 +148,90 @@ def _explicit_gender_markers(text: str) -> set[str]:
 
 
 _SINGLE_ROLE_PATTERN = re.compile(
-    r"\b(?:one person|single person|individual|solo|developer|participant|candidate|student|"
-    r"personne|individu|developpeur|participant|candidat|etudiant)\b"
+    r"\b(?:one person|single person|individual|individuel|individuelle|seul|seule|alone|solo|"
+    r"developer|participant|candidate|student|personne|individu|developpeur|candidat|etudiant)\b"
 )
 _GROUP_ROLE_PATTERN = re.compile(r"\b(?:team|group|equipe|groupe|collectif)\b")
+
+_FACT_STOPWORDS = {
+    "les", "des", "une", "un", "dans", "avec", "pour", "par", "sur", "aux",
+    "du", "de", "la", "le", "et", "ou", "a", "au", "en", "est", "sont",
+    "qui", "que", "dont", "ce", "cette", "ces", "ses", "leur", "leurs", "il",
+    "elle", "ils", "elles", "se", "son", "sa", "comme", "plus", "pas", "ne",
+    "ni", "alors", "aussi", "selon", "chaque", "tout", "tous", "toute", "toutes",
+    "jusqu", "jusque", "the", "a", "an", "and", "or", "in", "on", "at", "to",
+    "from", "for", "with", "of", "that", "this", "are", "is", "be", "by", "as",
+    "their", "its", "not", "do", "does", "did", "will", "can", "may",
+}
+_FACT_GENERIC_TOKENS = {
+    "fiche", "source", "affiche", "affiches", "plusieurs", "information", "informations",
+    "detail", "details", "annonce", "annonces", "annoncee", "annonces", "possible",
+    "incluant", "propose", "proposee", "presente", "presentees",
+}
+_FACT_TOKEN_ALIASES = {
+    "equipes": "equipe",
+    "personnes": "personne",
+    "individuel": "seul",
+    "individuelle": "seul",
+    "individuels": "seul",
+    "individuelles": "seul",
+    "seuls": "seul",
+    "seule": "seul",
+    "travail": "travaill",
+    "travaille": "travaill",
+    "travaillent": "travaill",
+    "construisent": "constru",
+    "construction": "constru",
+    "presentation": "present",
+    "presentent": "present",
+    "commercialises": "commercial",
+    "commercialise": "commercial",
+    "commercialisant": "commercial",
+    "produits": "produit",
+    "residence": "resid",
+    "residant": "resid",
+    "resident": "resid",
+    "residents": "resid",
+    "australienne": "austral",
+    "australie": "austral",
+    "eligibilite": "eligib",
+    "commerciale": "commercial",
+    "demonstrable": "demonstr",
+    "demonstration": "demonstr",
+}
+_GUIDANCE_ROLE_GROUPS = (
+    ("mentor", "mentors", "mentoring", "mentorat", "mentoree"),
+    (
+        "guide", "guides", "guiding", "lead", "leads", "leading", "leader",
+        "facilitator", "facilitators", "facilitateur", "facilitatrice", "facilitation",
+        "animateur", "animatrice", "animer", "formateur", "formatrice", "formateurs",
+        "trainer", "trainers", "instructor", "instructors", "teacher", "teachers",
+        "tutor", "tutors", "coach", "coaches", "coaching",
+    ),
+    ("advisor", "adviser", "conseiller", "conseillere", "consultant", "consultante"),
+    ("supervise", "supervisor", "supervises", "supervision", "encadre", "encadrant", "encadrement"),
+)
+_RESIDENCY_TERMS = (
+    "resident", "residents", "residence", "residant", "residing", "domicilie", "domicilies",
+)
+_NATIONALITY_TERMS = (
+    "ressortissant", "ressortissants", "national", "nationals", "nationalite", "citoyen",
+    "citoyens", "citizen", "citizens", "citizenship",
+)
+
+
+def _grounding_tokens(text: str) -> set[str]:
+    """Return conservative content tokens used for source-overlap alarms only."""
+    tokens = _normalize(text).split()
+    output: set[str] = set()
+    for token in tokens:
+        if len(token) < 3 or token in _FACT_STOPWORDS or token in _FACT_GENERIC_TOKENS:
+            continue
+        token = _FACT_TOKEN_ALIASES.get(token, token)
+        if token.endswith("s") and len(token) > 4:
+            token = token[:-1]
+        output.add(token)
+    return output
 
 
 def _has_ambiguous_composition_alternative(text: str) -> bool:
@@ -190,9 +276,10 @@ def validate_visual_plan_semantics(
 
     Issues with severity ``error`` block the pipeline. ``warning`` issues are
     persisted for human review but do not prevent the factual-review stage.
-    When supplied, ``source`` is used only to check whether explicit gender
-    attributes are supported by the source text; no factual verification is
-    inferred from it.
+    When supplied, ``source`` supports conservative source-overlap alarms for
+    factual-basis claims, eligibility wording, actor relationships, and gender.
+    These deterministic checks are not a semantic entailment model and never
+    replace a human review against the original evidence.
     """
     if not isinstance(value, dict):
         return [_issue(
@@ -216,9 +303,111 @@ def validate_visual_plan_semantics(
         "visual_brief.composition": _as_text(brief.get("composition")),
         "visual_brief.must_include": _as_text(brief.get("must_include")),
         "visual_brief.must_avoid": _as_text(brief.get("must_avoid")),
+        "visual_brief.factual_basis": _as_text(brief.get("factual_basis")),
         "visual_brief.mood_and_lighting": _as_text(brief.get("mood_and_lighting")),
         "visual_brief.color_palette": _as_text(brief.get("color_palette")),
     }
+    source_text = ""
+    if source is not None:
+        source_text = " ".join(
+            str(source.get(field, "") or "")
+            for field in (
+                "title", "description", "organizer", "location", "target_audience",
+                "notes", "category", "application_status", "start_date", "deadline",
+            )
+        )
+
+        # A factual_basis entry with no shared content terms is not demonstrably
+        # grounded in the supplied record. This is a conservative alarm, not NLI.
+        source_tokens = _grounding_tokens(source_text)
+        unsupported_basis = []
+        factual_basis = brief.get("factual_basis")
+        if isinstance(factual_basis, list):
+            for index, item in enumerate(factual_basis):
+                if not isinstance(item, str):
+                    continue
+                claim_tokens = _grounding_tokens(item)
+                if len(claim_tokens) >= 2 and not claim_tokens.intersection(source_tokens):
+                    unsupported_basis.append(f"visual_brief.factual_basis[{index}]")
+        if unsupported_basis:
+            issues.append(_issue(
+                "unanchored_factual_basis_claim",
+                _SEVERITY_ERROR,
+                (
+                    "One or more factual_basis items have no shared key terms with the "
+                    "source record. Remove them or rewrite them using source-supported facts."
+                ),
+                *unsupported_basis,
+            ))
+
+        # A residence restriction is not interchangeable with nationality or
+        # citizenship. Preserve the exact eligibility concept stated by source.
+        # Limit this check to fields that assert the subject's eligibility;
+        # ordinary scene descriptions (e.g. a residential-looking room) are not
+        # eligibility claims and must not trigger this rule.
+        plan_eligibility_text = " ".join((
+            brief_text["visual_brief.main_subject"],
+            brief_text["visual_brief.must_include"],
+            brief_text["visual_brief.factual_basis"],
+        ))
+        normalized_plan_eligibility = _normalize(plan_eligibility_text)
+        source_has_nationality = _contains_phrase(source_text, _NATIONALITY_TERMS)
+        source_has_residency = _contains_phrase(source_text, _RESIDENCY_TERMS)
+        plan_has_residency = _contains_phrase(normalized_plan_eligibility, _RESIDENCY_TERMS)
+        if source_has_nationality and not source_has_residency and plan_has_residency:
+            issues.append(_issue(
+                "residency_nationality_mismatch",
+                _SEVERITY_ERROR,
+                (
+                    "The source defines eligibility by nationality/citizenship, but the plan "
+                    "changes it to residence. Keep the source's exact eligibility concept."
+                ),
+                "visual_brief.main_subject",
+                "visual_brief.scene",
+                "visual_brief.must_include",
+                "visual_brief.factual_basis",
+            ))
+
+        # Do not invent mentoring/guidance relationships or additional social roles.
+        plan_actor_text = " ".join((
+            brief_text["visual_brief.main_subject"],
+            brief_text["visual_brief.scene"],
+            brief_text["visual_brief.actors_and_objects"],
+            brief_text["visual_brief.action"],
+            brief_text["visual_brief.composition"],
+            prompt,
+        ))
+        unsupported_relationship_groups = [
+            group for group in _GUIDANCE_ROLE_GROUPS
+            if any(_contains_phrase(plan_actor_text, (term,)) for term in group)
+            and not any(_contains_phrase(source_text, (term,)) for term in group)
+        ]
+        if unsupported_relationship_groups:
+            actor_field_text = {
+                "visual_brief.main_subject": brief_text["visual_brief.main_subject"],
+                "visual_brief.scene": brief_text["visual_brief.scene"],
+                "visual_brief.actors_and_objects": brief_text["visual_brief.actors_and_objects"],
+                "visual_brief.action": brief_text["visual_brief.action"],
+                "visual_brief.composition": brief_text["visual_brief.composition"],
+                "generation_prompt": prompt,
+            }
+            affected_fields = [
+                field for field, text in actor_field_text.items()
+                if any(
+                    _contains_phrase(text, (term,))
+                    for group in unsupported_relationship_groups
+                    for term in group
+                )
+            ]
+            issues.append(_issue(
+                "unsupported_actor_relationship",
+                _SEVERITY_ERROR,
+                (
+                    "The plan introduces a guide, mentor, trainer or similar relationship "
+                    "that is not stated in the source. Depict only source-supported roles."
+                ),
+                *(affected_fields or ["visual_brief.actors_and_objects"]),
+            ))
 
     # A gender-specific depiction is an explicit demographic assertion.
     # Keep it out of the image plan unless the source itself states it.
@@ -230,10 +419,6 @@ def validate_visual_plan_semantics(
     plan_gender_fields["generation_prompt"] = _explicit_gender_markers(prompt)
     plan_gender = set().union(*plan_gender_fields.values()) if plan_gender_fields else set()
     if source is not None:
-        source_text = " ".join(
-            str(source.get(field, "") or "")
-            for field in ("title", "description", "target_audience", "location", "notes")
-        )
         source_gender = _explicit_gender_markers(source_text)
         unsupported_gender = sorted(plan_gender - source_gender)
         if unsupported_gender:
@@ -348,15 +533,29 @@ def validate_visual_plan_semantics(
             ("no logos", "no logo", "sans logo", "aucun logo"),
         )
     )
-    if required_logo_items and policy_separates_logos:
+    logo_positive_fields = {
+        field: text
+        for field, text in {
+            "visual_brief.main_subject": brief_text["visual_brief.main_subject"],
+            "visual_brief.scene": brief_text["visual_brief.scene"],
+            "visual_brief.actors_and_objects": brief_text["visual_brief.actors_and_objects"],
+            "visual_brief.action": brief_text["visual_brief.action"],
+            "visual_brief.environment": _as_text(brief.get("environment")),
+            "visual_brief.composition": brief_text["visual_brief.composition"],
+            "visual_brief.must_include": brief_text["visual_brief.must_include"],
+        }.items()
+        if _contains_phrase(text, ("logo", "logos", "logotype", "embleme", "branding"))
+    }
+    if (required_logo_items or logo_positive_fields) and policy_separates_logos:
+        logo_fields = sorted(set(logo_positive_fields) | ({"visual_brief.must_include"} if required_logo_items else set()))
         issues.append(_issue(
             "required_logo_conflicts_with_rendering_policy",
             _SEVERITY_ERROR,
             (
-                "A required logo conflicts with the rule that logos are excluded "
-                "from generation and added separately."
+                "A logo is listed as a positive visual element even though generated logos "
+                "are prohibited and official marks are added separately."
             ),
-            "visual_brief.must_include",
+            *logo_fields,
             "rendering_constraints.logo_policy",
             "rendering_constraints.text_policy",
         ))
@@ -379,6 +578,7 @@ def validate_visual_plan_semantics(
         "visual_brief.main_subject": brief_text["visual_brief.main_subject"],
         "visual_brief.scene": brief_text["visual_brief.scene"],
         "visual_brief.actors_and_objects": brief_text["visual_brief.actors_and_objects"],
+        "visual_brief.action": brief_text["visual_brief.action"],
         "visual_brief.composition": brief_text["visual_brief.composition"],
         "visual_brief.must_include": brief_text["visual_brief.must_include"],
         "generation_prompt": prompt,
@@ -441,7 +641,7 @@ def validate_visual_plan_semantics(
     if _contains_phrase(palette, _LIGHTING_TERMS):
         issues.append(_issue(
             "lighting_descriptor_in_color_palette",
-            _SEVERITY_WARNING,
+            _SEVERITY_ERROR,
             "Move lighting descriptions from color_palette to mood_and_lighting.",
             "visual_brief.color_palette",
             "visual_brief.mood_and_lighting",

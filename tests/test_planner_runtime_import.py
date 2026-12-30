@@ -9,7 +9,9 @@ from text2image.planner.prompts import (
     SYSTEM_PROMPT_V0_3_1,
     SYSTEM_PROMPT_V0_4,
     SYSTEM_PROMPT_V0_4_1,
+    SYSTEM_PROMPT_V0_5,
     REPAIR_SYSTEM_PROMPT_V0_4_1,
+    REPAIR_SYSTEM_PROMPT_V0_5,
 )
 
 
@@ -24,27 +26,29 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn("un seul objet JSON valide", SYSTEM_PROMPT_V0_2)
 
     def test_active_prompt_restores_exact_json_object_contract(self):
-        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_4_1)
-        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "grounded_coherence_v0.4.1")
+        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_5)
+        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "grounded_coherence_v0.5")
         for required_rule in (
-            "SCÈNE :",
+            "FIDÉLITÉ DES FAITS",
+            "ACTEURS ET RELATIONS",
+            "COMPOSITION UNIQUE",
             "LOGOS ET TEXTE",
             "COULEURS ET LUMIÈRE",
-            "rendering_constraints EST OBLIGATOIREMENT UN OBJET JSON",
-            "Ne place jamais aspect_ratio à la racine",
-            "SQUELETTE DE STRUCTURE À RESPECTER",
+            "CONTRAT JSON",
+            "SQUELETTE À RESPECTER",
         ):
-            self.assertIn(required_rule, SYSTEM_PROMPT_V0_4_1)
-        self.assertIn('"text_policy"', SYSTEM_PROMPT_V0_4_1)
-        self.assertIn('"logo_policy"', SYSTEM_PROMPT_V0_4_1)
-        self.assertIn('"factual_policy"', SYSTEM_PROMPT_V0_4_1)
-        self.assertIn("réparateur de sortie JSON", REPAIR_SYSTEM_PROMPT_V0_4_1)
+            self.assertIn(required_rule, SYSTEM_PROMPT_V0_5)
+        self.assertIn('"text_policy"', SYSTEM_PROMPT_V0_5)
+        self.assertIn('"logo_policy"', SYSTEM_PROMPT_V0_5)
+        self.assertIn('"factual_policy"', SYSTEM_PROMPT_V0_5)
+        self.assertIn("réparateur de sortie JSON", REPAIR_SYSTEM_PROMPT_V0_5)
 
     def test_experimental_prompts_remain_registered_for_traceability(self):
         self.assertIn("grounded_coherence_v0.3", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.3.1", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.4", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.4.1", PROMPT_VERSIONS)
+        self.assertIn("grounded_coherence_v0.5", PROMPT_VERSIONS)
         self.assertIn("factual_basis est toujours une liste", SYSTEM_PROMPT_V0_3_1)
         self.assertIn("generation_prompt est uniquement en anglais", SYSTEM_PROMPT_V0_3_1)
         self.assertLess(len(SYSTEM_PROMPT_V0_3_1), len(SYSTEM_PROMPT_V0_3))

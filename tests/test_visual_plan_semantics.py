@@ -102,6 +102,7 @@ class VisualPlanSemanticTests(unittest.TestCase):
             "Create a wide 16:9 editorial illustration. Show a group of women "
             "presenting a project in a neutral workspace with natural daylight."
         )
+        plan["visual_brief"]["factual_basis"] = ["Le programme cible les femmes entrepreneures."]
         issues = validate_visual_plan_semantics(
             plan,
             source={"description": "Le programme cible les femmes entrepreneures."},
@@ -195,14 +196,17 @@ class VisualPlanSemanticTests(unittest.TestCase):
         issues = validate_visual_plan_semantics(plan)
         self.assertNotIn("ambiguous_composition_cardinality", {item["code"] for item in issues})
 
-    def test_lighting_in_palette_and_opposing_lighting_are_warnings(self):
+    def test_lighting_in_palette_is_blocking_but_opposing_lighting_is_warning(self):
         plan = valid_plan()
         plan["visual_brief"]["color_palette"] = "bleu profond et lumière crue"
         issues = validate_visual_plan_semantics(plan)
         codes = {issue["code"] for issue in issues}
         self.assertIn("lighting_descriptor_in_color_palette", codes)
         self.assertIn("lighting_description_conflict", codes)
-        self.assertTrue(all(issue["severity"] == "warning" for issue in issues))
+        palette_issue = next(issue for issue in issues if issue["code"] == "lighting_descriptor_in_color_palette")
+        lighting_conflict = next(issue for issue in issues if issue["code"] == "lighting_description_conflict")
+        self.assertEqual(palette_issue["severity"], "error")
+        self.assertEqual(lighting_conflict["severity"], "warning")
 
     def test_common_instruction_bigrams_are_not_repetition_warnings(self):
         plan = valid_plan()
@@ -222,6 +226,73 @@ class VisualPlanSemanticTests(unittest.TestCase):
         )
         issues = validate_visual_plan_semantics(plan)
         self.assertIn("repeated_prompt_phrases", {issue["code"] for issue in issues})
+
+    def test_unanchored_factual_basis_claim_is_blocking(self):
+        plan = valid_plan()
+        plan["visual_brief"]["factual_basis"] = [
+            "la reconnaissance internationale des diplômes et qualifications"
+        ]
+        source = {
+            "title": "Bourses d’études BID",
+            "description": "Programmes de bourses pour licence, master et doctorat.",
+            "target_audience": "Ressortissants des pays membres.",
+        }
+        issues = validate_visual_plan_semantics(plan, source=source)
+        issue = next(item for item in issues if item["code"] == "unanchored_factual_basis_claim")
+        self.assertEqual(issue["severity"], "error")
+        self.assertIn("visual_brief.factual_basis[0]", issue["fields"])
+
+    def test_source_grounded_factual_basis_is_allowed(self):
+        plan = valid_plan()
+        plan["visual_brief"]["factual_basis"] = [
+            "Le concours invite les jeunes innovateurs à proposer une solution d'IA."
+        ]
+        source = {
+            "description": "Le concours invite les jeunes innovateurs à proposer une solution d'intelligence artificielle."
+        }
+        issues = validate_visual_plan_semantics(plan, source=source)
+        self.assertNotIn("unanchored_factual_basis_claim", {item["code"] for item in issues})
+
+    def test_nationality_cannot_be_rewritten_as_residency(self):
+        plan = valid_plan()
+        plan["visual_brief"]["main_subject"] = "Étudiants résidents des pays membres"
+        plan["visual_brief"]["must_include"] = ["étudiant résident", "ordinateur"]
+        plan["visual_brief"]["factual_basis"] = ["Bourses pour les ressortissants des pays membres"]
+        source = {
+            "description": "La bourse est ouverte aux ressortissants des pays membres, dont le Bénin."
+        }
+        codes = {item["code"] for item in validate_visual_plan_semantics(plan, source=source)}
+        self.assertIn("residency_nationality_mismatch", codes)
+
+    def test_unsupported_mentor_or_guide_relationship_is_blocking(self):
+        plan = valid_plan()
+        plan["visual_brief"]["scene"] = "Un adulte guide une jeune personne dans un atelier."
+        plan["visual_brief"]["action"] = "Un mentor accompagne le jeune candidat."
+        plan["generation_prompt"] = (
+            "Create a wide 16:9 editorial illustration. An adult guides a young applicant "
+            "through a workshop, with a laptop and natural daylight. Do not show logos or text."
+        )
+        source = {"description": "Les jeunes Africains présentent une idée ou une jeune entreprise."}
+        codes = {item["code"] for item in validate_visual_plan_semantics(plan, source=source)}
+        self.assertIn("unsupported_actor_relationship", codes)
+
+    def test_logo_in_actors_and_objects_is_blocking(self):
+        plan = valid_plan()
+        plan["visual_brief"]["actors_and_objects"] = ["participant", "ordinateur", "logo AI Solution Makers"]
+        codes = {item["code"] for item in validate_visual_plan_semantics(plan)}
+        self.assertIn("required_logo_conflicts_with_rendering_policy", codes)
+
+    def test_action_cannot_keep_individual_or_team_alternative(self):
+        plan = valid_plan()
+        plan["visual_brief"]["action"] = "travailler seul ou en équipe de quatre personnes"
+        codes = {item["code"] for item in validate_visual_plan_semantics(plan)}
+        self.assertIn("ambiguous_composition_cardinality", codes)
+
+    def test_palette_contract_blocks_lighting_terms(self):
+        plan = valid_plan()
+        plan["visual_brief"]["color_palette"] = "bleu profond, vert nature et lumière douce"
+        codes = {item["code"] for item in validate_visual_plan_semantics(plan)}
+        self.assertIn("lighting_descriptor_in_color_palette", codes)
 
 
 if __name__ == "__main__":
