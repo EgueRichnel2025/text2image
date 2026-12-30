@@ -59,7 +59,7 @@ def valid_plan():
         "rendering_constraints": {
             "aspect_ratio": "16:9",
             "text_policy": "no readable text",
-            "logo_policy": "no invented logo",
+            "logo_policy": "The official EventLink logo is added in a separate compositing step.",
             "factual_policy": "no unsupported facts",
         },
     }
@@ -279,25 +279,85 @@ class PipelineOrchestratorTests(unittest.TestCase):
                 {issue["code"] for issue in semantic["issues"]},
             )
 
-    def test_semantic_warnings_are_persisted_without_blocking_factual_review(self):
+    def test_semantic_error_is_repaired_once_and_revalidated_before_export(self):
+        invalid_plan = valid_plan()
+        invalid_plan["visual_brief"]["must_include"].append("logo sponsor")
+        repaired_plan = valid_plan()
+        planner = RepairingFakePlanner(
+            json.dumps(invalid_plan, ensure_ascii=False),
+            [json.dumps(repaired_plan, ensure_ascii=False)],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            result = plan_opportunity(
+                sample_opportunity(),
+                planner,
+                output_dir=tmp,
+                run_id="semantic-repair-success",
+                max_semantic_repair_attempts=1,
+            )
+            self.assertEqual(result.manifest["status"], "ready_for_factual_review")
+            recovery = result.manifest["semantic_recovery"]
+            self.assertTrue(recovery["recovered"])
+            self.assertEqual(len(recovery["attempts"]), 1)
+            self.assertTrue(recovery["attempts"][0]["accepted"])
+            self.assertEqual(len(planner.repair_calls), 1)
+            self.assertTrue((result.artifact_dir / "planner_output_raw.txt").is_file())
+            self.assertTrue((result.artifact_dir / "planner_output_semantic_repair_1.txt").is_file())
+            self.assertTrue((result.artifact_dir / "planner_output_semantically_accepted.txt").is_file())
+            self.assertFalse(result.visual_plan["visual_brief"]["must_include"][-1].lower().startswith("logo"))
+
+    def test_semantic_repair_that_still_fails_remains_blocked(self):
+        invalid_plan = valid_plan()
+        invalid_plan["visual_brief"]["must_include"].append("logo sponsor")
+        still_invalid = valid_plan()
+        still_invalid["visual_brief"]["actors_and_objects"].append("logo sponsor")
+        planner = RepairingFakePlanner(
+            json.dumps(invalid_plan, ensure_ascii=False),
+            [json.dumps(still_invalid, ensure_ascii=False)],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(PipelineExecutionError) as raised:
+                plan_opportunity(
+                    sample_opportunity(),
+                    planner,
+                    output_dir=tmp,
+                    run_id="semantic-repair-still-invalid",
+                    max_semantic_repair_attempts=1,
+                )
+            artifact_dir = raised.exception.artifact_dir
+            manifest = json.loads((artifact_dir / "manifest.json").read_text(encoding="utf-8"))
+            semantic = json.loads((artifact_dir / "semantic_validation.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["status"], "blocked_semantic_validation")
+            self.assertFalse(manifest["semantic_recovery"]["recovered"])
+            self.assertTrue((artifact_dir / "visual_plan_candidate_semantic_repair_1.json").is_file())
+            self.assertFalse((artifact_dir / "z_image_prompts.json").exists())
+            self.assertIn("required_logo_conflicts_with_rendering_policy", {item["code"] for item in semantic["issues"]})
+
+    def test_semantic_repair_attempt_limit_is_bounded(self):
+        planner = FakePlanner(json.dumps(valid_plan(), ensure_ascii=False))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "max_semantic_repair_attempts"):
+                plan_opportunity(
+                    sample_opportunity(), planner, output_dir=tmp,
+                    max_semantic_repair_attempts=2,
+                )
+
+    def test_invalid_palette_contract_blocks_factual_review(self):
         plan = valid_plan()
         plan["visual_brief"]["color_palette"] = "bleu profond et lumière crue"
         planner = FakePlanner(json.dumps(plan, ensure_ascii=False))
         with tempfile.TemporaryDirectory() as tmp:
-            result = plan_opportunity(
-                sample_opportunity(), planner, output_dir=tmp, run_id="semantic-warning"
-            )
-            self.assertEqual(result.manifest["status"], "ready_for_factual_review")
-            self.assertEqual(
-                result.manifest["stages"]["semantic_validation"], "passed_with_warnings"
-            )
-            semantic = json.loads(
-                (result.artifact_dir / "semantic_validation.json").read_text(encoding="utf-8")
-            )
-            self.assertIn(
-                "lighting_descriptor_in_color_palette",
-                {issue["code"] for issue in semantic["issues"]},
-            )
+            with self.assertRaises(PipelineExecutionError) as raised:
+                plan_opportunity(
+                    sample_opportunity(), planner, output_dir=tmp, run_id="semantic-palette-block"
+                )
+            artifact_dir = raised.exception.artifact_dir
+            manifest = json.loads((artifact_dir / "manifest.json").read_text(encoding="utf-8"))
+            semantic = json.loads((artifact_dir / "semantic_validation.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["status"], "blocked_semantic_validation")
+            self.assertEqual(manifest["stages"]["semantic_validation"], "failed")
+            issue = next(item for item in semantic["issues"] if item["code"] == "lighting_descriptor_in_color_palette")
+            self.assertEqual(issue["severity"], "error")
 
     def test_nonpositive_generation_limit_is_rejected(self):
         planner = FakePlanner(json.dumps(valid_plan(), ensure_ascii=False))

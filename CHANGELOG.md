@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Ajout de `grounded_coherence_v0.5` : ancrage strict des faits, fidélité des critères d'éligibilité, rôles non inventés, casting unique, logos interdits dans les éléments positifs et séparation stricte couleurs/éclairage.
+- Renforcement du validateur sémantique : détection des faits `factual_basis` sans recouvrement lexical avec la source, confusion ressortissant/résident, relation de guidance inventée, logo dans les objets et alternatives de casting dans l'action ; une violation de palette bloque maintenant l'export.
+- Ajout d'une tentative bornée de correction sémantique ; une réponse corrigée doit repasser à la fois le contrat JSON et le validateur sémantique avant tout export.
+- Ajout du notebook Kaggle v0.7 et de son archive distincte, en inférence uniquement avec l'adaptateur v0.2.1 inchangé.
 - Ajout de `grounded_coherence_v0.4.1` avec squelette JSON complet et forme objet explicite pour `rendering_constraints`.
 - Ajout de deux tentatives bornées de réparation JSON sur le même modèle/adaptateur ; chaque sortie est archivée et revalidée, sans contourner les contrôles sémantiques ou factuels.
 - Ajout du notebook Kaggle v0.6 dédié au test du prompt v0.4.1, sans entraînement ni accès au holdout.
