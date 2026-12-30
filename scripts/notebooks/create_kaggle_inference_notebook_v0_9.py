@@ -69,12 +69,14 @@ print("Commit:", subprocess.check_output(["git", "-C", str(REPO_DIR), "rev-parse
 """),
 md("## 2. Installer les dépendances d'inférence — versions de l'entraînement"),
 py("""# PyTorch CUDA est fourni par l'image Kaggle. On ne le réinstalle pas.
+# Transformers 5.27.1 exige huggingface-hub >=2.4.0,<3.0.
+# Pillow >=10.0.1 satisfait Transformers (vision) et <13 évite le conflit Gradio.
 subprocess.run(
     [
         sys.executable, "-m", "pip", "install", "--quiet",
         "transformers==5.27.1",
-        "huggingface-hub>=0.34.0,<2.0",
-        "pillow>=8.0,<13.0",
+        "huggingface-hub>=2.4.0,<3.0",
+        "pillow>=10.0.1,<13.0",
         "peft==0.22.0",
         "accelerate==1.16.0",
         "bitsandbytes==0.51.0",

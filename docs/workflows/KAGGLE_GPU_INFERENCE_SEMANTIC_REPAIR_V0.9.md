@@ -18,7 +18,7 @@ Ce sont des fiches de développement déjà utilisées, pas un holdout indépend
 - Les objets incomplets restent bloqués ; aucune accolade ou valeur n'est inventée.
 - Chaque candidat réparé repasse la validation structurelle et tous les garde-fous sémantiques.
 - Le prompt de réparation rappelle l'anglais obligatoire pour `generation_prompt`, l'interdiction de texte lisible et l'exclusion des logos comme éléments à dessiner.
-- Les dépendances Kaggle `huggingface-hub` et `pillow` sont bornées pour éviter les conflits de versions observés lors du run précédent.
+- Les dépendances suivent les métadonnées de Transformers 5.27.1 : `huggingface-hub>=2.4.0,<3.0`. Pillow est borné à `>=10.0.1,<13.0` pour satisfaire l’extra vision tout en restant compatible avec Gradio préinstallé. Le précédent pin `<2.0` était contradictoire avec Transformers 5.27.1.
 
 ## Reproduction
 

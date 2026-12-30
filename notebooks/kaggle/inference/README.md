@@ -159,7 +159,7 @@ Cette évaluation rejoue les trois fiches de développement avec le prompt `grou
 
 - Les sorties de réparation sont normalisées avant validation structurelle et sémantique.
 - Les JSON tronqués ou incomplets restent bloqués.
-- Les dépendances `huggingface-hub` et `pillow` sont bornées pour éviter les conflits Kaggle observés au run précédent.
+- Dépendances compatibles avec Transformers 5.27.1 : `huggingface-hub>=2.4.0,<3.0` et `pillow>=10.0.1,<13.0`. Le précédent pin `<2.0` était incompatible avec les métadonnées publiées de Transformers 5.27.1.
 - Aucun entraînement, aucun holdout, aucune génération d'image.
 - Archive `text2image_semantic_repair_v0_9_artifacts.zip` vérifiée automatiquement.
 
