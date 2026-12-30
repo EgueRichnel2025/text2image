@@ -78,6 +78,24 @@ class FakePlanner:
         return self.output
 
 
+class RepairingFakePlanner(FakePlanner):
+    def __init__(self, initial_output, repair_outputs):
+        super().__init__(initial_output)
+        self.repair_outputs = list(repair_outputs)
+        self.repair_calls = []
+
+    def repair_raw(self, user_input, previous_output, validation_errors, **kwargs):
+        self.repair_calls.append({
+            "user_input": user_input,
+            "previous_output": previous_output,
+            "validation_errors": list(validation_errors),
+            "kwargs": kwargs,
+        })
+        if not self.repair_outputs:
+            raise RuntimeError("no repair response configured")
+        return self.repair_outputs.pop(0)
+
+
 class PipelineSourceTests(unittest.TestCase):
     def test_normalize_preserves_null_dates_and_extra_metadata(self):
         source = normalize_opportunity(sample_opportunity())
@@ -183,6 +201,53 @@ class PipelineOrchestratorTests(unittest.TestCase):
             self.assertEqual(manifest["status"], "blocked_invalid_planner_output")
             self.assertEqual(manifest["stages"]["structural_validation"], "failed")
             self.assertTrue(manifest["validation_errors"])
+
+    def test_invalid_json_is_repaired_once_and_every_attempt_is_preserved(self):
+        invalid = '{"visual_brief": [broken'
+        repaired = json.dumps(valid_plan(), ensure_ascii=False)
+        planner = RepairingFakePlanner(invalid, [repaired])
+        with tempfile.TemporaryDirectory() as tmp:
+            result = plan_opportunity(
+                sample_opportunity(),
+                planner,
+                output_dir=tmp,
+                run_id="repair-json",
+            )
+            self.assertEqual(result.manifest["status"], "ready_for_factual_review")
+            recovery = result.manifest["structural_recovery"]
+            self.assertTrue(recovery["recovered"])
+            self.assertEqual(len(recovery["attempts"]), 1)
+            self.assertTrue(recovery["attempts"][0]["accepted"])
+            self.assertEqual(len(planner.repair_calls), 1)
+            self.assertEqual(
+                (result.artifact_dir / "planner_output_raw.txt").read_text().strip(),
+                invalid,
+            )
+            self.assertTrue((result.artifact_dir / "planner_output_repair_1.txt").is_file())
+            accepted = json.loads(
+                (result.artifact_dir / "planner_output_accepted.txt").read_text()
+            )
+            self.assertEqual(accepted["rendering_constraints"]["aspect_ratio"], "16:9")
+            self.assertEqual(result.visual_plan, valid_plan())
+
+    def test_repair_that_still_breaks_contract_remains_blocked(self):
+        invalid_initial = "{broken"
+        invalid_repair = json.dumps({
+            "visual_brief": valid_plan()["visual_brief"],
+            "generation_prompt": valid_plan()["generation_prompt"],
+            "rendering_constraints": ["16:9"],
+        }, ensure_ascii=False)
+        planner = RepairingFakePlanner(invalid_initial, [invalid_repair])
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(PipelineExecutionError) as raised:
+                plan_opportunity(
+                    sample_opportunity(), planner, output_dir=tmp, run_id="repair-still-invalid"
+                )
+            manifest = json.loads((raised.exception.artifact_dir / "manifest.json").read_text())
+            self.assertEqual(manifest["status"], "blocked_invalid_planner_output")
+            self.assertFalse(manifest["structural_recovery"]["recovered"])
+            self.assertTrue(manifest["validation_errors"])
+            self.assertTrue((raised.exception.artifact_dir / "planner_output_repair_1.txt").is_file())
 
     def test_semantic_error_blocks_generation_artifacts_but_preserves_candidate(self):
         plan = valid_plan()
