@@ -1,3 +1,7 @@
+## Unreleased
+
+- Fix Kaggle v0.9 dependency constraints: Transformers 5.27.1 requires `huggingface-hub>=2.4.0,<3.0`; Pillow is constrained to `>=10.0.1,<13.0`.
+
 # Changelog
 
 ## Unreleased

@@ -33,8 +33,9 @@ class KaggleSemanticGuardrailsV09NotebookTests(unittest.TestCase):
 
     def test_uses_active_prompt_and_bounded_recovery(self):
         self.assertIn("grounded_coherence_v0.6", self.all_source)
-        self.assertIn("huggingface-hub>=0.34.0,<2.0", self.all_source)
-        self.assertIn("pillow>=8.0,<13.0", self.all_source)
+        self.assertIn("huggingface-hub>=2.4.0,<3.0", self.all_source)
+        self.assertIn("pillow>=10.0.1,<13.0", self.all_source)
+        self.assertNotIn("huggingface-hub>=0.34.0,<2.0", self.all_source)
         self.assertIn("text2image_semantic_repair_v0_9_artifacts.zip", self.all_source)
         self.assertIn("max_repair_attempts=2", self.all_source)
         self.assertIn("max_semantic_repair_attempts=1", self.all_source)
