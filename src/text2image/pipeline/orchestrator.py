@@ -12,6 +12,7 @@ from typing import Any, Protocol
 
 from text2image.planner.contracts import validate_visual_plan
 from text2image.planner.semantic_validation import validate_visual_plan_semantics
+from text2image.planner.output_recovery import recover_planner_output
 
 from .source import build_planner_input, normalize_opportunity
 
@@ -140,6 +141,25 @@ def plan_opportunity(
     # same runtime for a bounded repair response and validate that response
     # independently. Raw and repaired attempts are retained for auditability.
     accepted_output = raw_output
+    deterministic_recovery = recover_planner_output(raw_output)
+    if deterministic_recovery is not None:
+        accepted_output = deterministic_recovery.json_text
+        manifest["output_recovery"] = {
+            "status": "recovered",
+            "strategy": deterministic_recovery.strategy,
+            "candidate_count": deterministic_recovery.candidate_count,
+            "selected_positions": list(deterministic_recovery.selected_positions),
+            "model_called": False,
+        }
+        _write_text(artifact_dir / "planner_output_normalized.json", accepted_output + "\n")
+    else:
+        manifest["output_recovery"] = {
+            "status": "not_recoverable_without_changing_content",
+            "strategy": None,
+            "candidate_count": 0,
+            "selected_positions": [],
+            "model_called": False,
+        }
     errors = validate_visual_plan(accepted_output)
     recovery_attempts: list[dict[str, Any]] = []
     repair_method = getattr(planner, "repair_raw", None)
