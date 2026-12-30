@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Ajout d’une galerie HTML de cinq références visuelles historiques, avec provenance, limites, SHA-256 et feuille CSV de revue humaine protégée contre l’écrasement.
 - Ajout d’un lanceur post-approbation qui enchaîne génération Z-Image-Turbo, compositing du logo officiel, vérification des empreintes et attente explicite d’une revue humaine.
 - Ajout d’un compositing déterministe de l’actif officiel EventLink sur les rendus approuvés : image brute préservée, PNG final séparé et empreintes SHA-256, avec revue humaine ciblant le rendu final.
 - Ajout d’une revue humaine post-génération, avec évaluations factuelle et visuelle séparées, décision dérivée et empreintes SHA-256 liant l’avis au rendu exact.

@@ -130,6 +130,8 @@ Après le rendu, `scripts/pipeline/composite_eventlink_logo.py` peut ajouter l'a
 
 Après approbation factuelle, scripts/pipeline/run_approved_visual_pipeline.py enchaîne la génération Z-Image-Turbo et le compositing du logo officiel, vérifie les empreintes et s'arrête avant la revue humaine. Guide : [docs/workflows/APPROVED_VISUAL_RUN_V0.1.md](docs/workflows/APPROVED_VISUAL_RUN_V0.1.md).
 
+Les rendus historiques sont comparables dans une galerie locale produite par python scripts/evaluation/build_visual_review_gallery.py. Elle calcule les empreintes des cinq références, les marque toutes comme non approuvées et crée une feuille CSV pour la revue humaine. Guide : [docs/evaluation/VISUAL_REFERENCE_GALLERY_V0.1.md](docs/evaluation/VISUAL_REFERENCE_GALLERY_V0.1.md).
+
 Après le rendu, une revue humaine distincte peut enregistrer la fidélité factuelle et la qualité visuelle de l’image avec `scripts/pipeline/record_image_review.py`. Elle est liée par SHA-256 aux fichiers inspectés et n’est pas un jugement automatique. Guide : [docs/workflows/IMAGE_REVIEW_V0.1.md](docs/workflows/IMAGE_REVIEW_V0.1.md).
 
 ## Données et séparation du holdout
