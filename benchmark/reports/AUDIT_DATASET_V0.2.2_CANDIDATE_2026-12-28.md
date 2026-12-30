@@ -1,6 +1,7 @@
 # Audit sémantique du dataset candidat v0.2.2
 
 Date : 28 décembre 2026
+Mise à jour de la composition : 30 décembre 2026.
 Statut : CANDIDAT — revue humaine obligatoire avant entraînement.
 
 ## Provenance
@@ -14,6 +15,7 @@ Statut : CANDIDAT — revue humaine obligatoire avant entraînement.
 - TI-OPP-002-V1 : suppression de la caractérisation d'une femme non justifiée par la source ; scène décrite de manière neutre.
 - TI-OPP-001-V2, TI-OPP-002-V1, TI-OPP-011-V1, TI-OPP-015-V2, TI-OPP-016-V1/V2, TI-OPP-017-V1/V2 et TI-OPP-020-V2 : retrait des mentions de lumière de `color_palette`, transfert et harmonisation dans `mood_and_lighting`.
 - TI-OPP-019-V1 : suppression de la répétition de l'expression « space sector » dans le prompt anglais.
+- TI-OPP-018-V1 : choix explicite d'une équipe de trois collaborateurs et d'un utilisateur adulte ; suppression de l'alternative individuel/équipe.
 
 ## Résultats du validateur
 
