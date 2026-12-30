@@ -100,6 +100,24 @@ Dans ce mode, le CLI recharge le prompt lié à l'approbation, vérifie les empr
 
 Le mode de recherche `--opportunity-id` / `--all` reste disponible pour les benchmarks de prompts historiques ; il affiche un avertissement et ne constitue pas le chemin de publication EventLink. Le logo EventLink n'est jamais dessiné par Z-Image ; tout compositing reste déterministe et séparé.
 
+## Étape 4 — Revue humaine de l'image rendue
+
+Après la génération, l'image doit être examinée séparément sur deux dimensions : sa fidélité factuelle à la fiche et sa qualité visuelle. Cette étape est un outil de validation expérimentale ; elle ne signifie pas qu'un modèle a automatiquement jugé l'image.
+
+```bash
+python scripts/pipeline/record_image_review.py \
+  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
+  --reviewer "Nom ou rôle du relecteur" \
+  --factual-fidelity pass \
+  --factual-notes "Aucun fait non étayé n'est visible." \
+  --visual-quality partial \
+  --visual-notes "Composition utilisable, mais artefacts à corriger."
+```
+
+Les deux notes acceptent `pass`, `partial` ou `fail`. La décision est calculée : deux PASS donnent `approved`, au moins un PARTIAL sans FAIL donne `needs_revision`, et tout FAIL donne `rejected`. Les commentaires factuels et visuels sont obligatoires et séparés.
+
+La revue est sauvegardée dans `image_review.json` et liée par SHA-256 à l'image, aux métadonnées, à la source, au plan, aux prompts et à l'approbation factuelle. Toute modification ultérieure invalide la revue. Détails : [IMAGE_REVIEW_V0.1.md](IMAGE_REVIEW_V0.1.md).
+
 ## Limites connues
 
 - la validation sémantique est heuristique et ne détecte qu'un sous-ensemble des contradictions possibles ;
