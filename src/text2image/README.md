@@ -9,7 +9,4 @@
 The planner never approves its own facts. A reviewer can record an approval or rejection; approval is bound to SHA-256 fingerprints of the source, visual plan and generation prompts. The production Z-Image-Turbo CLI verifies this record before generation and updates the pipeline manifest after a successful render.
 
 
-The active visual-planner system prompt is `original_v0.2`, matching the adapter v0.2.1 training contract. Experimental prompts v0.3 and v0.3.1 remain in the registry for reproducibility but are not active following structural regressions on T4.
-
-
-The active visual-planner system prompt is `original_v0.2`, matching the adapter v0.2.1 training contract. Experimental prompts v0.3 and v0.3.1 remain registered for reproducibility but are not active following structural regressions on T4.
+The current inference candidate uses `grounded_coherence_v0.4` with the unchanged QLoRA v0.2.1 adapter. This prompt is an inference-time experiment, not the prompt used to train the adapter; it keeps the JSON schema unchanged and must be evaluated on the three development records before any production decision. Historical prompts `original_v0.2`, `grounded_coherence_v0.3` and `grounded_coherence_v0.3.1` remain registered for reproducibility.

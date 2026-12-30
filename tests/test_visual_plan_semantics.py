@@ -159,6 +159,42 @@ class VisualPlanSemanticTests(unittest.TestCase):
             {issue["code"] for issue in issues},
         )
 
+    def test_individual_or_team_alternative_in_prompt_is_blocking(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a 16:9 editorial illustration. Depict a developer or a small team "
+            "of four working on an AI demonstration in a neutral workspace. "
+            "Use natural daylight and no logos or readable text."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        issue = next(
+            item for item in issues
+            if item["code"] == "ambiguous_composition_cardinality"
+        )
+        self.assertEqual(issue["severity"], "error")
+        self.assertIn("generation_prompt", issue["fields"])
+
+    def test_individual_or_team_alternative_in_french_brief_is_blocking(self):
+        plan = valid_plan()
+        plan["visual_brief"]["main_subject"] = "Un développeur ou une équipe de quatre personnes"
+        issues = validate_visual_plan_semantics(plan)
+        codes = {item["code"] for item in issues}
+        self.assertIn("ambiguous_composition_cardinality", codes)
+
+    def test_group_selected_without_alternative_is_not_ambiguous(self):
+        plan = valid_plan()
+        plan["visual_brief"]["main_subject"] = "Une équipe de quatre jeunes développeurs"
+        plan["visual_brief"]["scene"] = "Quatre développeurs collaborent autour d'un ordinateur."
+        plan["visual_brief"]["actors_and_objects"] = ["quatre développeurs", "ordinateur"]
+        plan["visual_brief"]["composition"] = "Plan large montrant les quatre personnes."
+        plan["generation_prompt"] = (
+            "Create a wide 16:9 editorial illustration showing four developers "
+            "collaborating around one laptop in a neutral workspace, with natural daylight. "
+            "Do not show logos or readable text."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        self.assertNotIn("ambiguous_composition_cardinality", {item["code"] for item in issues})
+
     def test_lighting_in_palette_and_opposing_lighting_are_warnings(self):
         plan = valid_plan()
         plan["visual_brief"]["color_palette"] = "bleu profond et lumière crue"

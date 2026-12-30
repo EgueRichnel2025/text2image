@@ -7,6 +7,7 @@ from text2image.planner.prompts import (
     SYSTEM_PROMPT_V0_2,
     SYSTEM_PROMPT_V0_3,
     SYSTEM_PROMPT_V0_3_1,
+    SYSTEM_PROMPT_V0_4,
 )
 
 
@@ -20,13 +21,20 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn("generation_prompt doit être un prompt détaillé en anglais", SYSTEM_PROMPT_V0_2)
         self.assertIn("un seul objet JSON valide", SYSTEM_PROMPT_V0_2)
 
-    def test_active_system_prompt_matches_the_adapter_training_version(self):
-        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_2)
-        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "original_v0.2")
+    def test_active_prompt_is_the_compact_coherence_candidate(self):
+        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_4)
+        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "grounded_coherence_v0.4")
+        for required_rule in ("SCÈNE UNIQUE", "LOGOS ET TEXTE", "COULEURS ET LUMIÈRE"):
+            self.assertIn(required_rule, SYSTEM_PROMPT_V0_4)
+        self.assertIn("exactement visual_brief, generation_prompt et rendering_constraints", SYSTEM_PROMPT_V0_4)
+        self.assertIn("factual_basis et uncertainties sont des listes de chaînes", SYSTEM_PROMPT_V0_4)
+        self.assertIn("Les quatre champs de rendering_constraints sont des chaînes", SYSTEM_PROMPT_V0_4)
+        self.assertLess(len(SYSTEM_PROMPT_V0_4), 3000)
 
     def test_experimental_prompts_remain_registered_for_traceability(self):
         self.assertIn("grounded_coherence_v0.3", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.3.1", PROMPT_VERSIONS)
+        self.assertIn("grounded_coherence_v0.4", PROMPT_VERSIONS)
         self.assertIn("factual_basis est toujours une liste", SYSTEM_PROMPT_V0_3_1)
         self.assertIn("generation_prompt est uniquement en anglais", SYSTEM_PROMPT_V0_3_1)
         self.assertLess(len(SYSTEM_PROMPT_V0_3_1), len(SYSTEM_PROMPT_V0_3))

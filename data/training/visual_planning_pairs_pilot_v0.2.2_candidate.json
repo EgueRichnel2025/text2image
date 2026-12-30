@@ -1724,22 +1724,22 @@
       "user_input": "Analyse cette fiche EventLink et prépare une illustration pertinente. Sépare les faits confirmés des choix visuels. Ne transforme pas une possibilité en fait sur l'événement. N'invente pas de produit, de secteur, de lieu, de personne, de récompense ou de technologie non étayés. Choisis une scène concrète, une composition lisible et adaptée au contenu. Réponds uniquement avec un objet JSON respectant le schéma.\n\nFICHE SOURCE :\n{\n  \"title\": \"AT SPARK AFRICA 2027 – Innovation Challenge\",\n  \"description\": \"AT SPARK AFRICA met en lumière des innovations de technologies d’assistance développées par de jeunes entreprises africaines, des équipes de recherche et des équipes étudiantes d’universités africaines. Les candidatures doivent expliquer le problème traité, le fonctionnement de la solution, son caractère innovant et son impact potentiel. Huit finalistes sont attendus à Dakar pour présenter leurs projets dans le cadre d’AT EXPO AFRICA.\",\n  \"category\": \"Concours d’innovation\",\n  \"organizer\": \"AT EXPO AFRICA\",\n  \"location\": \"Dakar, Sénégal\",\n  \"start_date\": \"2027-06-03\",\n  \"deadline\": \"2027-01-31\",\n  \"target_audience\": \"Jeunes entreprises enregistrées en Afrique, groupes de recherche et équipes étudiantes d’universités africaines travaillant sur les technologies d’assistance.\",\n  \"application_status\": \"open\",\n  \"notes\": \"Échéance le 31 janvier 2027. Événement AT EXPO AFRICA du 3 au 5 juin 2027 à Dakar. La page prévoit une session de pitch et une candidature par e-mail ; vérifier les critères détaillés pour les entreprises et les équipes universitaires.\"\n}\n\nORIENTATION VISUELLE INTERNE : privilégier une scène directe qui montre l'activité centrale de l'opportunité, dans une composition narrative claire.",
       "target": {
         "visual_brief": {
-          "main_subject": "Équipe étudiante africaine présentant une technologie d'assistance",
-          "scene": "Une équipe étudiante ou de recherche discute d'un concept générique de technologie d'assistance avec un utilisateur adulte.",
+          "main_subject": "Équipe africaine présentant un concept générique de technologie d'assistance",
+          "scene": "Trois membres d'une équipe africaine de projet échangent autour d'un concept générique de technologie d'assistance avec un utilisateur adulte.",
           "actors_and_objects": [
-            "étudiants ou jeunes chercheurs adultes",
-            "utilisateur adulte",
-            "ordinateur avec formes d'interface abstraites"
+            "trois membres adultes de l'équipe de projet",
+            "un utilisateur adulte",
+            "ordinateur avec interface abstraite"
           ],
           "action": "présenter et discuter une idée de technologie d'assistance sans imposer un dispositif particulier",
           "environment": "espace de démonstration inclusif et générique, non médicalisé",
-          "composition": "plan moyen à hauteur des personnes, équipe et utilisateur en discussion autour d'une interface abstraite",
+          "composition": "plan moyen montrant clairement les trois membres de l'équipe et l'utilisateur adulte dans la même scène",
           "visual_style": "illustration éditoriale 3D semi-réaliste",
           "mood_and_lighting": "inclusion, ingéniosité, impact humain",
           "color_palette": "bleu, blanc et accents chauds",
           "must_include": [
-            "équipe africaine",
-            "interaction respectueuse entre concepteurs et utilisateur",
+            "trois membres d'une équipe de projet",
+            "interaction respectueuse avec un utilisateur adulte",
             "concept générique de technologie d'assistance"
           ],
           "must_avoid": [
@@ -1756,7 +1756,7 @@
             "la solution d'assistance et sa forme technique ne sont pas précisées dans la fiche"
           ]
         },
-        "generation_prompt": "Create a polished semi-realistic 3D editorial illustration in a wide 16:9 landscape composition. Show an African student or research team discussing a generic assistive-technology concept with an adult user in an inclusive, neutral demonstration space. Represent the technology only through abstract interface shapes on a laptop and shared design discussion; do not invent a particular medical or mobility device. Keep all participants as equal collaborators, with respectful interaction, accessible composition, warm natural lighting and a restrained blue-green palette. No clinical setting, logo, readable text or stereotyped depiction of disability.",
+        "generation_prompt": "Create a polished semi-realistic 3D editorial illustration in a wide 16:9 landscape composition. Show three adult members of an African project team discussing a generic assistive-technology concept with one adult user in an inclusive, neutral demonstration space. Represent the technology only through abstract interface shapes on a laptop; do not invent a particular medical or mobility device. Keep all four people visible as equal collaborators, with respectful interaction, accessible composition, warm natural lighting and a restrained blue-green palette. No clinical setting, logo, readable text or stereotyped depiction of disability.",
         "rendering_constraints": {
           "aspect_ratio": "16:9",
           "text_policy": "No readable text, titles, dates, statistics, names or logos inside the generated image.",
@@ -2036,6 +2036,7 @@
     "Correction de la seule erreur bloquante détectée sur les 40 cibles v0.2.1 : suppression du genre féminin non sourcé pour TI-OPP-002-V1.",
     "Séparation des couleurs et des consignes d'éclairage dans neuf briefs.",
     "Suppression d'une répétition lexicale à faible valeur dans TI-OPP-019-V1.",
-    "Candidat à revue humaine ; aucune réutilisation ni modification de l'adaptateur v0.2.1."
+    "Candidat à revue humaine ; aucune réutilisation ni modification de l'adaptateur v0.2.1.",
+    "TI-OPP-018-V1 : remplacement de l'alternative « un étudiant ou une équipe de recherche » par une composition unique de trois membres d'équipe et un utilisateur adulte."
   ]
 }

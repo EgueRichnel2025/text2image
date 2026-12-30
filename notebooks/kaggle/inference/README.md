@@ -110,3 +110,21 @@ Génération reproductible :
 python3 scripts/notebooks/create_kaggle_inference_notebook_v0_4.py
 kaggle kernels push -p notebooks/kaggle/inference/v0_4_0
 ```
+
+
+## Prompt cohérence v0.4 — notebook v0.5
+
+Location: `v0_5_0/`
+
+Ce notebook teste le prompt `grounded_coherence_v0.4` avec le modèle et l'adaptateur v0.2.1 inchangés. Il vise les problèmes sémantiques du précédent run : alternatives individuel/équipe, genre non sourcé, logos et séparation palette/éclairage. C'est une expérience d'inférence, pas un nouvel entraînement ni une preuve de généralisation.
+
+- Trois fiches de développement : TI-OPP-001, TI-OPP-004 et TI-OPP-009.
+- Aucun holdout ; aucun rendu image ; aucune mise à jour de l'adaptateur.
+- Archive `text2image_prompt_coherence_v0_4_artifacts.zip` créée et vérifiée automatiquement.
+
+Génération et soumission après fusion du code :
+
+```bash
+python3 scripts/notebooks/create_kaggle_inference_notebook_v0_5.py
+kaggle kernels push -p notebooks/kaggle/inference/v0_5_0 --no-run
+```
