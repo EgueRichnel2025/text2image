@@ -19,7 +19,7 @@ Le dossier pipeline doit avoir :
 - le PNG et son fichier de métadonnées toujours présents et conformes à leurs empreintes SHA-256 ;
 - des métadonnées correspondant à la fiche, à l'approbation et au prompt autorisé.
 
-Cette version prend en charge l'image unique du pipeline EventLink. Elle refuse les manifestes contenant zéro image ou plusieurs images plutôt que de choisir arbitrairement un fichier.
+Cette version prend en charge l'image unique du pipeline EventLink. Lorsqu'un compositing du logo est enregistré, elle examine le PNG final marqué et vérifie aussi les empreintes du PNG brut et du logo. Sans compositing, elle examine l'image brute. Elle refuse les manifestes contenant zéro image ou plusieurs images plutôt que de choisir arbitrairement un fichier.
 
 ## Enregistrer la revue
 
@@ -60,7 +60,9 @@ Le registre n'autorise pas le relecteur à déclarer `approved` lorsque l'une de
 
 La commande crée `image_review.json` et ajoute une référence dans `manifest.json`. La revue lie :
 
-- l'image PNG et ses métadonnées de génération ;
+- l'image PNG finale (marquée si le compositing EventLink est présent) et ses métadonnées ;
+- l'image brute et les métadonnées d'origine ;
+- l'actif de logo et son empreinte, le cas échéant ;
 - la source EventLink ;
 - le plan visuel validé ;
 - le prompt exact utilisé ;

@@ -100,9 +100,22 @@ Dans ce mode, le CLI recharge le prompt lié à l'approbation, vérifie les empr
 
 Le mode de recherche `--opportunity-id` / `--all` reste disponible pour les benchmarks de prompts historiques ; il affiche un avertissement et ne constitue pas le chemin de publication EventLink. Le logo EventLink n'est jamais dessiné par Z-Image ; tout compositing reste déterministe et séparé.
 
-## Étape 4 — Revue humaine de l'image rendue
+## Étape 4 — Ajouter le logo officiel EventLink
 
-Après la génération, l'image doit être examinée séparément sur deux dimensions : sa fidélité factuelle à la fiche et sa qualité visuelle. Cette étape est un outil de validation expérimentale ; elle ne signifie pas qu'un modèle a automatiquement jugé l'image.
+Après la génération, composer l'actif officiel dans un coin inférieur, sans modifier le PNG brut :
+
+```bash
+python scripts/pipeline/composite_eventlink_logo.py \
+  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
+  --logo /chemin/vers/le/logo-officiel.png \
+  --position bottom-right
+```
+
+La commande refuse tout artefact non approuvé ou image modifiée. Elle crée un PNG final séparé et enregistre les empreintes SHA-256 de l'image brute, du logo et du rendu final. L'actif officiel n'est pas actuellement versionné dans Text2Image : le chemin doit pointer vers le véritable fichier de marque, pas vers une approximation. Les options de placement et de taille sont décrites dans [LOGO_COMPOSITION_V0.1.md](LOGO_COMPOSITION_V0.1.md).
+
+## Étape 5 — Revue humaine de l'image rendue
+
+Après la génération et, si l'actif est disponible, le compositing du logo, l'image finale doit être examinée séparément sur deux dimensions : sa fidélité factuelle à la fiche et sa qualité visuelle. Cette étape est un outil de validation expérimentale ; elle ne signifie pas qu'un modèle a automatiquement jugé l'image. Lorsqu'un compositing est enregistré, le registre cible le PNG final marqué ; sinon, il cible le PNG brut.
 
 ```bash
 python scripts/pipeline/record_image_review.py \
