@@ -70,11 +70,12 @@ Compositing déterministe (si nécessaire)
 | Inférence du planner comme API de package | Implémentée ; CUDA requis |
 | Ingestion et normalisation d'une fiche source | Implémentées dans pipeline/source.py |
 | Orchestration source -> planner -> plan structurellement et sémantiquement contrôlé -> prompt | Implémentée et testée avec faux planner |
-| Génération Z-Image-Turbo | Script CLI disponible ; non encore appelé par l'orchestrateur |
-| Compositing déterministe du logo EventLink | CLI approuvée, actif externe fourni explicitement, image brute préservée et empreintes liées |
-| Évaluation factuelle indépendante | Registre humain post-génération implémenté ; évaluation effective à réaliser sur les rendus |
+| Génération Z-Image-Turbo | CLI disponible et appelé par le lanceur post-approbation ; exécution GPU requise |
+| Compositing déterministe du logo EventLink | Moteur Pillow et CLI ; actif officiel fourni explicitement ; PNG brut préservé et empreintes liées |
+| Lanceur post-approbation | Préflight, génération, compositing, vérification d'empreintes et historique des tentatives ; arrêt avant revue humaine |
+| Évaluation factuelle indépendante | Registres humains avant et après génération ; vérification effective à réaliser sur les rendus |
 | Contrôle qualité visuel | Registre humain séparant fidélité factuelle et qualité visuelle ; aucune évaluation automatique des pixels |
-| Orchestration complète | Génération, compositing facultatif et revue tracés dans des étapes distinctes ; lancement GPU et branchement production restent à réaliser |
+| Orchestration complète | Source/planner et revue factuelle initiale restent séparés du lanceur de rendu post-approbation ; revue image obligatoire |
 
 ## 4. Règles non négociables
 - L'adaptateur QLoRA ne génère pas les pixels.

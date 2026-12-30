@@ -128,6 +128,8 @@ La génération de production vérifie la décision de revue et les empreintes S
 
 Après le rendu, `scripts/pipeline/composite_eventlink_logo.py` peut ajouter l'actif officiel EventLink dans un coin inférieur sans écraser l'image brute ; l'actif doit être fourni explicitement. Guide : [docs/workflows/LOGO_COMPOSITION_V0.1.md](docs/workflows/LOGO_COMPOSITION_V0.1.md).
 
+Après approbation factuelle, scripts/pipeline/run_approved_visual_pipeline.py enchaîne la génération Z-Image-Turbo et le compositing du logo officiel, vérifie les empreintes et s'arrête avant la revue humaine. Guide : [docs/workflows/APPROVED_VISUAL_RUN_V0.1.md](docs/workflows/APPROVED_VISUAL_RUN_V0.1.md).
+
 Après le rendu, une revue humaine distincte peut enregistrer la fidélité factuelle et la qualité visuelle de l’image avec `scripts/pipeline/record_image_review.py`. Elle est liée par SHA-256 aux fichiers inspectés et n’est pas un jugement automatique. Guide : [docs/workflows/IMAGE_REVIEW_V0.1.md](docs/workflows/IMAGE_REVIEW_V0.1.md).
 
 ## Données et séparation du holdout
