@@ -25,7 +25,7 @@ class KaggleSemanticGuardrailsV07NotebookTests(unittest.TestCase):
 
     def test_kernel_metadata_is_private_gpu_and_unique(self):
         self.assertEqual(self.metadata["id"], "habiregue/text2image-visual-planner-source-guardrails-v0-5")
-        self.assertEqual(self.metadata["title"], "Text2Image Planner Source Guardrails V0-5")
+        self.assertEqual(self.metadata["title"], "Text2Image Visual Planner Source Guardrails V0-5")
         self.assertEqual(self.metadata["is_private"], "true")
         self.assertEqual(self.metadata["enable_gpu"], "true")
         self.assertEqual(self.metadata["enable_internet"], "true")

@@ -285,7 +285,7 @@ out_path.write_text(json.dumps(notebook, ensure_ascii=False, indent=2) + "\n", e
 
 metadata = {
     "id": "habiregue/text2image-visual-planner-source-guardrails-v0-5",
-    "title": "Text2Image Planner Source Guardrails V0-5",
+    "title": "Text2Image Visual Planner Source Guardrails V0-5",
     "code_file": NOTEBOOK_NAME,
     "language": "python",
     "kernel_type": "notebook",
