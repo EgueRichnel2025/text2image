@@ -12,6 +12,7 @@ from unittest.mock import patch
 from PIL import Image, ImageDraw
 
 from text2image.composition import LogoCompositionError
+from text2image.composition.branding import DEFAULT_EVENTLINK_APP_ICON
 from text2image.pipeline import (
     ApprovedVisualRunError,
     plan_opportunity,
@@ -178,6 +179,28 @@ class ApprovedVisualRunTests(unittest.TestCase):
                 "factual_review_record"
             ]["sha256"],
         )
+
+    def test_preflight_defaults_to_the_approved_eventlink_app_icon(self):
+        result = preflight_approved_visual_run(self.artifact_dir)
+        self.assertEqual(Path(result["logo_path"]), DEFAULT_EVENTLINK_APP_ICON.resolve())
+        self.assertEqual(result["brand_asset_type"], "application_icon_signature")
+        self.assertEqual(result["brand_asset_source"], "EventLink/assets/images/EventLink_app_icon.png")
+        self.assertEqual(result["max_width_ratio"], 0.085)
+        self.assertEqual(result["max_height_ratio"], 0.10)
+        self.assertEqual(result["margin_ratio"], 0.03)
+
+    def test_default_app_icon_signature_provenance_is_recorded(self):
+        result = run_approved_visual_pipeline(
+            self.artifact_dir,
+            command_runner=self.fake_generation_runner(),
+        )
+        self.assertEqual(result["status"], "pending_human_image_review")
+        self.assertEqual(result["brand_asset_type"], "application_icon_signature")
+        self.assertEqual(result["brand_usage"], "illustration_signature")
+        metadata = json.loads(Path(result["final_image"]["metadata_path"]).read_text())
+        self.assertEqual(metadata["brand_asset_type"], "application_icon_signature")
+        self.assertEqual(metadata["brand_asset_source"], "EventLink/assets/images/EventLink_app_icon.png")
+        self.assertEqual(metadata["brand_usage"], "illustration_signature")
 
     def test_preflight_rejects_unapproved_artifact(self):
         manifest_path = self.artifact_dir / "manifest.json"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Z-Image generation and official EventLink logo composition for an approved artifact."""
+"""Run Z-Image generation and approved EventLink brand-signature composition."""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from text2image.composition.branding import DEFAULT_EVENTLINK_APP_ICON  # noqa: E402
 from text2image.pipeline.approved_visual_run import (  # noqa: E402
     preflight_approved_visual_run,
     run_approved_visual_pipeline,
@@ -19,25 +20,28 @@ from text2image.pipeline.approved_visual_run import (  # noqa: E402
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Generate one factually approved EventLink visual, compose its supplied official "
-            "logo, and stop for mandatory human image review."
+            "Generate one factually approved EventLink visual, compose its approved brand "
+            "signature, and stop for mandatory human image review."
         )
     )
     parser.add_argument("--artifact-dir", type=Path, required=True)
     parser.add_argument(
         "--logo",
         type=Path,
-        required=True,
-        help="Official EventLink logo file. The script never invents or substitutes a logo.",
+        default=None,
+        help=(
+            "Optional brand asset override. By default, use the approved EventLink "
+            f"application icon: {DEFAULT_EVENTLINK_APP_ICON}"
+        ),
     )
     parser.add_argument(
         "--position",
         choices=("bottom-left", "bottom-right"),
         default="bottom-right",
     )
-    parser.add_argument("--max-width-ratio", type=float, default=0.16)
-    parser.add_argument("--max-height-ratio", type=float, default=0.14)
-    parser.add_argument("--margin-ratio", type=float, default=0.035)
+    parser.add_argument("--max-width-ratio", type=float, default=0.085)
+    parser.add_argument("--max-height-ratio", type=float, default=0.10)
+    parser.add_argument("--margin-ratio", type=float, default=0.03)
     parser.add_argument("--opacity", type=float, default=1.0)
     parser.add_argument("--width", type=int, default=1024)
     parser.add_argument("--height", type=int, default=576)

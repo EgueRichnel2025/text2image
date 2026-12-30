@@ -20,6 +20,7 @@ from PIL import Image
 from text2image.composition.branding import (
     LogoCompositionError,
     compose_approved_artifact_logo,
+    resolve_eventlink_brand_asset,
 )
 from text2image.pipeline.review import (
     FactualReviewError,
@@ -76,19 +77,19 @@ def _validate_preflight_ratio(name: str, value: float, *, maximum: float) -> Non
 
 def preflight_approved_visual_run(
     artifact_dir: str | Path,
-    logo_path: str | Path,
+    logo_path: str | Path | None = None,
     *,
     width: int = 1024,
     height: int = 576,
     position: str = "bottom-right",
-    max_width_ratio: float = 0.16,
-    max_height_ratio: float = 0.14,
-    margin_ratio: float = 0.035,
+    max_width_ratio: float = 0.085,
+    max_height_ratio: float = 0.10,
+    margin_ratio: float = 0.03,
     opacity: float = 1.0,
 ) -> dict[str, Any]:
     """Validate all non-GPU prerequisites without generating or changing files."""
     directory = Path(artifact_dir).expanduser().resolve()
-    logo_file = Path(logo_path).expanduser().resolve()
+    logo_file, brand_asset_type, brand_asset_source = resolve_eventlink_brand_asset(logo_path)
     if not directory.is_dir():
         raise ApprovedVisualRunError("artifact_directory_missing")
     if not logo_file.is_file() or logo_file.stat().st_size == 0:
@@ -160,6 +161,8 @@ def preflight_approved_visual_run(
         "reviewer": approval.get("reviewer"),
         "factual_review_sha256": manifest.get("factual_review_record", {}).get("sha256"),
         "logo_path": str(logo_file),
+        "brand_asset_type": brand_asset_type,
+        "brand_asset_source": brand_asset_source,
         "width": width,
         "height": height,
         "position": position,
@@ -220,6 +223,8 @@ def _verify_composition_output(
     composition: dict[str, Any],
     *,
     logo_path: Path,
+    brand_asset_type: str,
+    brand_asset_source: str,
 ) -> dict[str, Any]:
     """Read back and verify the final image, metadata and official logo binding."""
     if composition.get("status") != "completed":
@@ -246,6 +251,12 @@ def _verify_composition_output(
         raise ApprovedVisualRunError("final_image_metadata_logo_flag_missing")
     if metadata.get("logo_asset_sha256") != logo_sha:
         raise ApprovedVisualRunError("final_image_metadata_logo_hash_mismatch")
+    if metadata.get("brand_asset_type") != brand_asset_type:
+        raise ApprovedVisualRunError("final_image_metadata_brand_asset_type_mismatch")
+    if metadata.get("brand_asset_source") != brand_asset_source:
+        raise ApprovedVisualRunError("final_image_metadata_brand_asset_source_mismatch")
+    if metadata.get("brand_usage") != "illustration_signature":
+        raise ApprovedVisualRunError("final_image_metadata_brand_usage_mismatch")
     if metadata.get("output_path") != str(image_path):
         raise ApprovedVisualRunError("final_image_metadata_output_path_mismatch")
 
@@ -255,6 +266,9 @@ def _verify_composition_output(
         "metadata_path": str(metadata_path),
         "metadata_sha256": record["metadata_sha256"],
         "logo_asset_sha256": logo_sha,
+        "brand_asset_type": metadata.get("brand_asset_type"),
+        "brand_asset_source": metadata.get("brand_asset_source"),
+        "brand_usage": metadata.get("brand_usage"),
         "width": metadata.get("width_actual"),
         "height": metadata.get("height_actual"),
     }
@@ -262,12 +276,12 @@ def _verify_composition_output(
 
 def run_approved_visual_pipeline(
     artifact_dir: str | Path,
-    logo_path: str | Path,
+    logo_path: str | Path | None = None,
     *,
     position: str = "bottom-right",
-    max_width_ratio: float = 0.16,
-    max_height_ratio: float = 0.14,
-    margin_ratio: float = 0.035,
+    max_width_ratio: float = 0.085,
+    max_height_ratio: float = 0.10,
+    margin_ratio: float = 0.03,
     opacity: float = 1.0,
     width: int = 1024,
     height: int = 576,
@@ -299,6 +313,9 @@ def run_approved_visual_pipeline(
         "status": "running",
         "factual_review_sha256": preflight["factual_review_sha256"],
         "logo_asset_sha256": _sha256_file(logo_file),
+        "brand_asset_type": preflight["brand_asset_type"],
+        "brand_asset_source": preflight["brand_asset_source"],
+        "brand_usage": "illustration_signature",
         "settings": {
             "width": width,
             "height": height,
@@ -307,6 +324,8 @@ def run_approved_visual_pipeline(
             "max_height_ratio": max_height_ratio,
             "margin_ratio": margin_ratio,
             "opacity": opacity,
+            "brand_asset_type": preflight["brand_asset_type"],
+            "brand_asset_source": preflight["brand_asset_source"],
             "seed_override": seed,
             "model_revision": revision,
         },
@@ -379,10 +398,14 @@ def run_approved_visual_pipeline(
             max_height_ratio=max_height_ratio,
             margin_ratio=margin_ratio,
             opacity=opacity,
+            brand_asset_type=preflight["brand_asset_type"],
+            brand_asset_source=preflight["brand_asset_source"],
         )
         final_record = _verify_composition_output(
             composition,
             logo_path=logo_file,
+            brand_asset_type=preflight["brand_asset_type"],
+            brand_asset_source=preflight["brand_asset_source"],
         )
     except (LogoCompositionError, ApprovedVisualRunError, OSError, ValueError) as exc:
         run_record["status"] = "composition_failed"

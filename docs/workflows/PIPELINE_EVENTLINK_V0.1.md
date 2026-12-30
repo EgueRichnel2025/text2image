@@ -106,31 +106,22 @@ Préflight sans chargement GPU :
 
     python scripts/pipeline/run_approved_visual_pipeline.py \
       --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
-      --logo /chemin/vers/le/logo-officiel.png \
       --preflight-only
 
 Génération Z-Image-Turbo puis compositing déterministe :
 
     python scripts/pipeline/run_approved_visual_pipeline.py \
       --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
-      --logo /chemin/vers/le/logo-officiel.png \
       --position bottom-right
 
-Le lanceur appelle le CLI de génération en mode artefact approuvé, ajoute le logo officiel et vérifie les empreintes du PNG final, de ses métadonnées et de l'actif. Il conserve chaque tentative dans visual_pipeline_runs.json et s'arrête avec pending_human_image_review. La revue humaine reste l'étape suivante obligatoire. Détails : [APPROVED_VISUAL_RUN_V0.1.md](APPROVED_VISUAL_RUN_V0.1.md).
+Le lanceur appelle le CLI de génération en mode artefact approuvé, ajoute l’icône officielle de signature et vérifie les empreintes du PNG final, de ses métadonnées et de l'actif. Il conserve chaque tentative dans visual_pipeline_runs.json et s'arrête avec pending_human_image_review. La revue humaine reste l'étape suivante obligatoire. Détails : [APPROVED_VISUAL_RUN_V0.1.md](APPROVED_VISUAL_RUN_V0.1.md).
 
 
-## Étape 4 — Ajouter le logo officiel EventLink
+## Étape 4 — Ajouter la signature officielle EventLink
 
-Après la génération, composer l'actif officiel dans un coin inférieur, sans modifier le PNG brut :
+L'icône carrée orange de l'application est l'actif de signature approuvé. Le pipeline l'utilise par défaut depuis `assets/branding/EventLink_app_icon.png` ; aucun `--logo` n'est nécessaire. Elle est ajoutée en bas à droite, en taille discrète, après la génération. Le PNG brut reste intact.
 
-```bash
-python scripts/pipeline/composite_eventlink_logo.py \
-  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
-  --logo /chemin/vers/le/logo-officiel.png \
-  --position bottom-right
-```
-
-La commande refuse tout artefact non approuvé ou image modifiée. Elle crée un PNG final séparé et enregistre les empreintes SHA-256 de l'image brute, du logo et du rendu final. L'actif officiel n'est pas actuellement versionné dans Text2Image : le chemin doit pointer vers le véritable fichier de marque, pas vers une approximation. Les options de placement et de taille sont décrites dans [LOGO_COMPOSITION_V0.1.md](LOGO_COMPOSITION_V0.1.md).
+Un autre actif peut être fourni explicitement avec `--logo`, mais l'actif par défaut reste l'icône d'application, qualifiée comme `application_icon_signature` dans les métadonnées. La provenance et le SHA-256 de l'icône sont enregistrés dans `assets/branding/EventLink_app_icon.provenance.json`. La documentation détaillée se trouve dans [LOGO_COMPOSITION_V0.1.md](LOGO_COMPOSITION_V0.1.md).
 
 ## Étape 5 — Revue humaine de l'image rendue
 

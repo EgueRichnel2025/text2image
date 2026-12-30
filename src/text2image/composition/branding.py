@@ -14,6 +14,22 @@ from PIL import Image
 from text2image.pipeline.review import FactualReviewError, validate_factual_approval
 
 LogoPosition = Literal["bottom-left", "bottom-right"]
+REPO_ROOT = Path(__file__).resolve().parents[3]
+DEFAULT_EVENTLINK_APP_ICON = REPO_ROOT / "assets/branding/EventLink_app_icon.png"
+EVENTLINK_APP_ICON_SOURCE = "EventLink/assets/images/EventLink_app_icon.png"
+
+
+def resolve_eventlink_brand_asset(
+    asset_path: str | Path | None = None,
+) -> tuple[Path, str, str]:
+    """Resolve the approved packaged EventLink app icon or an explicit asset."""
+    if asset_path is None:
+        return (
+            DEFAULT_EVENTLINK_APP_ICON.resolve(),
+            "application_icon_signature",
+            EVENTLINK_APP_ICON_SOURCE,
+        )
+    return Path(asset_path).expanduser().resolve(), "explicit_brand_asset", "explicitly_supplied"
 
 
 class LogoCompositionError(ValueError):
@@ -98,13 +114,15 @@ def compose_eventlink_logo(
 
 def compose_approved_artifact_logo(
     artifact_dir: str | Path,
-    logo_path: str | Path,
+    logo_path: str | Path | None = None,
     *,
     position: LogoPosition = "bottom-right",
-    max_width_ratio: float = 0.16,
-    max_height_ratio: float = 0.14,
-    margin_ratio: float = 0.035,
+    max_width_ratio: float = 0.085,
+    max_height_ratio: float = 0.10,
+    margin_ratio: float = 0.03,
     opacity: float = 1.0,
+    brand_asset_type: str | None = None,
+    brand_asset_source: str | None = None,
 ) -> dict[str, Any]:
     """Create a separate branded PNG for one factually approved pipeline render.
 
@@ -112,7 +130,9 @@ def compose_approved_artifact_logo(
     are recorded in the artifact manifest and bound by SHA-256 fingerprints.
     """
     directory = Path(artifact_dir).expanduser().resolve()
-    logo_file = Path(logo_path).expanduser().resolve()
+    logo_file, resolved_asset_type, resolved_asset_source = resolve_eventlink_brand_asset(logo_path)
+    brand_asset_type = brand_asset_type or resolved_asset_type
+    brand_asset_source = brand_asset_source or resolved_asset_source
     if not logo_file.is_file() or logo_file.stat().st_size == 0:
         raise LogoCompositionError("logo_asset_missing_or_empty")
 
@@ -213,6 +233,9 @@ def compose_approved_artifact_logo(
         "output_path": str(output_path),
         "logo_composited": True,
         "logo_asset_sha256": logo_sha,
+        "brand_asset_type": brand_asset_type,
+        "brand_asset_source": brand_asset_source,
+        "brand_usage": "illustration_signature",
         "logo_position": position,
         "composition_parameters": {
             "max_width_ratio": float(max_width_ratio),
@@ -260,6 +283,9 @@ def compose_approved_artifact_logo(
         "source_image_metadata_sha256": raw_metadata_sha,
         "logo_asset_path": str(logo_file),
         "logo_asset_sha256": logo_sha,
+        "brand_asset_type": brand_asset_type,
+        "brand_asset_source": brand_asset_source,
+        "brand_usage": "illustration_signature",
         "logo_position": position,
         "parameters": metadata_record["composition_parameters"],
         "images": [{
