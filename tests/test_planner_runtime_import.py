@@ -49,6 +49,14 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn('"factual_policy"', SYSTEM_PROMPT_V0_6)
         self.assertIn("réparateur de sortie JSON", REPAIR_SYSTEM_PROMPT_V0_5)
         self.assertIn("bénéficiaire d'une bourse non encore attribuée", REPAIR_SYSTEM_PROMPT_V0_6)
+        for repair_rule in (
+            "generation_prompt doit être rédigé exclusivement en anglais",
+            "readable interface",
+            "Ne place aucun logo",
+            "objet JSON complet",
+            "sans Markdown",
+        ):
+            self.assertIn(repair_rule, REPAIR_SYSTEM_PROMPT_V0_6)
 
     def test_experimental_prompts_remain_registered_for_traceability(self):
         self.assertIn("grounded_coherence_v0.3", PROMPT_VERSIONS)

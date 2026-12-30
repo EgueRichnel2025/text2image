@@ -261,13 +261,39 @@ def plan_opportunity(
                 _write_text(repair_path, repaired_output + "\n")
                 attempt_record["output_sha256"] = _sha256_text(repaired_output)
 
-                structural_errors = validate_visual_plan(repaired_output)
+                # Apply the same conservative JSON recovery to semantic-repair
+                # responses as to the initial model output. This only extracts
+                # a complete contract-valid object; it never fills missing data
+                # or weakens the semantic gate.
+                repaired_recovery = recover_planner_output(repaired_output)
+                if repaired_recovery is not None:
+                    repaired_candidate_output = repaired_recovery.json_text
+                    attempt_record["output_recovery"] = {
+                        "status": "recovered",
+                        "strategy": repaired_recovery.strategy,
+                        "candidate_count": repaired_recovery.candidate_count,
+                        "selected_positions": list(repaired_recovery.selected_positions),
+                    }
+                    _write_text(
+                        artifact_dir / f"planner_output_semantic_repair_{attempt_number}_normalized.json",
+                        repaired_candidate_output + "\n",
+                    )
+                else:
+                    repaired_candidate_output = repaired_output
+                    attempt_record["output_recovery"] = {
+                        "status": "not_recoverable_without_changing_content",
+                        "strategy": None,
+                        "candidate_count": 0,
+                        "selected_positions": [],
+                    }
+
+                structural_errors = validate_visual_plan(repaired_candidate_output)
                 attempt_record["structural_validation_errors"] = structural_errors
                 if structural_errors:
                     semantic_repair_attempts.append(attempt_record)
                     continue
 
-                repaired_plan = json.loads(repaired_output)
+                repaired_plan = json.loads(repaired_candidate_output)
                 repaired_plan_path = artifact_dir / f"visual_plan_candidate_semantic_repair_{attempt_number}.json"
                 _write_json(repaired_plan_path, repaired_plan)
                 repaired_issues = validate_visual_plan_semantics(repaired_plan, source=source)
@@ -278,7 +304,7 @@ def plan_opportunity(
                 attempt_record["accepted"] = not repaired_errors
                 semantic_repair_attempts.append(attempt_record)
 
-                semantic_candidate_output = repaired_output
+                semantic_candidate_output = repaired_candidate_output
                 visual_plan = repaired_plan
                 semantic_issues = repaired_issues
                 semantic_errors = repaired_errors

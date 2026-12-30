@@ -71,6 +71,54 @@ class VisualPlanSemanticTests(unittest.TestCase):
         )
 
 
+    def test_kaggle_v06_scholarship_regression_blocks_unsupported_gender_and_french_prompt(self):
+        plan = valid_plan()
+        plan["visual_brief"]["main_subject"] = "Une étudiante ou un homme adulte prépare ses études"
+        plan["generation_prompt"] = (
+            "Illustrer une étudiante ou un homme adulte en préparation ou en cours d'étude "
+            "universitaire dans un espace de formation technique ou de licence. Utiliser un "
+            "ordinateur portable, des supports de cours et un environnement universitaire "
+            "abstrait, sans imposer un ordinateur en cours de présentation ou de sélection, "
+            "d'interface de candidature ou de texte lisible. Éclairage naturel doux et "
+            "ambiance universitaire, composition trois-quarts, style éditorial 3D semi-réaliste."
+        )
+        issues = validate_visual_plan_semantics(
+            plan,
+            source={"description": "Scholarship programmes are open to citizens of member countries."},
+        )
+        codes = {issue["code"] for issue in issues}
+        self.assertIn("unsupported_gender_attribute", codes)
+        self.assertIn("generation_prompt_must_be_english", codes)
+
+    def test_kaggle_v06_innovation_regression_blocks_readable_interface_request(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a polished 16:9 editorial illustration of a small innovation team. "
+            "Use a laptop with a readable presentation interface and a neutral screen background."
+        )
+        codes = {
+            issue["code"]
+            for issue in validate_visual_plan_semantics(plan)
+        }
+        self.assertIn("prompt_requests_readable_text_conflicts_with_policy", codes)
+
+    def test_kaggle_v06_hackathon_regression_blocks_readable_ui_and_positive_logo(self):
+        plan = valid_plan()
+        plan["visual_brief"]["actors_and_objects"] = [
+            "four adult participants", "laptop", "presentation interface", "logos"
+        ]
+        plan["visual_brief"]["must_include"] = [
+            "team of four", "laptop", "readable presentation interface", "logos"
+        ]
+        plan["generation_prompt"] = (
+            "Create a polished 16:9 editorial illustration of four adults presenting a "
+            "technical demonstration. Use a readable presentation interface on the laptop."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        codes = {issue["code"] for issue in issues}
+        self.assertIn("prompt_requests_readable_text_conflicts_with_policy", codes)
+        self.assertIn("required_logo_conflicts_with_rendering_policy", codes)
+
     def test_consistent_plan_has_no_issues(self):
         self.assertEqual(validate_visual_plan_semantics(valid_plan()), [])
 

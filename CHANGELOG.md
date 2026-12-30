@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Renforce le prompt de réparation v0.6 : anglais exclusif pour `generation_prompt`, interfaces abstraites illisibles, logos uniquement dans les exclusions, identité non inférée et JSON strict sans Markdown.
+- Applique la récupération JSON déterministe aux sorties de réparation sémantique ; les objets extraits repassent intégralement les validations structurelle et sémantique, et les réponses brutes restent archivées.
+- Documente la politique de récupération des réponses réparées, y compris le refus de deviner les JSON tronqués.
+- Ajoute les trois échecs de l'évaluation Kaggle v0.8 comme régressions et couvre les réparations JSON entourées de Markdown.
 - Ajout du notebook Kaggle v0.8 pour évaluer `grounded_coherence_v0.6` sur trois fiches de développement, avec adaptateur v0.2.1 inchangé, aucun entraînement et aucun accès au holdout.
 - Ajout du prompt actif `grounded_coherence_v0.6` : état de candidature/bourse explicite, séparation citoyenneté-résidence-pays d'études, interdiction du texte lisible dans les documents et données, et choix de scène ancré dans l'activité centrale.
 - Renforcement du validateur sémantique : extraction sûre de la fiche JSON intégrée dans `model_input`, distinction entre pays hôte et identité du public cible, détection d'un bénéficiaire de bourse non confirmé et détection des documents/données demandés lisibles.
