@@ -141,6 +141,29 @@ def _explicit_gender_markers(text: str) -> set[str]:
     return markers
 
 
+_SINGLE_ROLE_PATTERN = re.compile(
+    r"\b(?:one person|single person|individual|solo|developer|participant|candidate|student|"
+    r"personne|individu|developpeur|participant|candidat|etudiant)\b"
+)
+_GROUP_ROLE_PATTERN = re.compile(r"\b(?:team|group|equipe|groupe|collectif)\b")
+
+
+def _has_ambiguous_composition_alternative(text: str) -> bool:
+    """Detect explicit person-vs-team alternatives in one plan field or prompt."""
+    normalized = _normalize(text)
+    if not normalized:
+        return False
+    for match in re.finditer(r"\b(?:or|ou)\b", normalized):
+        left = normalized[max(0, match.start() - 90):match.start()]
+        right = normalized[match.end():match.end() + 90]
+        if (
+            (_SINGLE_ROLE_PATTERN.search(left) and _GROUP_ROLE_PATTERN.search(right))
+            or (_GROUP_ROLE_PATTERN.search(left) and _SINGLE_ROLE_PATTERN.search(right))
+        ):
+            return True
+    return False
+
+
 def _issue(code: str, severity: str, message: str, *fields: str) -> dict[str, Any]:
     return {
         "code": code,
@@ -350,6 +373,31 @@ def validate_visual_plan_semantics(
             "rendering_constraints.text_policy",
         ))
 
+    # An explicit "person OR team" leaves the image composition undecided even
+    # when the brief and prompt repeat the same alternative. Block that ambiguity.
+    composition_fields = {
+        "visual_brief.main_subject": brief_text["visual_brief.main_subject"],
+        "visual_brief.scene": brief_text["visual_brief.scene"],
+        "visual_brief.actors_and_objects": brief_text["visual_brief.actors_and_objects"],
+        "visual_brief.composition": brief_text["visual_brief.composition"],
+        "visual_brief.must_include": brief_text["visual_brief.must_include"],
+        "generation_prompt": prompt,
+    }
+    ambiguous_composition_fields = [
+        field for field, text in composition_fields.items()
+        if _has_ambiguous_composition_alternative(text)
+    ]
+    if ambiguous_composition_fields:
+        issues.append(_issue(
+            "ambiguous_composition_cardinality",
+            _SEVERITY_ERROR,
+            (
+                "The plan leaves the visible cast undecided between an individual "
+                "and a team; choose one composition and state the visible count."
+            ),
+            *ambiguous_composition_fields,
+        ))
+
     # Catch the most consequential scene mismatch: a one-person-only brief
     # paired with a group prompt, or the reverse.
     brief_single_only = any(
@@ -372,7 +420,9 @@ def validate_visual_plan_semantics(
     )
     prompt_single_only = _contains_phrase(prompt, _SINGLE_ONLY_PHRASES)
     prompt_group = _contains_phrase(prompt, _GROUP_PHRASES)
-    if (brief_single_only and prompt_group) or (brief_group and prompt_single_only):
+    if not ambiguous_composition_fields and (
+        (brief_single_only and prompt_group) or (brief_group and prompt_single_only)
+    ):
         issues.append(_issue(
             "composition_prompt_cardinality_conflict",
             _SEVERITY_ERROR,
