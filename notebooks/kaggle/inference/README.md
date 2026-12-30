@@ -149,3 +149,23 @@ kaggle kernels push -p notebooks/kaggle/inference/v0_8_0 --no-run
 ```
 
 Le notebook est privé, configuré sur Tesla T4 ; aucun entraînement et aucun accès au holdout.
+
+
+## Réparation sémantique durcie — notebook v0.9
+
+Location: `v0_9_0/`
+
+Cette évaluation rejoue les trois fiches de développement avec le prompt `grounded_coherence_v0.6`, après le correctif de récupération JSON et de validation des réparations fusionné dans la PR #25. Le modèle Qwen3-1.7B et l'adaptateur QLoRA v0.2.1 restent inchangés.
+
+- Les sorties de réparation sont normalisées avant validation structurelle et sémantique.
+- Les JSON tronqués ou incomplets restent bloqués.
+- Les dépendances `huggingface-hub` et `pillow` sont bornées pour éviter les conflits Kaggle observés au run précédent.
+- Aucun entraînement, aucun holdout, aucune génération d'image.
+- Archive `text2image_semantic_repair_v0_9_artifacts.zip` vérifiée automatiquement.
+
+Génération et soumission après fusion :
+
+```bash
+python3 scripts/notebooks/create_kaggle_inference_notebook_v0_9.py
+kaggle kernels push -p notebooks/kaggle/inference/v0_9_0 --no-run
+```
