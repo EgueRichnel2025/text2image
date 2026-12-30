@@ -1,0 +1,122 @@
+{
+  "review_set": "kaggle_v0.5_semantic_repairs_v0.6.1",
+  "created_from_repository_commit": "64abe576bc15e6d2cb0b6503c6b285e24a9539ae",
+  "status": "pending_human_factual_review",
+  "gpu_used": false,
+  "model_inference_used": false,
+  "candidates": [
+    {
+      "opportunity_id": "TI-OPP-001",
+      "source_sha256": "8ea48dcfb7ff6f191af8ce35066eb36b97416d001485e5e9312e7ac5fcaf1eac",
+      "status": "candidate_for_human_factual_review",
+      "corrections": [
+        "Removed factual_basis claim about academic follow-up because it is not stated in the source record.",
+        "Removed repeated and unsupported factual claims; retained only the three source-backed statements.",
+        "Replaced the ambiguous individual-or-team composition with one applicant.",
+        "Avoided implying that the candidate is already a student or beneficiary of the BID."
+      ],
+      "visual_plan": {
+        "visual_brief": {
+          "main_subject": "Un candidat à un programme de bourse de la Banque islamique de développement",
+          "scene": "Une personne prépare en ligne une candidature à un programme de bourse depuis un espace de travail neutre.",
+          "actors_and_objects": [
+            "un candidat",
+            "un ordinateur portable",
+            "une interface abstraite illisible"
+          ],
+          "action": "préparer une candidature en ligne",
+          "environment": "espace de travail neutre avec un ordinateur portable",
+          "composition": "plan moyen horizontal montrant un seul candidat devant son ordinateur",
+          "visual_style": "illustration éditoriale 3D semi-réaliste",
+          "mood_and_lighting": "ambiance concentrée, éclairage doux et naturel",
+          "color_palette": "bleu profond, or discret et blanc",
+          "must_include": [
+            "un candidat",
+            "un ordinateur portable",
+            "une interface abstraite illisible"
+          ],
+          "must_avoid": [
+            "logo BID ou logo inventé",
+            "texte lisible",
+            "nom ou identité personnelle",
+            "certificat d'admission",
+            "insigne universitaire"
+          ],
+          "factual_basis": [
+            "La BID ouvre ses programmes de bourses pour l'année académique 2027–2028 aux ressortissants de ses pays membres, dont le Bénin.",
+            "Les programmes annoncés couvrent les études de licence, la formation technique et professionnelle, le master ès sciences, les études doctorales et les recherches postdoctorales en hautes technologies.",
+            "La candidature se fait en ligne sur le portail officiel de la BID."
+          ],
+          "uncertainties": [
+            "Les modalités précises de prise en charge doivent être vérifiées dans les détails de chaque programme."
+          ]
+        },
+        "generation_prompt": "Create a polished 16:9 semi-realistic 3D editorial illustration of one scholarship applicant preparing an online application at a laptop in a neutral study space. Show the person from a three-quarter rear view, with an abstract form represented only by unreadable interface blocks on the screen. Use a deep blue, restrained gold, and white palette with soft natural lighting. Do not include logos, legible text, names, certificates, institutional seals, or evidence of acceptance.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, names, or logos.",
+          "logo_policy": "No generated logo; an official asset may be composited separately after review.",
+          "factual_policy": "Use only the supplied source record; do not imply admission or selection."
+        }
+      }
+    },
+    {
+      "opportunity_id": "TI-OPP-009",
+      "source_sha256": "3663418a3afbd5c0786eb24f73254e9eac513e46864f7e1c69adedb770bd30e1",
+      "status": "candidate_for_human_factual_review",
+      "corrections": [
+        "Removed the unsupported Australian nationality attribution.",
+        "Removed the positive readable-text instruction, which contradicted the no-text rendering policy.",
+        "Moved lighting descriptors out of color_palette.",
+        "Removed the organizer logo from positive visual elements; logo compositing remains separate."
+      ],
+      "visual_plan": {
+        "visual_brief": {
+          "main_subject": "Un participant préparant une démonstration d'intelligence artificielle",
+          "scene": "Une personne construit puis présente une démonstration d'IA lors d'un hackathon virtuel.",
+          "actors_and_objects": [
+            "un participant",
+            "un ordinateur portable",
+            "une interface abstraite de démonstration",
+            "une fenêtre de visioconférence représentant un panel"
+          ],
+          "action": "présenter une démonstration technique à un panel en ligne",
+          "environment": "espace de travail neutre évoquant un hackathon virtuel",
+          "composition": "un participant au premier plan devant son ordinateur, avec le panel représenté dans une fenêtre vidéo à l'écran",
+          "visual_style": "illustration éditoriale 3D semi-réaliste",
+          "mood_and_lighting": "ambiance concentrée et collaborative, éclairage doux de bureau",
+          "color_palette": "bleu nuit, vert et gris neutre",
+          "must_include": [
+            "un participant",
+            "un ordinateur portable",
+            "une interface abstraite",
+            "une fenêtre vidéo du panel"
+          ],
+          "must_avoid": [
+            "logos et marques",
+            "texte lisible",
+            "données personnelles",
+            "drapeaux",
+            "prix ou frais inventés"
+          ],
+          "factual_basis": [
+            "AI Solution Makers organise un hackathon virtuel de 72 heures autour de cinq axes techniques.",
+            "Les participants construisent une démonstration sur un problème concret et la présentent à un panel.",
+            "Deux sessions sont annoncées : du 6 au 8 janvier 2027 et du 5 au 7 février 2027.",
+            "Les candidatures sont acceptées au fil de l'eau jusqu'à ce que les places soient remplies."
+          ],
+          "uncertainties": [
+            "La fiche source ne précise pas de date limite fixe."
+          ]
+        },
+        "generation_prompt": "Create a polished 16:9 semi-realistic 3D editorial illustration for a virtual AI hackathon. Show one participant at a laptop presenting an abstract AI demonstration to a small video-call panel displayed on a secondary screen. Keep every interface element as unreadable shapes without letters, numbers, logos, flags, or personal data. Use a midnight-blue, green, and neutral-gray palette with soft, even workspace lighting. The scene is a conceptual illustration, not a depiction of a participant's nationality.",
+        "rendering_constraints": {
+          "aspect_ratio": "16:9",
+          "text_policy": "No readable text, logos, flags, or personal data.",
+          "logo_policy": "No generated logos; official assets require a separate approved compositing step.",
+          "factual_policy": "Use only the supplied source record; do not invent participants' identities or nationalities."
+        }
+      }
+    }
+  ]
+}

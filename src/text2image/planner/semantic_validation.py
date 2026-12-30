@@ -219,6 +219,43 @@ _NATIONALITY_TERMS = (
     "citoyens", "citizen", "citizens", "citizenship",
 )
 
+# Explicit country/demonym groups for detecting invented national identity in
+# image prompts. Regional terms such as "African" are intentionally excluded.
+_COUNTRY_IDENTITY_GROUPS = (
+    ("australia", "australia", "australie", "australian", "australians", "australien", "australienne"),
+    ("benin", "benin", "beninese", "beninois", "beninoise"),
+    ("united_states", "united states", "american", "americans"),
+    ("united_kingdom", "united kingdom", "royaume uni", "scotland", "scottish", "ecosse", "british", "briton", "britons"),
+    ("nigeria", "nigeria", "nigerian", "nigerians"),
+    ("ghana", "ghana", "ghanaian", "ghanaians"),
+    ("kenya", "kenya", "kenyan", "kenyans"),
+    ("south_africa", "south africa", "south african", "south africans"),
+    ("india", "india", "indian", "indians"),
+    ("china", "china", "chinese"),
+    ("germany", "germany", "german", "germans"),
+    ("france", "france", "french"),
+    ("canada", "canada", "canadian", "canadians"),
+    ("japan", "japan", "japanese"),
+    ("brazil", "brazil", "brazilian", "brazilians"),
+    ("senegal", "senegal", "senegalese"),
+    ("ivory_coast", "ivory coast", "ivorian", "ivorians"),
+    ("morocco", "morocco", "moroccan", "moroccans"),
+    ("egypt", "egypt", "egyptian", "egyptians"),
+    ("ethiopia", "ethiopia", "ethiopian", "ethiopians"),
+    ("rwanda", "rwanda", "rwandan", "rwandans"),
+    ("uganda", "uganda", "ugandan", "ugandans"),
+)
+
+
+def _country_identity_markers(text: str) -> set[str]:
+    """Return country identities explicitly named in visible plan text."""
+    normalized = f" {_normalize(text)} "
+    return {
+        group[0]
+        for group in _COUNTRY_IDENTITY_GROUPS
+        if any(f" {_normalize(term)} " in normalized for term in group[1:])
+    }
+
 
 def _grounding_tokens(text: str) -> set[str]:
     """Return conservative content tokens used for source-overlap alarms only."""
@@ -338,6 +375,36 @@ def validate_visual_plan_semantics(
                     "source record. Remove them or rewrite them using source-supported facts."
                 ),
                 *unsupported_basis,
+            ))
+
+        # Do not infer a participant's country or nationality from an event's
+        # online/worldwide scope. Only use a country identity when the source
+        # record itself names that country/demonym.
+        positive_identity_fields = {
+            "visual_brief.main_subject": brief_text["visual_brief.main_subject"],
+            "visual_brief.scene": brief_text["visual_brief.scene"],
+            "visual_brief.actors_and_objects": brief_text["visual_brief.actors_and_objects"],
+            "visual_brief.action": brief_text["visual_brief.action"],
+            "visual_brief.environment": _as_text(brief.get("environment")),
+            "visual_brief.composition": brief_text["visual_brief.composition"],
+            "visual_brief.must_include": brief_text["visual_brief.must_include"],
+            "visual_brief.factual_basis": brief_text["visual_brief.factual_basis"],
+            "generation_prompt": prompt,
+        }
+        source_country_markers = _country_identity_markers(source_text)
+        unsupported_country_fields = [
+            field for field, text in positive_identity_fields.items()
+            if _country_identity_markers(text) - source_country_markers
+        ]
+        if unsupported_country_fields:
+            issues.append(_issue(
+                "unsupported_country_or_nationality_attribute",
+                _SEVERITY_ERROR,
+                (
+                    "The visual plan assigns a country or nationality not named in the "
+                    "source record. Remove the invented identity or use a neutral depiction."
+                ),
+                *unsupported_country_fields,
             ))
 
         # A residence restriction is not interchangeable with nationality or
@@ -523,16 +590,20 @@ def validate_visual_plan_semantics(
                 break
         if prompt_requests_logo:
             break
-    policy_separates_logos = (
-        _contains_phrase(
-            logo_policy,
-            ("separately", "separate step", "separate compositing", "ajoute apres"),
-        )
-        or _contains_phrase(
-            text_policy,
-            ("no logos", "no logo", "sans logo", "aucun logo"),
-        )
-    )
+    normalized_logo_policy = _normalize(logo_policy)
+    normalized_text_policy = _normalize(text_policy)
+    logo_is_added_separately = bool(re.search(
+        r"\b(?:added|add|composited|compositing|inserted|placed)\b.{0,80}"
+        r"\b(?:afterward|after|separate|separately)\b|"
+        r"\b(?:separate|separately)\b.{0,80}\b(?:logo|logos|compositing)\b",
+        normalized_logo_policy,
+    ))
+    text_policy_excludes_logos = bool(re.search(
+        r"\b(?:no|without|exclude|excluding)\b.{0,100}\b(?:logo|logos|logotypes)\b|"
+        r"\b(?:sans|aucun|aucune)\b.{0,60}\b(?:logo|logos)\b",
+        normalized_text_policy,
+    ))
+    policy_separates_logos = logo_is_added_separately or text_policy_excludes_logos
     logo_positive_fields = {
         field: text
         for field, text in {
