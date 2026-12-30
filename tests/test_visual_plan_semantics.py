@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from text2image.planner.semantic_validation import validate_visual_plan_semantics
@@ -449,6 +450,87 @@ class VisualPlanSemanticTests(unittest.TestCase):
         self.assertNotIn("lighting_descriptor_in_color_palette", codes)
         self.assertNotIn("ambiguous_composition_cardinality", codes)
 
+
+    def test_model_input_embedded_source_json_enforces_nationality_residency_distinction(self):
+        plan = valid_plan()
+        plan["visual_brief"]["main_subject"] = "Un candidat résident d'un pays africain admissible"
+        source_record = {
+            "title": "Programme de bourse",
+            "description": "Le programme est ouvert aux citoyens de pays africains admissibles.",
+            "audience": "Citoyens de pays africains admissibles.",
+            "deadline": "15 janvier 2027",
+        }
+        model_input = "Analyse cette fiche.\nFICHE SOURCE :\n" + json.dumps(source_record, ensure_ascii=False)
+        issues = validate_visual_plan_semantics(plan, source={"model_input": model_input})
+        self.assertIn("residency_nationality_mismatch", {issue["code"] for issue in issues})
+
+    def test_language_name_in_text_instruction_is_not_applicant_nationality(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a wide 16:9 editorial illustration of an emerging African researcher. "
+            "Do not add text; keep the text unreadable in French."
+        )
+        issues = validate_visual_plan_semantics(
+            plan,
+            source={"audience": "African early-career researchers with a relevant doctorate."},
+        )
+        self.assertNotIn(
+            "unsupported_country_or_nationality_attribute",
+            {issue["code"] for issue in issues},
+        )
+
+    def test_host_country_does_not_establish_applicant_nationality(self):
+        plan = valid_plan()
+        plan["visual_brief"]["main_subject"] = "Un étudiant mauricien préparant ses études"
+        source_record = {
+            "title": "Mauritius-Africa Scholarship Scheme",
+            "description": "La bourse finance des études dans des établissements publics mauriciens.",
+            "location": "Maurice",
+            "audience": "Citoyens résidents des États membres actifs de l'Union africaine ou du Commonwealth.",
+        }
+        model_input = "FICHE SOURCE :\n" + json.dumps(source_record, ensure_ascii=False)
+        issues = validate_visual_plan_semantics(plan, source={"model_input": model_input})
+        self.assertIn(
+            "unsupported_country_or_nationality_attribute",
+            {issue["code"] for issue in issues},
+        )
+
+    def test_readable_documents_and_data_conflict_with_no_text_policy(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a wide 16:9 editorial illustration. Show readable documents and data "
+            "on a laptop in a neutral research workspace, with soft daylight."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        self.assertIn(
+            "prompt_requests_readable_text_conflicts_with_policy",
+            {issue["code"] for issue in issues},
+        )
+
+    def test_positive_keep_text_readable_is_not_masked_by_earlier_negative_clause(self):
+        plan = valid_plan()
+        plan["generation_prompt"] = (
+            "Create a wide illustration. Do not depict sensitive data, add a logo, "
+            "and keep the text readable in French. Use a neutral workspace."
+        )
+        issues = validate_visual_plan_semantics(plan)
+        self.assertIn(
+            "prompt_requests_readable_text_conflicts_with_policy",
+            {issue["code"] for issue in issues},
+        )
+
+    def test_open_scholarship_application_cannot_show_subject_as_awardee(self):
+        plan = valid_plan()
+        plan["visual_brief"]["main_subject"] = "Un étudiant africain recevant une bourse"
+        source_record = {
+            "title": "Scholarship 2027",
+            "description": "Les candidatures à la bourse sont ouvertes jusqu'au 15 janvier 2027.",
+            "audience": "Candidats étudiants.",
+            "deadline": "15 janvier 2027",
+        }
+        model_input = "FICHE SOURCE :\n" + json.dumps(source_record, ensure_ascii=False)
+        issues = validate_visual_plan_semantics(plan, source={"model_input": model_input})
+        self.assertIn("unconfirmed_award_status", {issue["code"] for issue in issues})
 
 if __name__ == "__main__":
     unittest.main()
