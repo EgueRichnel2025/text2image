@@ -50,6 +50,7 @@ class TIopp005CpuRetouchTests(unittest.TestCase):
     def test_dashboard_assets_have_expected_dimensions_and_color_channels(self) -> None:
         for image, expected in (
             (MODULE._abstract_top_monitor_ui(), (150, 220, 3)),
+            (MODULE._abstract_upper_right_wall_ui(), (145, 220, 3)),
             (MODULE._abstract_right_monitor_ui(), (135, 220, 3)),
             (MODULE._abstract_laptop_ui(), (160, 260, 3)),
         ):

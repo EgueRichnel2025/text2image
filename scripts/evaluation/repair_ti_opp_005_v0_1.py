@@ -162,6 +162,45 @@ def _abstract_top_monitor_ui(width: int = 220, height: int = 150) -> np.ndarray:
     return cv2.addWeighted(canvas, 0.88, glow, 0.12, 0)
 
 
+def _abstract_upper_right_wall_ui(width: int = 220, height: int = 145) -> np.ndarray:
+    """Create a text-free dashboard for the upper-right wall display."""
+    canvas = np.zeros((height, width, 3), dtype=np.uint8)
+    for y in range(height):
+        t = y / max(1, height - 1)
+        color = np.array([47, 31, 15]) * (1.0 - t) + np.array([66, 43, 21]) * t
+        canvas[y, :, :] = color.astype(np.uint8)
+
+    # Header: status dots and a single quiet divider, not a text-like label.
+    for x, color in ((15, (183, 110, 214)), (26, (235, 210, 55)), (37, (235, 210, 55))):
+        cv2.circle(canvas, (x, 13), 3, color, -1, cv2.LINE_AA)
+    cv2.line(canvas, (54, 13), (205, 13), (105, 91, 56), 3, cv2.LINE_AA)
+
+    # Left card: balanced bars and a smooth trend line instead of pseudo-text rows.
+    round_rect(canvas, (10, 27), (133, 133), (86, 68, 34), 1, 5)
+    for index, bar_h in enumerate((28, 43, 35, 60, 49, 73)):
+        x = 22 + index * 17
+        cv2.rectangle(
+            canvas, (x, 119 - bar_h), (x + 9, 119),
+            (224, 195, 55) if index % 2 == 0 else (69, 207, 226),
+            -1, cv2.LINE_AA,
+        )
+    points = np.array([(20, 80), (43, 68), (66, 74), (88, 54), (111, 60)], dtype=np.int32)
+    cv2.polylines(canvas, [points], False, (187, 120, 220), 2, cv2.LINE_AA)
+    for point in points:
+        cv2.circle(canvas, tuple(point), 3, (220, 154, 232), -1, cv2.LINE_AA)
+
+    # Right card: a large segmented ring and two small data markers.
+    round_rect(canvas, (143, 27), (210, 133), (86, 68, 34), 1, 5)
+    cv2.circle(canvas, (176, 73), 24, (66, 202, 225), 6, cv2.LINE_AA)
+    cv2.ellipse(canvas, (176, 73), (24, 24), -90, 0, 225, (184, 110, 220), 6, cv2.LINE_AA)
+    cv2.ellipse(canvas, (176, 73), (14, 14), 0, 40, 165, (224, 195, 55), 3, cv2.LINE_AA)
+    round_rect(canvas, (157, 111), (171, 115), (69, 207, 226), -1, 2)
+    round_rect(canvas, (179, 111), (196, 115), (187, 120, 220), -1, 2)
+
+    glow = cv2.GaussianBlur(canvas, (0, 0), 2.0)
+    return cv2.addWeighted(canvas, 0.88, glow, 0.12, 0)
+
+
 def _abstract_right_monitor_ui(width: int = 220, height: int = 135) -> np.ndarray:
     """Create a dark cyan/pink dashboard consistent with the other screens, without text."""
     canvas = np.zeros((height, width, 3), dtype=np.uint8)
@@ -197,7 +236,11 @@ def _abstract_right_monitor_ui(width: int = 220, height: int = 135) -> np.ndarra
 
 
 def _project_screen(
-    image: np.ndarray, ui: np.ndarray, quad: list[tuple[int, int]], opacity: float = 0.96
+    image: np.ndarray,
+    ui: np.ndarray,
+    quad: list[tuple[int, int]],
+    opacity: float = 0.96,
+    feather: float = 0.65,
 ) -> np.ndarray:
     """Project a designed interface into a screen quadrilateral with a soft edge."""
     height, width = image.shape[:2]
@@ -209,7 +252,9 @@ def _project_screen(
     alpha = cv2.warpPerspective(
         np.full((ui_h, ui_w), 255, dtype=np.uint8), transform, (width, height), flags=cv2.INTER_CUBIC
     )
-    alpha = cv2.GaussianBlur(alpha, (0, 0), 0.65).astype(np.float32)[..., None] / 255.0
+    if feather > 0:
+        alpha = cv2.GaussianBlur(alpha, (0, 0), feather)
+    alpha = alpha.astype(np.float32)[..., None] / 255.0
     alpha *= float(opacity)
     return (warped.astype(np.float32) * alpha + image.astype(np.float32) * (1.0 - alpha)).clip(0, 255).astype(np.uint8)
 
@@ -307,7 +352,13 @@ def repair_image(source: np.ndarray) -> np.ndarray:
     result = _project_screen(
         result, _abstract_right_monitor_ui(),
         [(891, 285), (1007, 287), (1005, 350), (891, 348)],
-        opacity=0.94,
+        opacity=1.0,
+    )
+    result = _project_screen(
+        result, _abstract_upper_right_wall_ui(),
+        [(807, 77), (979, 79), (976, 200), (806, 198)],
+        opacity=1.0,
+        feather=0.22,
     )
 
     ui = _abstract_laptop_ui()
@@ -377,7 +428,7 @@ def main() -> int:
 
     metadata: dict[str, Any] = {
         "opportunity_id": "TI-OPP-005",
-        "version": "v0.1-cpu-local-repair-experimental-v2",
+        "version": "v0.1-cpu-local-repair-experimental-v3.1",
         "status": "research_baseline_not_approved",
         "publication_ready": False,
         "human_visual_review": "required_not_performed",
@@ -400,6 +451,8 @@ def main() -> int:
             "reconstructed_occluded_left_monitor_with_abstract_non_textual_ui",
             "smoothed_wall_texture_transition_at_removed_robot_boundary",
             "replaced_background_monitor_pseudo_text_with_abstract_dashboards",
+            "replaced_upper_right_wall_monitor_rows_with_abstract_graphics",
+            "expanded_upper_right_screen_mask_to_remove_residual_source_pixels",
             "replaced_laptop_pseudo_code_with_abstract_dashboard_graphics",
             "reapplied_official_eventlink_app_icon_signature_bottom_right",
         ],
