@@ -1,0 +1,16 @@
+{
+  "id": "habiregue/text2image-visual-planner-prompt-v0-4-1",
+  "title": "Text2Image Visual Planner Prompt V0-4-1 Contract Guard",
+  "code_file": "Text2Image_Visual_Planner_Inference_Kaggle_V0_6.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

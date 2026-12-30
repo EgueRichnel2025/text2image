@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Ajout de `grounded_coherence_v0.4.1` avec squelette JSON complet et forme objet explicite pour `rendering_constraints`.
+- Ajout de deux tentatives bornées de réparation JSON sur le même modèle/adaptateur ; chaque sortie est archivée et revalidée, sans contourner les contrôles sémantiques ou factuels.
+- Ajout du notebook Kaggle v0.6 dédié au test du prompt v0.4.1, sans entraînement ni accès au holdout.
 - Ajout du prompt système `grounded_coherence_v0.3` pour renforcer l'ancrage démographique, la cohérence du nombre de personnes, la politique de logos et la séparation palette/lumière.
 - Renforcement des instructions de fidélité transmises avec chaque fiche source.
 - Nouveau notebook Kaggle v0.2 avec traçage du prompt système et archive de résultats vérifiée en fin d'exécution.
@@ -8,7 +11,6 @@
 - Ajout d'une revue factuelle explicite, liée par SHA-256 aux artefacts ; le mode de génération de production refuse les plans non approuvés ou modifiés.
 - Préparation d'un dataset candidat v0.2.2 corrigé sur les 40 cibles ; l'ancien v0.2.1 et son adaptateur restent inchangés.
 - Ajout du prompt système schema-first v0.3.1 et de son notebook T4 comparatif après le run v0.3 qui avait échoué au contrat JSON.
-- Retour au prompt d'entraînement `original_v0.2` pour la baseline v0.4 après les échecs structurels des prompts v0.3/v0.3.1 ; les validateurs sémantiques restent actifs.
 - Retour au prompt d'entraînement `original_v0.2` pour la baseline v0.4 après les échecs structurels des prompts v0.3/v0.3.1 ; les validateurs sémantiques restent actifs.
 
 ## 0.3.0 — restructuration du dépôt
