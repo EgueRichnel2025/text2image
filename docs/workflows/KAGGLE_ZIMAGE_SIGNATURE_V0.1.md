@@ -11,6 +11,7 @@ Le cas `TI-OPP-005` utilise le prompt de recherche du benchmark `prompts_pilot_v
 ## Ressources
 
 - GPU configuré : NVIDIA Tesla T4, minimum 14 GiB vérifié au démarrage.
+- Dépôt reproductible : commit `3379b44f0799ff97887b13bf56bfb1d2d299991f` (référence du workflow v0.1). Le notebook réutilise un dépôt Git présent dans `/kaggle/working/text2image`, récupère ce commit s’il diffère et refuse de supprimer un dossier préexistant qui n’est pas un dépôt Git.
 - Modèle : `Tongyi-MAI/Z-Image-Turbo`, révision Hugging Face résolue et épinglée au runtime.
 - Dimensions : 1024×576, 9 étapes, guidance 0.0 via le générateur versionné.
 - Signature : `application_icon_signature`, source `EventLink/assets/images/EventLink_app_icon.png`, position bas droite, max 8,5 % × 10 %, marge 3 %.
