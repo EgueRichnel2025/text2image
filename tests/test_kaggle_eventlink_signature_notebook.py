@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_PATH = ROOT / "notebooks/kaggle/generation/v0_1_0/Text2Image_EventLink_ZImage_Signature_V0_1.ipynb"
-EXPECTED_COMMIT = "3379b44f0799ff97887b13bf56bfb1d2d299991f"
+EXPECTED_COMMIT = "d570e179524af05fb6724986f93c3e164e3e0429"
 
 
 class KaggleEventLinkSignatureNotebookTests(unittest.TestCase):
