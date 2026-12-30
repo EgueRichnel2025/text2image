@@ -180,6 +180,22 @@ class PipelineOrchestratorTests(unittest.TestCase):
             self.assertIn("Représente visuellement le type réel d'opportunité", planner.received_input)
             self.assertIn("pas de texte lisible ni de logo inventé", planner.received_input)
 
+    def test_wrapped_valid_json_is_recovered_without_calling_model_repair(self):
+        wrapped = "```json\n" + json.dumps(valid_plan(), ensure_ascii=False) + "\n```\nextra commentary"
+        planner = FakePlanner(wrapped)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = plan_opportunity(
+                sample_opportunity(), planner, output_dir=tmp, run_id="wrapped-json"
+            )
+            self.assertEqual(result.manifest["status"], "ready_for_factual_review")
+            self.assertEqual(result.manifest["output_recovery"]["status"], "recovered")
+            self.assertFalse(result.manifest["output_recovery"]["model_called"])
+            self.assertTrue((result.artifact_dir / "planner_output_normalized.json").is_file())
+            self.assertEqual(
+                json.loads((result.artifact_dir / "visual_plan.json").read_text()),
+                valid_plan(),
+            )
+
     def test_invalid_planner_output_is_preserved_and_pipeline_is_blocked(self):
         planner = FakePlanner("{not valid json")
         with tempfile.TemporaryDirectory() as tmp:

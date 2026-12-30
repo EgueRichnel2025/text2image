@@ -27,3 +27,10 @@
 - 20 fiches sources et 40 cibles supervisées.
 - Adaptateur Qwen3-1.7B QLoRA NF4 entraîné sur Kaggle.
 - Meilleure perte de validation : 1.345904678106308.
+
+## [Unreleased] - v0.6 offline reliability
+
+- Add conservative deterministic recovery for wrapped or fragmented planner JSON output.
+- Reject conflicting duplicate root sections instead of selecting an arbitrary variant.
+- Add an offline audit command for saved Kaggle raw and repair responses; no model or GPU is loaded.
+- Preserve mandatory human factual review after structural and semantic checks.
