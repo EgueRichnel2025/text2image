@@ -39,7 +39,11 @@ class KaggleInferenceNotebookTests(unittest.TestCase):
         self.assertEqual(self.metadata["enable_internet"], "true")
         self.assertEqual(
             self.metadata["id"],
-            "richnelegue/text2image-visual-planner-gpu-inference-v0-1",
+            "habiregue/text2image-visual-planner-gpu-inference-v0-4",
+        )
+        self.assertEqual(
+            self.metadata["title"],
+            "Text2Image Visual Planner GPU Inference v0-4",
         )
 
     def test_uses_development_records_without_holdout_reference(self):

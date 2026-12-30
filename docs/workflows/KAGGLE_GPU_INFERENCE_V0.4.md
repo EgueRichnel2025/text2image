@@ -8,7 +8,7 @@ Version 0.4 restores `original_v0.2`, the prompt version used with the v0.2.1 ad
 
 ## Configuration
 
-- Notebook: `notebooks/kaggle/inference/v0_4_0/` (private).
+- Notebook: `notebooks/kaggle/inference/v0_4_0/` (private Kaggle kernel `habiregue/text2image-visual-planner-gpu-inference-v0-4`).
 - GPU: NVIDIA Tesla T4.
 - Base model: `Qwen/Qwen3-1.7B`.
 - Adapter: existing QLoRA v0.2.1 (immutable; no training).
