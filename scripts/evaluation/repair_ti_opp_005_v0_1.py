@@ -113,6 +113,107 @@ def _rebuild_left_monitor(image: np.ndarray) -> np.ndarray:
     return cv2.addWeighted(result, 1.0, glow, 0.035, 0)
 
 
+def _repair_wall_transition(image: np.ndarray) -> np.ndarray:
+    """Continue the clean blue wall texture into the area previously covered by the robot."""
+    height, width = image.shape[:2]
+    if width < 150 or height < 280:
+        return image
+    # The donor patch is an unobstructed section of the same blue wall, just to the right.
+    donor = image[220:276, 72:137].copy()
+    mask = np.full(donor.shape[:2], 255, dtype=np.uint8)
+    # Blend the donor into the former robot shoulder area, avoiding the nearby man's head.
+    try:
+        return cv2.seamlessClone(donor, image, mask, (32, 248), cv2.NORMAL_CLONE)
+    except cv2.error:
+        # Keep the inpainted original rather than failing the entire repair if cloning is unsupported.
+        return image
+
+
+def _abstract_top_monitor_ui(width: int = 220, height: int = 150) -> np.ndarray:
+    """Create a dark dashboard with icons, a trend and bars, but no text."""
+    canvas = np.zeros((height, width, 3), dtype=np.uint8)
+    for y in range(height):
+        t = y / max(1, height - 1)
+        color = np.array([46, 31, 17]) * (1.0 - t) + np.array([62, 40, 21]) * t
+        canvas[y, :, :] = color.astype(np.uint8)
+    for x, color in ((13, (183, 110, 214)), (23, (235, 210, 55)), (33, (235, 210, 55))):
+        cv2.circle(canvas, (x, 13), 3, color, -1, cv2.LINE_AA)
+    round_rect(canvas, (47, 10), (207, 16), (110, 96, 59), -1, 3)
+    round_rect(canvas, (12, 29), (67, 135), (80, 66, 34), 1, 5)
+    round_rect(canvas, (77, 29), (145, 135), (80, 66, 34), 1, 5)
+    round_rect(canvas, (155, 29), (208, 135), (80, 66, 34), 1, 5)
+    # Small signal bars.
+    for i, bar_w in enumerate((35, 44, 28, 39, 31, 42)):
+        y = 43 + i * 13
+        color = (183, 110, 214) if i in (1, 4) else (235, 210, 55)
+        round_rect(canvas, (19, y), (19 + bar_w, y + 5), color, -1, 2)
+    # Central rising chart.
+    pts = np.array([(87, 105), (101, 85), (116, 91), (133, 57)], dtype=np.int32)
+    cv2.polylines(canvas, [pts], False, (187, 120, 220), 2, cv2.LINE_AA)
+    for point in pts:
+        cv2.circle(canvas, tuple(point), 3, (218, 155, 236), -1, cv2.LINE_AA)
+    for i, h in enumerate((22, 35, 28, 49, 60)):
+        x = 86 + i * 11
+        cv2.rectangle(canvas, (x, 125 - h), (x + 6, 125), (224, 195, 55), -1, cv2.LINE_AA)
+    # Right-side donut.
+    cv2.circle(canvas, (181, 70), 19, (224, 195, 55), 5, cv2.LINE_AA)
+    cv2.ellipse(canvas, (181, 70), (19, 19), -90, 0, 230, (184, 110, 220), 5, cv2.LINE_AA)
+    glow = cv2.GaussianBlur(canvas, (0, 0), 2.0)
+    return cv2.addWeighted(canvas, 0.88, glow, 0.12, 0)
+
+
+def _abstract_right_monitor_ui(width: int = 220, height: int = 135) -> np.ndarray:
+    """Create a dark cyan/pink dashboard consistent with the other screens, without text."""
+    canvas = np.zeros((height, width, 3), dtype=np.uint8)
+    for y in range(height):
+        t = y / max(1, height - 1)
+        color = np.array([58, 35, 17]) * (1.0 - t) + np.array([72, 47, 22]) * t
+        canvas[y, :, :] = color.astype(np.uint8)
+
+    # Slim header and a subtle cyan separator; no labels or faux writing.
+    for x, color in ((13, (183, 110, 214)), (23, (235, 210, 55)), (33, (235, 210, 55))):
+        cv2.circle(canvas, (x, 13), 3, color, -1, cv2.LINE_AA)
+    round_rect(canvas, (47, 10), (207, 16), (110, 96, 59), -1, 3)
+    cv2.line(canvas, (108, 28), (108, 119), (85, 83, 43), 1, cv2.LINE_AA)
+
+    # Left panel: compact horizontal signal bars.
+    for i, bar_w in enumerate((56, 43, 64, 49, 35, 57)):
+        y = 36 + i * 13
+        color = (183, 110, 214) if i in (1, 4) else (225, 211, 73)
+        round_rect(canvas, (17, y), (17 + bar_w, y + 5), color, -1, 2)
+
+    # Right panel: trend line, compact columns and a ring indicator.
+    pts = np.array([(120, 87), (137, 68), (153, 76), (181, 43)], dtype=np.int32)
+    cv2.polylines(canvas, [pts], False, (187, 120, 220), 2, cv2.LINE_AA)
+    for point in pts:
+        cv2.circle(canvas, tuple(point), 3, (220, 154, 232), -1, cv2.LINE_AA)
+    for i, bar_h in enumerate((17, 25, 21, 34)):
+        x = 119 + i * 12
+        cv2.rectangle(canvas, (x, 119 - bar_h), (x + 7, 119), (224, 195, 55), -1, cv2.LINE_AA)
+    cv2.circle(canvas, (190, 99), 10, (225, 211, 73), 3, cv2.LINE_AA)
+
+    glow = cv2.GaussianBlur(canvas, (0, 0), 2.0)
+    return cv2.addWeighted(canvas, 0.88, glow, 0.12, 0)
+
+
+def _project_screen(
+    image: np.ndarray, ui: np.ndarray, quad: list[tuple[int, int]], opacity: float = 0.96
+) -> np.ndarray:
+    """Project a designed interface into a screen quadrilateral with a soft edge."""
+    height, width = image.shape[:2]
+    ui_h, ui_w = ui.shape[:2]
+    src = np.float32([[0, 0], [ui_w - 1, 0], [ui_w - 1, ui_h - 1], [0, ui_h - 1]])
+    dst = np.float32(quad)
+    transform = cv2.getPerspectiveTransform(src, dst)
+    warped = cv2.warpPerspective(ui, transform, (width, height), flags=cv2.INTER_CUBIC)
+    alpha = cv2.warpPerspective(
+        np.full((ui_h, ui_w), 255, dtype=np.uint8), transform, (width, height), flags=cv2.INTER_CUBIC
+    )
+    alpha = cv2.GaussianBlur(alpha, (0, 0), 0.65).astype(np.float32)[..., None] / 255.0
+    alpha *= float(opacity)
+    return (warped.astype(np.float32) * alpha + image.astype(np.float32) * (1.0 - alpha)).clip(0, 255).astype(np.uint8)
+
+
 def _abstract_laptop_ui(width: int = 260, height: int = 160) -> np.ndarray:
     """Create non-semantic dashboard graphics; deliberately no text or numerals."""
     canvas = np.zeros((height, width, 3), dtype=np.uint8)
@@ -195,7 +296,19 @@ def repair_image(source: np.ndarray) -> np.ndarray:
         edge_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)), iterations=1
     )
     result = cv2.inpaint(result, edge_mask, 7, cv2.INPAINT_TELEA)
+    result = _repair_wall_transition(result)
     result = _rebuild_left_monitor(result)
+
+    # Harmonize both background monitors: retain each screen frame and only replace its display area.
+    result = _project_screen(
+        result, _abstract_top_monitor_ui(),
+        [(75, 89), (238, 91), (235, 203), (76, 201)],
+    )
+    result = _project_screen(
+        result, _abstract_right_monitor_ui(),
+        [(891, 285), (1007, 287), (1005, 350), (891, 348)],
+        opacity=0.94,
+    )
 
     ui = _abstract_laptop_ui()
     source_quad = np.float32([[0, 0], [259, 0], [259, 159], [0, 159]])
@@ -264,7 +377,7 @@ def main() -> int:
 
     metadata: dict[str, Any] = {
         "opportunity_id": "TI-OPP-005",
-        "version": "v0.1-cpu-local-repair-experimental",
+        "version": "v0.1-cpu-local-repair-experimental-v2",
         "status": "research_baseline_not_approved",
         "publication_ready": False,
         "human_visual_review": "required_not_performed",
@@ -285,6 +398,8 @@ def main() -> int:
         "changes": [
             "removed_left_edge_robot_with_local_cpu_inpainting",
             "reconstructed_occluded_left_monitor_with_abstract_non_textual_ui",
+            "smoothed_wall_texture_transition_at_removed_robot_boundary",
+            "replaced_background_monitor_pseudo_text_with_abstract_dashboards",
             "replaced_laptop_pseudo_code_with_abstract_dashboard_graphics",
             "reapplied_official_eventlink_app_icon_signature_bottom_right",
         ],
