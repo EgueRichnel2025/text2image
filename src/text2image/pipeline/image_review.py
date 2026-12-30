@@ -51,7 +51,7 @@ def _resolve_recorded_path(value: Any, *, label: str, artifact_dir: Path) -> Pat
 
 
 def _snapshot_generated_image(artifact_dir: Path) -> dict[str, Any]:
-    """Verify the approved pipeline artifacts and the exact generated image."""
+    """Verify the approved pipeline artifacts and the exact final image."""
     try:
         factual_review = validate_factual_approval(artifact_dir)
     except FactualReviewError as exc:
@@ -66,16 +66,83 @@ def _snapshot_generated_image(artifact_dir: Path) -> dict[str, Any]:
         raise ImageReviewError("image_generation_stage_not_completed")
 
     image_generation = manifest.get("image_generation")
-    records = image_generation.get("images") if isinstance(image_generation, dict) else None
-    if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict):
+    raw_records = image_generation.get("images") if isinstance(image_generation, dict) else None
+    if (
+        not isinstance(raw_records, list)
+        or len(raw_records) != 1
+        or not isinstance(raw_records[0], dict)
+    ):
         raise ImageReviewError("exactly_one_generated_image_is_required")
 
-    image_record = records[0]
+    raw_record = raw_records[0]
+    raw_path = _resolve_recorded_path(
+        raw_record.get("path"), label="raw_image", artifact_dir=artifact_dir
+    )
+    raw_metadata_path = _resolve_recorded_path(
+        raw_record.get("metadata_path"),
+        label="raw_image_metadata",
+        artifact_dir=artifact_dir,
+    )
+    if not raw_path.is_file() or raw_path.stat().st_size == 0:
+        raise ImageReviewError("generated_image_missing_or_empty")
+    if not raw_metadata_path.is_file() or raw_metadata_path.stat().st_size == 0:
+        raise ImageReviewError("generated_image_metadata_missing_or_empty")
+    raw_sha = _sha256_file(raw_path)
+    raw_metadata_sha = _sha256_file(raw_metadata_path)
+    if raw_sha != raw_record.get("sha256"):
+        raise ImageReviewError("generated_image_hash_mismatch")
+    if raw_metadata_sha != raw_record.get("metadata_sha256"):
+        raise ImageReviewError("generated_image_metadata_hash_mismatch")
+
+    composition = manifest.get("image_composition")
+    logo_asset_sha: str | None = None
+    if composition is not None:
+        if not isinstance(composition, dict) or composition.get("status") != "completed":
+            raise ImageReviewError("image_composition_record_invalid")
+        if _resolve_recorded_path(
+            composition.get("source_image_path"),
+            label="composition_source_image",
+            artifact_dir=artifact_dir,
+        ) != raw_path:
+            raise ImageReviewError("composition_source_image_path_mismatch")
+        if _resolve_recorded_path(
+            composition.get("source_image_metadata_path"),
+            label="composition_source_metadata",
+            artifact_dir=artifact_dir,
+        ) != raw_metadata_path:
+            raise ImageReviewError("composition_source_metadata_path_mismatch")
+        if composition.get("source_image_sha256") != raw_sha:
+            raise ImageReviewError("composition_source_image_hash_mismatch")
+        if composition.get("source_image_metadata_sha256") != raw_metadata_sha:
+            raise ImageReviewError("composition_source_metadata_hash_mismatch")
+        logo_path = _resolve_recorded_path(
+            composition.get("logo_asset_path"),
+            label="logo_asset",
+            artifact_dir=artifact_dir,
+        )
+        if not logo_path.is_file() or logo_path.stat().st_size == 0:
+            raise ImageReviewError("composited_logo_asset_missing")
+        logo_asset_sha = _sha256_file(logo_path)
+        if logo_asset_sha != composition.get("logo_asset_sha256"):
+            raise ImageReviewError("composited_logo_asset_hash_mismatch")
+        final_records = composition.get("images")
+        if (
+            not isinstance(final_records, list)
+            or len(final_records) != 1
+            or not isinstance(final_records[0], dict)
+        ):
+            raise ImageReviewError("exactly_one_composited_image_is_required")
+        image_record = final_records[0]
+    else:
+        image_record = raw_record
+
     image_path = _resolve_recorded_path(
         image_record.get("path"), label="image", artifact_dir=artifact_dir
     )
     metadata_path = _resolve_recorded_path(
-        image_record.get("metadata_path"), label="image_metadata", artifact_dir=artifact_dir
+        image_record.get("metadata_path"),
+        label="image_metadata",
+        artifact_dir=artifact_dir,
     )
     if not image_path.is_file() or image_path.stat().st_size == 0:
         raise ImageReviewError("generated_image_missing_or_empty")
@@ -105,10 +172,23 @@ def _snapshot_generated_image(artifact_dir: Path) -> dict[str, Any]:
     opportunity_id = manifest.get("opportunity_id")
     if metadata.get("opportunity_id") != opportunity_id:
         raise ImageReviewError("generated_image_opportunity_mismatch")
-    if metadata.get("factual_review_sha256") != manifest.get(
-        "factual_review_record", {}
-    ).get("sha256"):
+    factual_review_sha = manifest.get("factual_review_record", {}).get("sha256")
+    if metadata.get("factual_review_sha256") != factual_review_sha:
         raise ImageReviewError("generated_image_uses_different_factual_approval")
+
+    if composition is not None:
+        if metadata.get("logo_composited") is not True:
+            raise ImageReviewError("composited_image_metadata_missing_logo_flag")
+        if metadata.get("logo_asset_sha256") != logo_asset_sha:
+            raise ImageReviewError("composited_image_logo_hash_mismatch")
+        if metadata.get("source_image_sha256") != raw_sha:
+            raise ImageReviewError("composited_image_source_hash_mismatch")
+        if _resolve_recorded_path(
+            metadata.get("source_image_path"),
+            label="composited_source_image",
+            artifact_dir=artifact_dir,
+        ) != raw_path:
+            raise ImageReviewError("composited_image_source_path_mismatch")
 
     prompt_path = artifact_dir / "generation_prompt.txt"
     if not prompt_path.is_file() or prompt_path.stat().st_size == 0:
@@ -126,8 +206,12 @@ def _snapshot_generated_image(artifact_dir: Path) -> dict[str, Any]:
     width = metadata.get("width_actual")
     height = metadata.get("height_actual")
     if (
-        not isinstance(width, int) or isinstance(width, bool) or width <= 0
-        or not isinstance(height, int) or isinstance(height, bool) or height <= 0
+        not isinstance(width, int)
+        or isinstance(width, bool)
+        or width <= 0
+        or not isinstance(height, int)
+        or isinstance(height, bool)
+        or height <= 0
     ):
         raise ImageReviewError("generated_image_dimensions_missing_or_invalid")
     if (png_width, png_height) != (width, height):
@@ -148,7 +232,11 @@ def _snapshot_generated_image(artifact_dir: Path) -> dict[str, Any]:
         "generation_prompt_sha256": _sha256_file(prompt_path),
         "z_image_prompts_sha256": _sha256_file(z_image_prompts_path),
         "factual_review_sha256": _sha256_file(factual_review_path),
+        "raw_generated_image_sha256": raw_sha,
+        "raw_generated_metadata_sha256": raw_metadata_sha,
     }
+    if logo_asset_sha is not None:
+        fingerprints["logo_asset_sha256"] = logo_asset_sha
 
     return {
         "opportunity_id": opportunity_id,
@@ -162,6 +250,8 @@ def _snapshot_generated_image(artifact_dir: Path) -> dict[str, Any]:
         "model_id": metadata.get("model_id"),
         "model_revision": metadata.get("model_revision"),
         "seed": metadata.get("seed"),
+        "logo_composited": composition is not None,
+        "logo_asset_sha256": logo_asset_sha,
         "fingerprints": fingerprints,
         "reviewer_factual_approval": factual_review.get("reviewer"),
     }
@@ -228,6 +318,8 @@ def record_image_review(
             "model_id": snapshot["model_id"],
             "model_revision": snapshot["model_revision"],
             "seed": snapshot["seed"],
+            "logo_composited": snapshot["logo_composited"],
+            "logo_asset_sha256": snapshot["logo_asset_sha256"],
         },
         "ratings": {
             "factual_fidelity": factual_fidelity,
@@ -315,6 +407,8 @@ def validate_image_review(artifact_dir: str | Path) -> dict[str, Any]:
         ("model_id", "model_id"),
         ("model_revision", "model_revision"),
         ("seed", "seed"),
+        ("logo_composited", "logo_composited"),
+        ("logo_asset_sha256", "logo_asset_sha256"),
     ):
         if reviewed_image.get(key) != snapshot[snapshot_key]:
             raise ImageReviewError(f"reviewed_image_metadata_changed:{key}")

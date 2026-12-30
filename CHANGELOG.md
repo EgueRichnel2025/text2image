@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Ajout d’un compositing déterministe de l’actif officiel EventLink sur les rendus approuvés : image brute préservée, PNG final séparé et empreintes SHA-256, avec revue humaine ciblant le rendu final.
 - Ajout d’une revue humaine post-génération, avec évaluations factuelle et visuelle séparées, décision dérivée et empreintes SHA-256 liant l’avis au rendu exact.
 - Ajout de `grounded_coherence_v0.5` : ancrage strict des faits, fidélité des critères d'éligibilité, rôles non inventés, casting unique, logos interdits dans les éléments positifs et séparation stricte couleurs/éclairage.
 - Renforcement du validateur sémantique : détection des faits `factual_basis` sans recouvrement lexical avec la source, confusion ressortissant/résident, relation de guidance inventée, logo dans les objets et alternatives de casting dans l'action ; une violation de palette bloque maintenant l'export.

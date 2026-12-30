@@ -126,6 +126,8 @@ python scripts/generation/generate_zimage_turbo.py \
 
 La génération de production vérifie la décision de revue et les empreintes SHA-256 de la source, du plan et des prompts. Les modes directs `--opportunity-id` et `--all` restent réservés aux benchmarks/recherches et affichent un avertissement. Z-Image-Turbo exige CUDA ; le GPU local MX550 2GB n'est pas considéré suffisant pour cette baseline.
 
+Après le rendu, `scripts/pipeline/composite_eventlink_logo.py` peut ajouter l'actif officiel EventLink dans un coin inférieur sans écraser l'image brute ; l'actif doit être fourni explicitement. Guide : [docs/workflows/LOGO_COMPOSITION_V0.1.md](docs/workflows/LOGO_COMPOSITION_V0.1.md).
+
 Après le rendu, une revue humaine distincte peut enregistrer la fidélité factuelle et la qualité visuelle de l’image avec `scripts/pipeline/record_image_review.py`. Elle est liée par SHA-256 aux fichiers inspectés et n’est pas un jugement automatique. Guide : [docs/workflows/IMAGE_REVIEW_V0.1.md](docs/workflows/IMAGE_REVIEW_V0.1.md).
 
 ## Données et séparation du holdout

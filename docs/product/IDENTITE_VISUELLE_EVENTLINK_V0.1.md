@@ -53,6 +53,12 @@ Ces couleurs servent de repères de marque pour le système de prompts et les é
 4. Ajouter l'actif officiel du logo EventLink par composition.
 5. Exporter l'image finale et conserver la version sans logo pour faciliter les rééditions et les évaluations du générateur.
 
+## 8. Implémentation technique du compositing — 30 décembre 2026
+
+Le composant `scripts/pipeline/composite_eventlink_logo.py` ajoute un actif fourni explicitement dans un coin inférieur d'un rendu approuvé. Il conserve le PNG brut, écrit un PNG final distinct et trace les empreintes SHA-256 du rendu et du logo. L'image finale marquée devient la cible de la revue humaine lorsqu'elle existe.
+
+Les valeurs techniques initiales sont configurables : coin inférieur droit par défaut, largeur maximale 16 %, hauteur maximale 14 %, marge 3,5 % du petit côté. Elles ne remplacent pas une validation graphique. Aucun fond de contraste automatique n'est ajouté. Le dépôt Text2Image ne contient pas encore l'actif officiel ; l'icône d'application EventLink ne sera pas assimilée au logo de contenu sans confirmation.
+
 ## 7. Points ouverts
 
 - Rendu par défaut : photographique réaliste ou illustration réaliste ?
