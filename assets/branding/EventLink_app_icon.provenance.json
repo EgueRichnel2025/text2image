@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "asset_type": "application_icon_signature",
+  "approved_usage": "illustration_signature",
+  "approval_date": "2026-12-30",
+  "approval_decision": "User selected the official square orange application icon for illustration signatures.",
+  "source_project": "EventLink",
+  "source_path": "assets/images/EventLink_app_icon.png",
+  "packaged_path": "assets/branding/EventLink_app_icon.png",
+  "source_sha256": "f2d9bb74629dc0465172e96f7f7af15d1765c3d911bd8f2d01fc8809362a3b21",
+  "packaged_sha256": "f2d9bb74629dc0465172e96f7f7af15d1765c3d911bd8f2d01fc8809362a3b21",
+  "preserved_original_pixels": true,
+  "wordmark_status": "not_provided"
+}

@@ -6,7 +6,7 @@ Le lanceur regroupe les étapes de rendu qui doivent suivre l'approbation factue
 
 1. vérifier l'approbation factuelle et l'actif logo ;
 2. générer une image Z-Image-Turbo à partir du prompt lié à l'artefact approuvé ;
-3. ajouter le logo officiel fourni, sans modifier le PNG brut ;
+3. ajouter l’icône officielle de signature, sans modifier le PNG brut ;
 4. vérifier le PNG final et les empreintes de ses dépendances ;
 5. enregistrer l'état `pending_human_image_review`.
 
@@ -20,18 +20,17 @@ L'artefact doit avoir été produit par le pipeline Text2Image puis approuvé av
 - `--decision approved` ;
 - des notes et au moins une référence de preuve.
 
-Le logo officiel EventLink doit être fourni sous forme de fichier image lisible. Aucun fichier de substitution n'est généré par Text2Image. L'actif et son empreinte sont conservés dans les métadonnées.
+L'icône carrée orange officielle d'EventLink est l'actif de signature approuvé par défaut. Elle est versionnée dans `assets/branding/EventLink_app_icon.png`, avec sa provenance et son empreinte dans `assets/branding/EventLink_app_icon.provenance.json`. Un autre actif peut être fourni explicitement avec `--logo`.
 
 Le rendu doit être exécuté sur un environnement disposant d'un GPU CUDA compatible avec Z-Image-Turbo. Le portable local MX550 2 Go n'est pas destiné à cette étape.
 
 ## Préflight sans GPU
 
-Vérifier les chemins, l'état d'approbation, le format 16:9, les paramètres de composition et la lisibilité du logo sans charger le modèle :
+Vérifier les chemins, l'état d'approbation, le format 16:9, les paramètres de composition et la lisibilité de l’icône de signature sans charger le modèle :
 
 ```bash
 python scripts/pipeline/run_approved_visual_pipeline.py \
   --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
-  --logo /chemin/vers/le/logo-officiel.png \
   --preflight-only
 ```
 
@@ -44,7 +43,6 @@ Sur l'environnement GPU :
 ```bash
 python scripts/pipeline/run_approved_visual_pipeline.py \
   --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
-  --logo /chemin/vers/le/logo-officiel.png \
   --position bottom-right
 ```
 
@@ -53,9 +51,9 @@ Options disponibles :
 | Option | Défaut | Signification |
 |---|---:|---|
 | `--position` | `bottom-right` | Coin inférieur gauche ou droit |
-| `--max-width-ratio` | `0.16` | Largeur maximale relative de l'actif |
-| `--max-height-ratio` | `0.14` | Hauteur maximale relative de l'actif |
-| `--margin-ratio` | `0.035` | Marge relative au petit côté |
+| `--max-width-ratio` | `0.085` | Largeur maximale relative de l'actif |
+| `--max-height-ratio` | `0.10` | Hauteur maximale relative de l'actif |
+| `--margin-ratio` | `0.03` | Marge relative au petit côté |
 | `--opacity` | `1.0` | Opacité de l'actif |
 | `--width` / `--height` | `1024` / `576` | Dimensions du rendu, paysage 16:9 |
 | `--seed` | déterministe | Remplacer la seed de l'opportunité |
@@ -76,7 +74,7 @@ La commande produit le PNG brut et son sidecar, puis une image marquée `*_event
 - `manifest.stages.image_review` vaut `pending_human_review` ;
 - `visual_pipeline_runs.json` contient le retour de génération et les empreintes du rendu final.
 
-Le lanceur vérifie à nouveau le SHA-256 du PNG final, de ses métadonnées et de l'actif logo avant d'enregistrer cet état. Un rendu altéré après compositing n'est pas accepté comme prêt pour la revue.
+Le lanceur vérifie à nouveau le SHA-256 du PNG final, de ses métadonnées et de l'icône de signature avant d'enregistrer cet état. Les métadonnées distinguent `application_icon_signature` du futur logo horizontal. Un rendu altéré après compositing n'est pas accepté comme prêt pour la revue.
 
 ## Revue humaine obligatoire
 

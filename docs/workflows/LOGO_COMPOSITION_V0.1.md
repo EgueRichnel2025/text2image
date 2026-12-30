@@ -1,76 +1,53 @@
-# Compositing du logo officiel EventLink — v0.1
+# Signature visuelle EventLink — icône d'application v0.2
 
-## Objectif
+## Décision de marque
 
-Après la génération de la scène, ajouter l'actif officiel du logo EventLink dans un coin inférieur sans demander au modèle d'image de le reproduire.
+Le 30 décembre 2026, l'icône carrée orange officielle de l'application EventLink a été approuvée pour servir de signature sur les illustrations d'opportunités. Il s'agit de l'icône d'application, pas d'un logo horizontal ni d'un wordmark.
 
-Le composant :
+L'actif source est `EventLink/assets/images/EventLink_app_icon.png`. Sa copie versionnée est `assets/branding/EventLink_app_icon.png`. Le fichier est copié sans modification ; l'empreinte SHA-256 et la provenance sont enregistrées dans `assets/branding/EventLink_app_icon.provenance.json`.
 
-- accepte explicitement un fichier logo fourni par le projet ;
-- conserve les proportions et les pixels de l'actif, en appliquant uniquement un redimensionnement proportionnel et une composition alpha ;
-- propose les coins bas gauche et bas droite ;
-- conserve l'image générée originale et écrit une image finale distincte ;
-- lie le PNG final, le PNG original, les métadonnées et l'actif logo au manifeste par SHA-256 ;
-- refuse de recomposer un dossier déjà composé au lieu d'écraser sa sortie.
+## Règles d'utilisation
 
-Il ne crée aucun logo, texte de marque, fond, badge ou approximation.
-
-## Actif obligatoire
-
-Le dépôt Text2Image ne contient pas encore de fichier logo officiel. Le composant n'intègre donc aucun actif de substitution. Fournir le véritable logo EventLink depuis le projet de marque, idéalement en PNG avec transparence. Le chemin est passé explicitement à la commande.
-
-L'icône d'application EventLink n'est pas présumée équivalente au logo destiné aux images d'opportunités. Ne l'utiliser que si elle est confirmée comme actif officiel adapté à cet usage.
+- L'illustration est d'abord générée sans logo ni texte de marque.
+- L'icône est ajoutée ensuite par compositing déterministe, en bas à droite par défaut.
+- L'icône reste carrée, sans déformation et sans recadrage ; sa couleur orange fait partie de l'identité officielle.
+- Le format initial est volontairement discret : largeur maximale 8,5 % de l'image, hauteur maximale 10 %, marge 3 % du petit côté.
+- Le PNG brut n'est jamais écrasé. Un PNG final distinct et ses métadonnées sont créés.
+- La revue humaine de l'image finale reste obligatoire.
 
 ## Utilisation
 
-Le dossier doit correspondre à une image générée depuis un artefact pipeline dont la revue factuelle est approuvée :
+Le lanceur utilise automatiquement l'icône approuvée :
+
+```bash
+python scripts/pipeline/run_approved_visual_pipeline.py \
+  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
+  --preflight-only
+```
+
+Pour lancer réellement la génération (GPU requis), retirer `--preflight-only`.
+
+Le lanceur de compositing seul utilise aussi cet actif par défaut :
 
 ```bash
 python scripts/pipeline/composite_eventlink_logo.py \
-  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
-  --logo /chemin/vers/le/logo-officiel.png \
-  --position bottom-right
+  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID>
 ```
 
-Options :
+Un autre actif ne peut être utilisé qu'en fournissant explicitement `--logo /chemin/vers/actif.png`.
 
-| Paramètre | Défaut | Rôle |
-|---|---:|---|
-| `--position` | `bottom-right` | Coin inférieur gauche ou droit |
-| `--max-width-ratio` | `0.16` | Largeur maximale du logo, relative à l'image |
-| `--max-height-ratio` | `0.14` | Hauteur maximale du logo, relative à l'image |
-| `--margin-ratio` | `0.035` | Marge relative au petit côté de l'image |
-| `--opacity` | `1.0` | Opacité appliquée au canal alpha |
+## Métadonnées et traçabilité
 
-Ces valeurs sont des valeurs initiales techniques, pas une décision finale de direction artistique. Le logo garde son ratio d'origine ; les zones transparentes externes sont retirées avant le calcul de taille. L'image source doit être au format paysage 16:9.
+Les métadonnées de l'image finale et le manifeste enregistrent :
 
-Exemple avec un logo plus discret :
+- `brand_asset_type=application_icon_signature` ;
+- `brand_asset_source=EventLink/assets/images/EventLink_app_icon.png` ;
+- `brand_usage=illustration_signature` ;
+- l'empreinte SHA-256 de l'actif, de l'image brute et de l'image finale ;
+- le coin, la taille, la marge et l'opacité utilisés.
 
-```bash
-python scripts/pipeline/composite_eventlink_logo.py \
-  --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
-  --logo /chemin/vers/le/logo-officiel.png \
-  --position bottom-left \
-  --max-width-ratio 0.12 \
-  --max-height-ratio 0.10 \
-  --margin-ratio 0.04
-```
-
-## Fichiers produits
-
-Pour une génération `images/TI-OPP-001.png`, la commande crée :
-
-- `images/TI-OPP-001_eventlink.png` : image finale marquée ;
-- `images/TI-OPP-001_eventlink.json` : métadonnées du rendu final, empreinte de l'actif logo et paramètres de composition.
-
-L'image brute reste intacte. Le manifeste contient un bloc `image_composition` et une étape `stages.image_composition=completed`. Les empreintes de la source brute, de ses métadonnées et du logo sont conservées. Une seconde exécution sur le même artefact est refusée.
-
-La revue humaine post-génération cible automatiquement cette image finale lorsqu'un bloc `image_composition` valide existe. Sans compositing, elle continue de cibler l'image brute générée.
+La valeur `application_icon_signature` distingue explicitement cette icône d'un futur logo horizontal. Si un wordmark officiel est ajouté plus tard, il pourra être introduit comme nouvel actif sans requalifier rétroactivement l'icône actuelle.
 
 ## Validation et limites
 
-- Le code valide les empreintes avant composition ; il refuse une source ou des métadonnées modifiées.
-- Il ne peut pas prouver que le fichier fourni est réellement le logo officiel. Cette responsabilité reste liée à la provenance de l'actif fourni.
-- Les valeurs de coin, de taille et de marge sont configurables et doivent être confirmées sur plusieurs fonds clairs et sombres.
-- Aucun fond de contraste automatique n'est ajouté dans cette version ; la lisibilité doit être inspectée avec le véritable logo sur les rendus pilotes.
-- Ce composant ne lance pas le générateur et n'a besoin d'aucun GPU.
+Le pipeline vérifie la présence et la lisibilité du fichier, compare les empreintes et vérifie que le rendu final conserve les métadonnées de marque attendues. Il ne décide pas automatiquement si l'icône reste assez visible sur chaque fond : la validation visuelle humaine est obligatoire.
