@@ -128,3 +128,24 @@ Génération et soumission après fusion du code :
 python3 scripts/notebooks/create_kaggle_inference_notebook_v0_5.py
 kaggle kernels push -p notebooks/kaggle/inference/v0_5_0 --no-run
 ```
+
+
+## Prompt source guardrails v0.6 — notebook v0.8
+
+Location: `v0_8_0/`
+
+Ce notebook évalue `grounded_coherence_v0.6` avec Qwen3-1.7B et l'adaptateur QLoRA v0.2.1 inchangé. Il réutilise trois fiches de développement (TI-OPP-001, TI-OPP-004 et TI-OPP-009), sans accès au holdout ni nouvel entraînement.
+
+- Garde-fous explicites sur l'état d'attribution des bourses, la nationalité/résidence/pays d'études et le texte lisible dans les documents et écrans.
+- Scènes orientées sur l'activité centrale, au lieu de formulaires génériques systématiques.
+- Commit du dépôt, empreinte SHA-256 du prompt, sorties brutes et rapports sémantiques conservés.
+- Archive `text2image_semantic_guardrails_v0_6_artifacts.zip` créée et vérifiée automatiquement.
+
+Après fusion du code v0.6 :
+
+```bash
+python3 scripts/notebooks/create_kaggle_inference_notebook_v0_8.py
+kaggle kernels push -p notebooks/kaggle/inference/v0_8_0 --no-run
+```
+
+Le notebook est privé, configuré sur Tesla T4 ; aucun entraînement et aucun accès au holdout.
