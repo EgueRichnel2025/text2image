@@ -11,7 +11,7 @@ La version 0.2.0 de cette première tranche orchestre les étapes suivantes :
 5. validation sémantique déterministe des contradictions à haut niveau de confiance ;
 6. sauvegarde du candidat, du brief, du rapport de validation et du prompt Z-Image-Turbo si aucun blocage n'est détecté.
 
-La validation sémantique détecte notamment les attributs de genre non sourcés, les conflits de logos, les contradictions personne seule/groupe et certaines incohérences d'éclairage. Elle s'appuie sur des règles lexicales, pas sur une compréhension exhaustive de la scène. La fidélité factuelle n'est pas certifiée automatiquement. Une revue humaine reste obligatoire avant la génération de l'image. Le compositing et l'évaluation visuelle ne sont pas encore orchestrés.
+La validation sémantique détecte notamment les attributs de genre non sourcés, les conflits de logos, les contradictions personne seule/groupe et certaines incohérences d'éclairage. Elle s'appuie sur des règles lexicales, pas sur une compréhension exhaustive de la scène. La fidélité factuelle n'est pas certifiée automatiquement. Une revue humaine reste obligatoire avant la génération. Après cette approbation, un lanceur dédié relie la génération Z-Image-Turbo, le compositing du logo et la préparation de la revue humaine post-génération ; il ne note jamais l'image à la place d'un humain.
 
 ## Prérequis
 
@@ -100,6 +100,25 @@ Dans ce mode, le CLI recharge le prompt lié à l'approbation, vérifie les empr
 
 Le mode de recherche `--opportunity-id` / `--all` reste disponible pour les benchmarks de prompts historiques ; il affiche un avertissement et ne constitue pas le chemin de publication EventLink. Le logo EventLink n'est jamais dessiné par Z-Image ; tout compositing reste déterministe et séparé.
 
+### Parcours recommandé : génération + logo en une commande
+
+Préflight sans chargement GPU :
+
+    python scripts/pipeline/run_approved_visual_pipeline.py \
+      --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
+      --logo /chemin/vers/le/logo-officiel.png \
+      --preflight-only
+
+Génération Z-Image-Turbo puis compositing déterministe :
+
+    python scripts/pipeline/run_approved_visual_pipeline.py \
+      --artifact-dir outputs/pipeline/TI-OPP-001/<RUN_ID> \
+      --logo /chemin/vers/le/logo-officiel.png \
+      --position bottom-right
+
+Le lanceur appelle le CLI de génération en mode artefact approuvé, ajoute le logo officiel et vérifie les empreintes du PNG final, de ses métadonnées et de l'actif. Il conserve chaque tentative dans visual_pipeline_runs.json et s'arrête avec pending_human_image_review. La revue humaine reste l'étape suivante obligatoire. Détails : [APPROVED_VISUAL_RUN_V0.1.md](APPROVED_VISUAL_RUN_V0.1.md).
+
+
 ## Étape 4 — Ajouter le logo officiel EventLink
 
 Après la génération, composer l'actif officiel dans un coin inférieur, sans modifier le PNG brut :
@@ -135,6 +154,6 @@ La revue est sauvegardée dans `image_review.json` et liée par SHA-256 à l'ima
 
 - la validation sémantique est heuristique et ne détecte qu'un sous-ensemble des contradictions possibles ;
 - aucune vérification factuelle automatique n'est présentée comme acquise ;
-- aucun appel direct à Z-Image-Turbo n'est encore intégré dans l'orchestrateur Python ;
-- le compositing et le contrôle qualité visuel restent des étapes distinctes, après génération ;
+- le lanceur unifié appelle encore le CLI de génération comme sous-processus ; il ne remplace pas l'orchestration source/planner en amont ;
+- l'évaluation de la qualité visuelle reste une revue humaine et n'est pas automatisée ;
 - le pipeline doit être exécuté sur un runtime GPU : la génération de tests utilise un faux planner et ne télécharge aucun modèle.
