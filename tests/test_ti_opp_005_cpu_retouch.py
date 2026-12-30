@@ -47,6 +47,15 @@ class TIopp005CpuRetouchTests(unittest.TestCase):
         # The synthetic robot head is no longer the original foreground gray.
         self.assertFalse(np.array_equal(first[188, 22], source[188, 22]))
 
+    def test_dashboard_assets_have_expected_dimensions_and_color_channels(self) -> None:
+        for image, expected in (
+            (MODULE._abstract_top_monitor_ui(), (150, 220, 3)),
+            (MODULE._abstract_right_monitor_ui(), (135, 220, 3)),
+            (MODULE._abstract_laptop_ui(), (160, 260, 3)),
+        ):
+            self.assertEqual(image.shape, expected)
+            self.assertEqual(image.dtype, np.uint8)
+
     def test_cpu_retouch_rejects_unexpected_dimensions(self) -> None:
         with self.assertRaisesRegex(ValueError, "expected_1024x576"):
             MODULE.repair_image(np.zeros((512, 512, 3), dtype=np.uint8))
