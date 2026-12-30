@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Ajout du notebook Kaggle v0.8 pour évaluer `grounded_coherence_v0.6` sur trois fiches de développement, avec adaptateur v0.2.1 inchangé, aucun entraînement et aucun accès au holdout.
 - Ajout du prompt actif `grounded_coherence_v0.6` : état de candidature/bourse explicite, séparation citoyenneté-résidence-pays d'études, interdiction du texte lisible dans les documents et données, et choix de scène ancré dans l'activité centrale.
 - Renforcement du validateur sémantique : extraction sûre de la fiche JSON intégrée dans `model_input`, distinction entre pays hôte et identité du public cible, détection d'un bénéficiaire de bourse non confirmé et détection des documents/données demandés lisibles.
 - Validation de l’icône carrée orange EventLink comme signature officielle des illustrations : actif versionné avec provenance SHA-256, usage par défaut sans `--logo`, format réduit (8,5 % × 10 %) et métadonnées distinguant l’icône d’application d’un futur wordmark.
