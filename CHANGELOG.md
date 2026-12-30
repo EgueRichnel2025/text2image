@@ -34,3 +34,10 @@
 - Reject conflicting duplicate root sections instead of selecting an arbitrary variant.
 - Add an offline audit command for saved Kaggle raw and repair responses; no model or GPU is loaded.
 - Preserve mandatory human factual review after structural and semantic checks.
+
+## [Unreleased] - v0.6.1 semantic guardrails
+
+- Detect country and demonym claims in visible plan fields when the source record does not name that country.
+- Detect generated logos in positive actor/object fields even when policy wording lists logos later in a longer no-text rule.
+- Add source-bound, locally validated plan candidates for the two blocked Kaggle v0.5 cases; they remain pending human factual review.
+- Document the v0.6.1 offline semantic review procedure and the finite scope of country/demonym rules.
