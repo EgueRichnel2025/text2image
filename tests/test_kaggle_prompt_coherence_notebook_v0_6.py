@@ -25,6 +25,7 @@ class KagglePromptCoherenceV06NotebookTests(unittest.TestCase):
 
     def test_kernel_is_private_gpu_notebook_with_new_slug(self):
         self.assertEqual(self.metadata["id"], "habiregue/text2image-visual-planner-prompt-v0-4-1")
+        self.assertEqual(self.metadata["title"], "Text2Image Visual Planner Prompt V0-4-1")
         self.assertEqual(self.metadata["is_private"], "true")
         self.assertEqual(self.metadata["enable_gpu"], "true")
         self.assertEqual(self.metadata["machine_shape"], "NvidiaTeslaT4")

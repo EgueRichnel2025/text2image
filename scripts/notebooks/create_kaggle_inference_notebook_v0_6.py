@@ -282,7 +282,7 @@ out_path.write_text(json.dumps(notebook, ensure_ascii=False, indent=2) + "\n", e
 
 metadata = {
     "id": "habiregue/text2image-visual-planner-prompt-v0-4-1",
-    "title": "Text2Image Visual Planner Prompt V0-4-1 Contract Guard",
+    "title": "Text2Image Visual Planner Prompt V0-4-1",
     "code_file": NOTEBOOK_NAME,
     "language": "python",
     "kernel_type": "notebook",
