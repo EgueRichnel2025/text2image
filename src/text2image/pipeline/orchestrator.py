@@ -62,7 +62,8 @@ def plan_opportunity(
     planner: PlannerRuntime,
     *,
     output_dir: str | Path = "outputs/pipeline",
-    max_new_tokens: int = 1200,
+    max_new_tokens: int = 1600,
+    max_repair_attempts: int = 2,
     run_id: str | None = None,
 ) -> PlanningResult:
     """Generate and persist a structured visual plan for one source opportunity.
@@ -73,6 +74,8 @@ def plan_opportunity(
     """
     if max_new_tokens <= 0:
         raise ValueError('max_new_tokens must be positive')
+    if max_repair_attempts < 0 or max_repair_attempts > 2:
+        raise ValueError("max_repair_attempts must be between 0 and 2")
     source = normalize_opportunity(opportunity_record)
     planner_input = build_planner_input(source)
     safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", source["opportunity_id"])
@@ -129,7 +132,55 @@ def plan_opportunity(
     manifest["stages"]["visual_planning"] = "completed"
     manifest["stages"]["structural_validation"] = "running"
 
-    errors = validate_visual_plan(raw_output)
+    # Never mutate the original planner output. If the contract fails, ask the
+    # same runtime for a bounded repair response and validate that response
+    # independently. Raw and repaired attempts are retained for auditability.
+    accepted_output = raw_output
+    errors = validate_visual_plan(accepted_output)
+    recovery_attempts: list[dict[str, Any]] = []
+    repair_method = getattr(planner, "repair_raw", None)
+    if errors and callable(repair_method):
+        for attempt_number in range(1, max_repair_attempts + 1):
+            attempt_record: dict[str, Any] = {
+                "attempt": attempt_number,
+                "input_validation_errors": errors,
+            }
+            try:
+                repaired_output = repair_method(
+                    planner_input,
+                    accepted_output,
+                    errors,
+                    max_new_tokens=max_new_tokens,
+                )
+                if not isinstance(repaired_output, str):
+                    repaired_output = str(repaired_output)
+                _write_text(
+                    artifact_dir / f"planner_output_repair_{attempt_number}.txt",
+                    repaired_output + "\n",
+                )
+                repaired_errors = validate_visual_plan(repaired_output)
+                attempt_record["output_validation_errors"] = repaired_errors
+                attempt_record["output_sha256"] = _sha256_text(repaired_output)
+                if not repaired_errors:
+                    accepted_output = repaired_output
+                    errors = []
+                    attempt_record["accepted"] = True
+                    recovery_attempts.append(attempt_record)
+                    break
+                accepted_output = repaired_output
+                errors = repaired_errors
+            except Exception as exc:
+                attempt_record["repair_exception"] = {
+                    "type": type(exc).__name__,
+                    "message": str(exc),
+                }
+            recovery_attempts.append(attempt_record)
+
+    manifest["structural_recovery"] = {
+        "max_repair_attempts": max_repair_attempts,
+        "attempts": recovery_attempts,
+        "recovered": not errors and bool(recovery_attempts),
+    }
     if errors:
         manifest["status"] = "blocked_invalid_planner_output"
         manifest["stages"]["structural_validation"] = "failed"
@@ -140,13 +191,16 @@ def plan_opportunity(
             artifact_dir,
         )
 
+    if accepted_output != raw_output:
+        _write_text(artifact_dir / "planner_output_accepted.txt", accepted_output + "\n")
+
     # Structural validation has succeeded independently of the semantic gate.
     # Persist this state before semantic validation so a semantic block does not
     # leave the structural stage incorrectly marked as still running.
     manifest["stages"]["structural_validation"] = "passed"
     _write_json(artifact_dir / "manifest.json", manifest)
 
-    visual_plan = json.loads(raw_output)
+    visual_plan = json.loads(accepted_output)
     _write_json(artifact_dir / "visual_plan_candidate.json", visual_plan)
     manifest["stages"]["semantic_validation"] = "running"
     _write_json(artifact_dir / "manifest.json", manifest)
