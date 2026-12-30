@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Ajout du prompt actif `grounded_coherence_v0.6` : état de candidature/bourse explicite, séparation citoyenneté-résidence-pays d'études, interdiction du texte lisible dans les documents et données, et choix de scène ancré dans l'activité centrale.
+- Renforcement du validateur sémantique : extraction sûre de la fiche JSON intégrée dans `model_input`, distinction entre pays hôte et identité du public cible, détection d'un bénéficiaire de bourse non confirmé et détection des documents/données demandés lisibles.
 - Validation de l’icône carrée orange EventLink comme signature officielle des illustrations : actif versionné avec provenance SHA-256, usage par défaut sans `--logo`, format réduit (8,5 % × 10 %) et métadonnées distinguant l’icône d’application d’un futur wordmark.
 - Ajout d’une galerie HTML de cinq références visuelles historiques, avec provenance, limites, SHA-256 et feuille CSV de revue humaine protégée contre l’écrasement.
 - Ajout d’un lanceur post-approbation qui enchaîne génération Z-Image-Turbo, compositing du logo officiel, vérification des empreintes et attente explicite d’une revue humaine.

@@ -10,8 +10,10 @@ from text2image.planner.prompts import (
     SYSTEM_PROMPT_V0_4,
     SYSTEM_PROMPT_V0_4_1,
     SYSTEM_PROMPT_V0_5,
+    SYSTEM_PROMPT_V0_6,
     REPAIR_SYSTEM_PROMPT_V0_4_1,
     REPAIR_SYSTEM_PROMPT_V0_5,
+    REPAIR_SYSTEM_PROMPT_V0_6,
 )
 
 
@@ -26,9 +28,13 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn("un seul objet JSON valide", SYSTEM_PROMPT_V0_2)
 
     def test_active_prompt_restores_exact_json_object_contract(self):
-        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_5)
-        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "grounded_coherence_v0.5")
+        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_6)
+        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "grounded_coherence_v0.6")
         for required_rule in (
+            "ÉTAT DE LA BOURSE OU DE LA SÉLECTION",
+            "IDENTITÉ ET DESTINATION",
+            "TEXTE DANS L'IMAGE",
+            "SCÈNE ANCRÉE DANS L'ACTIVITÉ",
             "FIDÉLITÉ DES FAITS",
             "ACTEURS ET RELATIONS",
             "COMPOSITION UNIQUE",
@@ -37,11 +43,12 @@ class PlannerRuntimeImportTests(unittest.TestCase):
             "CONTRAT JSON",
             "SQUELETTE À RESPECTER",
         ):
-            self.assertIn(required_rule, SYSTEM_PROMPT_V0_5)
-        self.assertIn('"text_policy"', SYSTEM_PROMPT_V0_5)
-        self.assertIn('"logo_policy"', SYSTEM_PROMPT_V0_5)
-        self.assertIn('"factual_policy"', SYSTEM_PROMPT_V0_5)
+            self.assertIn(required_rule, SYSTEM_PROMPT_V0_6)
+        self.assertIn('"text_policy"', SYSTEM_PROMPT_V0_6)
+        self.assertIn('"logo_policy"', SYSTEM_PROMPT_V0_6)
+        self.assertIn('"factual_policy"', SYSTEM_PROMPT_V0_6)
         self.assertIn("réparateur de sortie JSON", REPAIR_SYSTEM_PROMPT_V0_5)
+        self.assertIn("bénéficiaire d'une bourse non encore attribuée", REPAIR_SYSTEM_PROMPT_V0_6)
 
     def test_experimental_prompts_remain_registered_for_traceability(self):
         self.assertIn("grounded_coherence_v0.3", PROMPT_VERSIONS)
@@ -49,6 +56,7 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn("grounded_coherence_v0.4", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.4.1", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.5", PROMPT_VERSIONS)
+        self.assertIn("grounded_coherence_v0.6", PROMPT_VERSIONS)
         self.assertIn("factual_basis est toujours une liste", SYSTEM_PROMPT_V0_3_1)
         self.assertIn("generation_prompt est uniquement en anglais", SYSTEM_PROMPT_V0_3_1)
         self.assertLess(len(SYSTEM_PROMPT_V0_3_1), len(SYSTEM_PROMPT_V0_3))

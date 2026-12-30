@@ -5,6 +5,7 @@ not establish factual accuracy or replace a human review against the source.
 """
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from collections import Counter
@@ -244,17 +245,124 @@ _COUNTRY_IDENTITY_GROUPS = (
     ("ethiopia", "ethiopia", "ethiopian", "ethiopians"),
     ("rwanda", "rwanda", "rwandan", "rwandans"),
     ("uganda", "uganda", "ugandan", "ugandans"),
+    ("mauritius", "mauritius", "maurice", "mauritian", "mauritians", "mauricien", "mauricienne", "mauriciens", "mauriciennes"),
 )
 
 
 def _country_identity_markers(text: str) -> set[str]:
     """Return country identities explicitly named in visible plan text."""
-    normalized = f" {_normalize(text)} "
+    normalized_text = _normalize(text)
+    # Language names are not applicant nationalities when they describe text
+    # or the language used in the image (e.g. "readable in French").
+    normalized_text = re.sub(
+        r"\b(?:in|en)\s+(?:the\s+)?(?:french|francais|francaise)\b",
+        " ",
+        normalized_text,
+    )
+    normalized_text = re.sub(
+        r"\b(?:french|francais|francaise)\s+(?:text|language|caption|label|words|content)\b",
+        " ",
+        normalized_text,
+    )
+    normalized = f" {normalized_text} "
     return {
         group[0]
         for group in _COUNTRY_IDENTITY_GROUPS
         if any(f" {_normalize(term)} " in normalized for term in group[1:])
     }
+
+
+def _coerce_source_record(source: dict[str, Any]) -> dict[str, Any]:
+    """Unwrap structured source JSON embedded in planner model_input text.
+
+    Some evaluation fixtures intentionally expose only the exact user prompt
+    sent to the model. Extracting its FICHE SOURCE object lets the existing
+    source-aware semantic checks use the same evidence without changing the
+    model input or leaking any reviewer reference.
+    """
+    model_input = source.get("model_input")
+    if not isinstance(model_input, str):
+        return source
+    marker = re.search(r"FICHE\s+SOURCE\s*:\s*", model_input, flags=re.IGNORECASE)
+    if marker is None:
+        return source
+    payload = model_input[marker.end():].lstrip()
+    try:
+        record, _ = json.JSONDecoder().raw_decode(payload)
+    except (json.JSONDecodeError, ValueError):
+        return source
+    return record if isinstance(record, dict) else source
+
+
+def _source_applicant_identity_markers(text: str) -> set[str]:
+    """Find country identities attached to applicant/person roles in a source.
+
+    Country names used only for the study destination or host institution do
+    not establish the applicants' nationality or identity.
+    """
+    roles = (
+        "student", "students", "applicant", "applicants", "candidate", "candidates",
+        "participant", "participants", "researcher", "researchers", "scholar", "scholars",
+        "etudiant", "etudiants", "candidat", "candidats", "participante", "participants",
+        "chercheur", "chercheurs", "citoyen", "citoyens", "ressortissant", "ressortissants",
+    )
+    role_regex = "|".join(map(re.escape, roles))
+    markers: set[str] = set()
+    for sentence in re.split(r"[.!?;]", text):
+        normalized = _normalize(sentence)
+        for group in _COUNTRY_IDENTITY_GROUPS:
+            key, *terms = group
+            for term in terms:
+                country = _normalize(term)
+                patterns = (
+                    r"\b(?:" + role_regex + r")\s+" + re.escape(country) + r"\b",
+                    r"\b" + re.escape(country) + r"\s+(?:" + role_regex + r")\b",
+                    r"\b(?:" + role_regex + r")\b(?:\s+\w+){0,6}\s+"
+                    r"(?:from|of|de|du|des|dont le|dont la)?\s*" + re.escape(country) + r"\b",
+                    r"\b(?:citizen|citizens|citoyen|citoyens|national|nationals|ressortissant|ressortissants)"
+                    r"\s+(?:of|from|de|du|des)\s+" + re.escape(country) + r"\b",
+                )
+                if any(re.search(pattern, normalized) for pattern in patterns):
+                    markers.add(key)
+                    break
+    return markers
+
+
+def _plan_applicant_identity_markers(text: str) -> set[str]:
+    """Find country claims attached to a depicted applicant, not to a place.
+
+    A campus in the United Kingdom is a location. A British student is an
+    identity claim. This distinction prevents host-country references from
+    being mistaken for nationality assignments.
+    """
+    roles = (
+        "student", "students", "applicant", "applicants", "candidate", "candidates",
+        "participant", "participants", "researcher", "researchers", "scholar", "scholars",
+        "intern", "interns", "developer", "developers", "founder", "founders",
+        "innovator", "innovators", "person", "people", "citizen", "citizens",
+        "national", "nationals", "etudiant", "etudiants", "candidat", "candidats",
+        "participant", "participants", "chercheur", "chercheurs", "citoyen", "citoyens",
+        "ressortissant", "ressortissants", "stagiaire", "stagiaires",
+    )
+    role_regex = "|".join(map(re.escape, roles))
+    markers: set[str] = set()
+    for group in _COUNTRY_IDENTITY_GROUPS:
+        key, *terms = group
+        for term in terms:
+            country = _normalize(term)
+            patterns = (
+                r"\b(?:" + role_regex + r")\b(?:\s+\w+){0,2}\s+" + re.escape(country) + r"\b",
+                r"\b" + re.escape(country) + r"\s+(?:" + role_regex + r")\b",
+                r"\b(?:citizen|citizens|citoyen|citoyens|national|nationals|ressortissant|ressortissants)"
+                r"\s+(?:of|from|de|du|des)\s+" + re.escape(country) + r"\b",
+                r"\b(?:residence|residency|residant|resident|residents)\s+(?:in|of|from|de|du|des|a|au|aux)\s+"
+                + re.escape(country) + r"\b",
+                r"\b" + re.escape(country) + r"\s+(?:residence|residency)\b",
+            )
+            if any(re.search(pattern, _normalize(text)) for pattern in patterns):
+                markers.add(key)
+                break
+    return markers
 
 
 def _grounding_tokens(text: str) -> set[str]:
@@ -345,14 +453,19 @@ def validate_visual_plan_semantics(
         "visual_brief.color_palette": _as_text(brief.get("color_palette")),
     }
     source_text = ""
+    source_record: dict[str, Any] | None = None
     if source is not None:
+        source_record = _coerce_source_record(source)
         source_text = " ".join(
-            str(source.get(field, "") or "")
+            str(source_record.get(field, "") or "")
             for field in (
                 "title", "description", "organizer", "location", "target_audience",
-                "notes", "category", "application_status", "start_date", "deadline",
+                "audience", "notes", "category", "application_status", "status",
+                "start_date", "deadline",
             )
         )
+        if not source_text:
+            source_text = str(source.get("model_input", "") or "")
 
         # A factual_basis entry with no shared content terms is not demonstrably
         # grounded in the supplied record. This is a conservative alarm, not NLI.
@@ -391,10 +504,23 @@ def validate_visual_plan_semantics(
             "visual_brief.factual_basis": brief_text["visual_brief.factual_basis"],
             "generation_prompt": prompt,
         }
-        source_country_markers = _country_identity_markers(source_text)
+        # Applicant identity must be grounded in the target-audience field,
+        # not merely in the organizer or destination country. A scholarship
+        # hosted in Mauritius does not make its applicants Mauritian.
+        source_audience_text = " ".join(
+            str(source_record.get(field, "") or "")
+            for field in ("target_audience", "audience")
+        ) if source_record is not None else ""
+        if source_audience_text.strip():
+            # Use audience wording only: country names elsewhere in the
+            # description may refer to the host institution or destination.
+            source_identity_text = source_audience_text
+            source_country_markers = _source_applicant_identity_markers(source_identity_text)
+        else:
+            source_country_markers = _country_identity_markers(source_text)
         unsupported_country_fields = [
             field for field, text in positive_identity_fields.items()
-            if _country_identity_markers(text) - source_country_markers
+            if _plan_applicant_identity_markers(text) - source_country_markers
         ]
         if unsupported_country_fields:
             issues.append(_issue(
@@ -414,25 +540,89 @@ def validate_visual_plan_semantics(
         # eligibility claims and must not trigger this rule.
         plan_eligibility_text = " ".join((
             brief_text["visual_brief.main_subject"],
+            brief_text["visual_brief.scene"],
             brief_text["visual_brief.must_include"],
             brief_text["visual_brief.factual_basis"],
         ))
         normalized_plan_eligibility = _normalize(plan_eligibility_text)
-        source_has_nationality = _contains_phrase(source_text, _NATIONALITY_TERMS)
-        source_has_residency = _contains_phrase(source_text, _RESIDENCY_TERMS)
+        source_eligibility_text = " ".join((
+            str(source_record.get("description", "") or ""),
+            str(source_record.get("target_audience", "") or ""),
+            str(source_record.get("audience", "") or ""),
+        )) if source_record is not None else source_text
+        source_has_nationality = _contains_phrase(source_eligibility_text, _NATIONALITY_TERMS)
+        source_has_residency = _contains_phrase(source_eligibility_text, _RESIDENCY_TERMS)
         plan_has_residency = _contains_phrase(normalized_plan_eligibility, _RESIDENCY_TERMS)
-        if source_has_nationality and not source_has_residency and plan_has_residency:
+        plan_has_nationality = _contains_phrase(normalized_plan_eligibility, _NATIONALITY_TERMS)
+        eligibility_concept_changed = (
+            source_has_nationality and not source_has_residency and plan_has_residency
+        ) or (
+            source_has_residency and not source_has_nationality and plan_has_nationality
+        )
+        if eligibility_concept_changed:
             issues.append(_issue(
                 "residency_nationality_mismatch",
                 _SEVERITY_ERROR,
                 (
-                    "The source defines eligibility by nationality/citizenship, but the plan "
-                    "changes it to residence. Keep the source's exact eligibility concept."
+                    "The plan changes the source's eligibility concept between "
+                    "nationality/citizenship and residence. Preserve the exact condition "
+                    "stated by the source; do not substitute one for the other."
                 ),
                 "visual_brief.main_subject",
                 "visual_brief.scene",
                 "visual_brief.must_include",
                 "visual_brief.factual_basis",
+            ))
+
+        # An open application must not be illustrated as though this specific
+        # person has already received the award. Negative instructions in
+        # must_avoid are deliberately excluded from the positive-claim scan.
+        pending_application = (
+            _contains_phrase(source_text, ("candidature", "candidatures", "application", "applications", "apply"))
+            or bool(source_record and source_record.get("deadline"))
+        )
+        award_claim_patterns = (
+            r"\brecevant (?:une|la) bourse\b",
+            r"\bbourse (?:deja )?(?:accordee|attribuee)\b",
+            r"\bbeneficiaire (?:de la|d une) bourse\b",
+            r"\bscholarship recipient\b",
+            r"\bhas received (?:a|the) scholarship\b",
+            r"\bwas awarded (?:a|the) scholarship\b",
+            r"\bawarded (?:a|the) scholarship\b",
+            r"\brecipient of (?:a|the) scholarship\b",
+        )
+        award_claim_fields = {
+            "visual_brief.main_subject": brief_text["visual_brief.main_subject"],
+            "visual_brief.scene": brief_text["visual_brief.scene"],
+            "visual_brief.action": brief_text["visual_brief.action"],
+            "visual_brief.environment": _as_text(brief.get("environment")),
+            "visual_brief.composition": brief_text["visual_brief.composition"],
+            "visual_brief.must_include": brief_text["visual_brief.must_include"],
+            "generation_prompt": prompt,
+        }
+        positive_award_claim_fields = []
+        if pending_application:
+            for field, text in award_claim_fields.items():
+                normalized = _normalize(text)
+                for pattern in award_claim_patterns:
+                    match = re.search(pattern, normalized)
+                    if match is None:
+                        continue
+                    clause = re.split(r"[.!?;]", normalized[:match.start()])[-1]
+                    if re.search(r"\b(not|never|no|without|do not|ne pas|pas encore|sans)\b", clause):
+                        continue
+                    positive_award_claim_fields.append(field)
+                    break
+        if positive_award_claim_fields:
+            issues.append(_issue(
+                "unconfirmed_award_status",
+                _SEVERITY_ERROR,
+                (
+                    "The source describes an application process, but the visual plan "
+                    "depicts the subject as already receiving or holding the scholarship. "
+                    "Show an applicant or a neutral study scene instead."
+                ),
+                *positive_award_claim_fields,
             ))
 
         # Do not invent mentoring/guidance relationships or additional social roles.
@@ -541,17 +731,23 @@ def validate_visual_plan_semantics(
         for phrase in ("no readable text", "no text", "aucun texte lisible", "sans texte lisible")
     )
     positive_text_patterns = (
-        r"\b(readable|legible|visible)\s+(?:[a-z]+\s+){0,2}(text|caption|label|words)\b",
+        r"\b(readable|legible|visible)\s+(?:[a-z]+\s+){0,2}"
+        r"(text|caption|label|words|documents?|data|forms?|interfaces?|screens?|content)\b",
         r"\b(add|include|show|display)\s+(a\s+)?(caption|label|title)\b",
+        r"\b(documents?|data|forms?|interfaces?|screens?)\s+(?:must\s+be\s+)?(readable|legible)\b",
+        r"\b(?:keep|make|ensure|render)\s+(?:the\s+)?(?:text|documents?|data|forms?|interfaces?|screens?)\s+(?:readable|legible)\b",
     )
     requests_readable_text = False
     for pattern in positive_text_patterns:
         for match in re.finditer(pattern, normalized_prompt_for_language):
+            # Consider only nearby wording so an earlier negative instruction
+            # cannot mask a later positive request joined with "and".
             prefix = normalized_prompt_for_language[:match.start()]
-            # Evaluate negation only in the current sentence/clause. This handles
-            # "Do not show X, a logo, or readable text" without masking a later
-            # positive instruction in another sentence.
             clause = re.split(r"[.!?;]", prefix)[-1]
+            if pattern == positive_text_patterns[-1]:
+                # This pattern begins with a positive imperative such as
+                # "keep the text readable"; inspect only its immediate prefix.
+                clause = clause[-28:]
             is_negative = bool(re.search(
                 r"\b(do not|dont|avoid|without|no|exclude|excluding)\b",
                 clause,
