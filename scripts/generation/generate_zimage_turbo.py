@@ -92,14 +92,45 @@ def opportunity_seed(opportunity_id: str) -> int:
     return 20261227 + suffix
 
 
+def _probe_bf16_inference_kernels(torch: Any) -> bool:
+    """Exercise the small CUDA ops Z-Image relies on before trusting BF16 emulation."""
+    import torch.nn.functional as functional
+
+    device = "cuda"
+    dtype = torch.bfloat16
+    # Tiny deterministic tensors keep this preflight cheap and make sure that
+    # allocation alone is not mistaken for usable BF16 matmul/normalization/attention.
+    q = torch.ones((1, 2, 4, 16), device=device, dtype=dtype)
+    k = torch.ones((1, 2, 4, 16), device=device, dtype=dtype)
+    v = torch.ones((1, 2, 4, 16), device=device, dtype=dtype)
+    matrix = torch.ones((16, 16), device=device, dtype=dtype)
+    outputs = (
+        matrix @ matrix,
+        functional.layer_norm(matrix, (16,)),
+        functional.scaled_dot_product_attention(q, k, v),
+    )
+    torch.cuda.synchronize()
+    return all(bool(torch.isfinite(output).all().item()) for output in outputs)
+
+
 def _select_inference_dtype(torch: Any):
-    """Prefer BF16 range for Z-Image; FP16 is numerically unsafe on Turing."""
-    # Z-Image can overflow FP16 on Turing/Volta-class GPUs and silently return
-    # all-black images. PyTorch's default is_bf16_supported() includes its
-    # emulation path on pre-Ampere devices; use that where available. If BF16
-    # tensors are unavailable, prefer a slower FP32 fallback over invalid FP16.
-    if torch.cuda.is_bf16_supported():
+    """Use native/emulated BF16 only after an op-level probe; never use unsafe FP16."""
+    major, _minor = torch.cuda.get_device_capability(0)
+    native_bf16 = major >= 8 and torch.cuda.is_bf16_supported()
+    if native_bf16:
+        print("Precision preflight: native BF16 supported by GPU architecture")
         return torch.bfloat16
+
+    # torch.cuda.is_bf16_supported() defaults to including emulation on Turing.
+    # A storage-only check is insufficient: test matmul, LayerNorm and SDPA before
+    # loading the model. Z-Image FP16 overflows on Turing/Volta and can yield NaNs.
+    try:
+        if torch.cuda.is_bf16_supported() and _probe_bf16_inference_kernels(torch):
+            print("Precision preflight: BF16 runtime kernels passed (emulation permitted)")
+            return torch.bfloat16
+    except Exception as exc:
+        print(f"Precision preflight: BF16 operation probe failed: {type(exc).__name__}: {exc}")
+    print("Precision preflight: using FP32 fallback; FP16 is disabled for Z-Image")
     return torch.float32
 
 
