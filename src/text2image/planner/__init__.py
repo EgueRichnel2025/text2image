@@ -9,6 +9,7 @@ from .prompts import (
     SYSTEM_PROMPT_V0_3_1,
     SYSTEM_PROMPT_V0_5,
     SYSTEM_PROMPT_V0_6,
+    SYSTEM_PROMPT_V0_7,
 )
 from .semantic_validation import validate_visual_plan_semantics
 
@@ -20,6 +21,7 @@ __all__ = [
     "SYSTEM_PROMPT_V0_3_1",
     "SYSTEM_PROMPT_V0_5",
     "SYSTEM_PROMPT_V0_6",
+    "SYSTEM_PROMPT_V0_7",
     "require_valid_visual_plan",
     "validate_visual_plan",
     "validate_visual_plan_semantics",

@@ -11,9 +11,11 @@ from text2image.planner.prompts import (
     SYSTEM_PROMPT_V0_4_1,
     SYSTEM_PROMPT_V0_5,
     SYSTEM_PROMPT_V0_6,
+    SYSTEM_PROMPT_V0_7,
     REPAIR_SYSTEM_PROMPT_V0_4_1,
     REPAIR_SYSTEM_PROMPT_V0_5,
     REPAIR_SYSTEM_PROMPT_V0_6,
+    REPAIR_SYSTEM_PROMPT_V0_7,
 )
 
 
@@ -28,8 +30,8 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn("un seul objet JSON valide", SYSTEM_PROMPT_V0_2)
 
     def test_active_prompt_restores_exact_json_object_contract(self):
-        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_6)
-        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "grounded_coherence_v0.6")
+        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_7)
+        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "grounded_coherence_v0.7")
         for required_rule in (
             "ÉTAT DE LA BOURSE OU DE LA SÉLECTION",
             "IDENTITÉ ET DESTINATION",
@@ -65,6 +67,11 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn("grounded_coherence_v0.4.1", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.5", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.6", PROMPT_VERSIONS)
+        self.assertIn("grounded_coherence_v0.7", PROMPT_VERSIONS)
+        self.assertIn("color_palette : UNE SEULE CHAÎNE JSON NON VIDE", SYSTEM_PROMPT_V0_7)
+        self.assertIn("Jamais un tableau", SYSTEM_PROMPT_V0_7)
+        self.assertIn("color_palette est TOUJOURS une seule chaîne", REPAIR_SYSTEM_PROMPT_V0_7)
+        self.assertIn("generation_prompt doit être entièrement réécrit en anglais", REPAIR_SYSTEM_PROMPT_V0_7)
         self.assertIn("factual_basis est toujours une liste", SYSTEM_PROMPT_V0_3_1)
         self.assertIn("generation_prompt est uniquement en anglais", SYSTEM_PROMPT_V0_3_1)
         self.assertLess(len(SYSTEM_PROMPT_V0_3_1), len(SYSTEM_PROMPT_V0_3))

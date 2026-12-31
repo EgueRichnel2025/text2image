@@ -146,7 +146,7 @@ class PipelineOrchestratorTests(unittest.TestCase):
                 output_dir=tmp,
                 run_id="test-run",
             )
-            self.assertEqual(result.manifest["pipeline_version"], "0.2.0")
+            self.assertEqual(result.manifest["pipeline_version"], "0.3.0")
             self.assertEqual(result.manifest["status"], "ready_for_factual_review")
             self.assertEqual(result.manifest["stages"]["structural_validation"], "passed")
             self.assertEqual(result.manifest["stages"]["semantic_validation"], "passed")
@@ -419,13 +419,97 @@ class PipelineOrchestratorTests(unittest.TestCase):
             self.assertFalse((artifact_dir / "z_image_prompts.json").exists())
             self.assertIn("required_logo_conflicts_with_rendering_policy", {item["code"] for item in semantic["issues"]})
 
+
+    def test_two_pass_semantic_repair_closes_truncated_json_and_normalizes_palette_type(self):
+        invalid_plan = valid_plan()
+        invalid_plan["visual_brief"]["must_include"].append("logo sponsor")
+        invalid_plan["rendering_constraints"]["text_policy"] = "No readable text or logos."
+        invalid_plan["rendering_constraints"]["logo_policy"] = (
+            "The official logo is added afterward by separate compositing."
+        )
+
+        first_repair = json.loads(json.dumps(invalid_plan, ensure_ascii=False))
+        first_repair["visual_brief"]["color_palette"] = ["bleu profond", "ivoire", "bois naturel"]
+        # Simulate the exact Kaggle failure mode: all content is present, but
+        # the final root-object brace is missing.
+        first_repair_raw = json.dumps(first_repair, ensure_ascii=False)[:-1]
+        second_repair = valid_plan()
+        planner = RepairingFakePlanner(
+            json.dumps(invalid_plan, ensure_ascii=False),
+            [first_repair_raw, json.dumps(second_repair, ensure_ascii=False)],
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = plan_opportunity(
+                sample_opportunity(), planner, output_dir=tmp,
+                run_id="two-pass-safe-semantic-repair",
+                max_semantic_repair_attempts=2,
+            )
+            recovery = result.manifest["semantic_recovery"]
+            self.assertEqual(result.manifest["status"], "ready_for_factual_review")
+            self.assertEqual(len(recovery["attempts"]), 2)
+            self.assertFalse(recovery["attempts"][0]["accepted"])
+            self.assertEqual(
+                recovery["attempts"][0]["output_recovery"]["strategy"],
+                "closed_missing_trailing_containers",
+            )
+            self.assertEqual(
+                recovery["attempts"][0]["schema_normalizations"],
+                ["visual_brief.color_palette:list[str]->string_joined_with_comma"],
+            )
+            self.assertTrue(recovery["attempts"][1]["accepted"])
+            self.assertIn(
+                "required_logo_conflicts_with_rendering_policy",
+                "\n".join(planner.repair_calls[1]["validation_errors"]),
+            )
+            self.assertEqual(result.visual_plan, second_repair)
+            self.assertTrue((result.artifact_dir / "planner_output_semantic_repair_1_normalized.json").is_file())
+            self.assertTrue((result.artifact_dir / "planner_output_semantic_repair_2_normalized.json").is_file())
+            self.assertEqual(
+                json.loads((result.artifact_dir / "planner_output_semantically_accepted.txt").read_text()),
+                second_repair,
+            )
+
+    def test_semantic_repair_retries_english_and_readable_text_failures(self):
+        invalid_plan = valid_plan()
+        invalid_plan["generation_prompt"] = (
+            "Illustrer une personne devant une interface lisible, avec du texte visible et un logo. "
+            "Créer une scène détaillée dans un espace de travail neutre et professionnel."
+        )
+        invalid_plan["visual_brief"]["must_include"].append("logo officiel")
+        invalid_plan["rendering_constraints"]["text_policy"] = "No readable text or logos."
+        invalid_plan["rendering_constraints"]["logo_policy"] = (
+            "The official logo is added afterward by separate compositing."
+        )
+        first_repair = json.loads(json.dumps(invalid_plan, ensure_ascii=False))
+        first_repair["generation_prompt"] = (
+            "Créer une illustration avec une interface lisible et un logo, sans texte visible. "
+            "Cette scène présente un adulte dans un environnement de travail professionnel."
+        )
+        planner = RepairingFakePlanner(
+            json.dumps(invalid_plan, ensure_ascii=False),
+            [json.dumps(first_repair, ensure_ascii=False), json.dumps(valid_plan(), ensure_ascii=False)],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            result = plan_opportunity(
+                sample_opportunity(), planner, output_dir=tmp,
+                run_id="two-pass-language-text-repair",
+                max_semantic_repair_attempts=2,
+            )
+            self.assertEqual(result.manifest["status"], "ready_for_factual_review")
+            self.assertEqual(len(result.manifest["semantic_recovery"]["attempts"]), 2)
+            self.assertFalse(result.manifest["semantic_recovery"]["attempts"][0]["accepted"])
+            first_codes = {item["code"] for item in result.manifest["semantic_recovery"]["attempts"][0]["output_semantic_issues"]}
+            self.assertIn("generation_prompt_must_be_english", first_codes)
+            self.assertTrue(result.manifest["semantic_recovery"]["attempts"][1]["accepted"])
+
     def test_semantic_repair_attempt_limit_is_bounded(self):
         planner = FakePlanner(json.dumps(valid_plan(), ensure_ascii=False))
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError, "max_semantic_repair_attempts"):
                 plan_opportunity(
                     sample_opportunity(), planner, output_dir=tmp,
-                    max_semantic_repair_attempts=2,
+                    max_semantic_repair_attempts=3,
                 )
 
     def test_invalid_palette_contract_blocks_factual_review(self):

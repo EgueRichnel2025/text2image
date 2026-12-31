@@ -12,7 +12,10 @@ from typing import Any, Protocol
 
 from text2image.planner.contracts import validate_visual_plan
 from text2image.planner.semantic_validation import validate_visual_plan_semantics
-from text2image.planner.output_recovery import recover_planner_output
+from text2image.planner.output_recovery import (
+    normalize_visual_plan_schema_shapes,
+    recover_planner_candidate,
+)
 
 from .source import build_planner_input, normalize_opportunity
 
@@ -65,22 +68,23 @@ def plan_opportunity(
     output_dir: str | Path = "outputs/pipeline",
     max_new_tokens: int = 1600,
     max_repair_attempts: int = 2,
-    max_semantic_repair_attempts: int = 1,
+    max_semantic_repair_attempts: int = 2,
     run_id: str | None = None,
 ) -> PlanningResult:
     """Generate and persist a structured visual plan for one source opportunity.
 
     Structural and deterministic semantic validation are automated. Structural
-    and semantic failures block prompt export. A semantic failure may receive one
-    separately bounded correction, which must pass both gates again. Remaining
-    warnings are persisted; factual validation remains pending against the source.
+    and semantic failures block prompt export. A semantic failure may receive up
+    to two targeted corrections; every candidate is recovered conservatively,
+    normalized only through explicitly lossless schema rules, and revalidated by
+    both gates. Remaining warnings are persisted; factual review remains pending.
     """
     if max_new_tokens <= 0:
         raise ValueError('max_new_tokens must be positive')
     if max_repair_attempts < 0 or max_repair_attempts > 2:
         raise ValueError("max_repair_attempts must be between 0 and 2")
-    if max_semantic_repair_attempts < 0 or max_semantic_repair_attempts > 1:
-        raise ValueError("max_semantic_repair_attempts must be between 0 and 1")
+    if max_semantic_repair_attempts < 0 or max_semantic_repair_attempts > 2:
+        raise ValueError("max_semantic_repair_attempts must be between 0 and 2")
     source = normalize_opportunity(opportunity_record)
     planner_input = build_planner_input(source)
     safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", source["opportunity_id"])
@@ -96,7 +100,7 @@ def plan_opportunity(
     _write_text(artifact_dir / "planner_input.txt", planner_input + "\n")
 
     manifest: dict[str, Any] = {
-        "pipeline_version": "0.2.0",
+        "pipeline_version": "0.3.0",
         "opportunity_id": source["opportunity_id"],
         "run_id": run_id,
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -141,9 +145,12 @@ def plan_opportunity(
     # same runtime for a bounded repair response and validate that response
     # independently. Raw and repaired attempts are retained for auditability.
     accepted_output = raw_output
-    deterministic_recovery = recover_planner_output(raw_output)
+    deterministic_recovery = recover_planner_candidate(raw_output)
+    initial_normalizations: list[str] = []
     if deterministic_recovery is not None:
-        accepted_output = deterministic_recovery.json_text
+        normalized = normalize_visual_plan_schema_shapes(deterministic_recovery.json_text)
+        accepted_output = normalized.json_text
+        initial_normalizations = list(normalized.normalizations)
         manifest["output_recovery"] = {
             "status": "recovered",
             "strategy": deterministic_recovery.strategy,
@@ -151,6 +158,8 @@ def plan_opportunity(
             "selected_positions": list(deterministic_recovery.selected_positions),
             "model_called": False,
         }
+        if initial_normalizations:
+            manifest["output_recovery"]["schema_normalizations"] = initial_normalizations
         _write_text(artifact_dir / "planner_output_normalized.json", accepted_output + "\n")
     else:
         manifest["output_recovery"] = {
@@ -174,7 +183,7 @@ def plan_opportunity(
                     planner_input,
                     accepted_output,
                     errors,
-                    max_new_tokens=max_new_tokens,
+                    max_new_tokens=max(max_new_tokens, 2200),
                 )
                 if not isinstance(repaired_output, str):
                     repaired_output = str(repaired_output)
@@ -182,16 +191,40 @@ def plan_opportunity(
                     artifact_dir / f"planner_output_repair_{attempt_number}.txt",
                     repaired_output + "\n",
                 )
-                repaired_errors = validate_visual_plan(repaired_output)
+                repaired_recovery = recover_planner_candidate(repaired_output)
+                if repaired_recovery is not None:
+                    normalized_repair = normalize_visual_plan_schema_shapes(repaired_recovery.json_text)
+                    repaired_candidate_output = normalized_repair.json_text
+                    attempt_record["output_recovery"] = {
+                        "status": "recovered",
+                        "strategy": repaired_recovery.strategy,
+                        "candidate_count": repaired_recovery.candidate_count,
+                        "selected_positions": list(repaired_recovery.selected_positions),
+                    }
+                    if normalized_repair.normalizations:
+                        attempt_record["schema_normalizations"] = list(normalized_repair.normalizations)
+                    _write_text(
+                        artifact_dir / f"planner_output_repair_{attempt_number}_normalized.json",
+                        repaired_candidate_output + "\n",
+                    )
+                else:
+                    repaired_candidate_output = repaired_output
+                    attempt_record["output_recovery"] = {
+                        "status": "not_recoverable_without_changing_content",
+                        "strategy": None,
+                        "candidate_count": 0,
+                        "selected_positions": [],
+                    }
+                repaired_errors = validate_visual_plan(repaired_candidate_output)
                 attempt_record["output_validation_errors"] = repaired_errors
                 attempt_record["output_sha256"] = _sha256_text(repaired_output)
                 if not repaired_errors:
-                    accepted_output = repaired_output
+                    accepted_output = repaired_candidate_output
                     errors = []
                     attempt_record["accepted"] = True
                     recovery_attempts.append(attempt_record)
                     break
-                accepted_output = repaired_output
+                accepted_output = repaired_candidate_output
                 errors = repaired_errors
             except Exception as exc:
                 attempt_record["repair_exception"] = {
@@ -235,15 +268,20 @@ def plan_opportunity(
     semantic_repair_method = getattr(planner, "repair_raw", None)
     semantic_candidate_output = accepted_output
 
-    # A semantic correction is a separate bounded stage from JSON recovery.
-    # Every candidate must first pass the full structural contract, then the
-    # complete semantic gate. No invalid candidate is exported as a prompt.
+    # Semantic correction is separate from structural recovery. It may run up
+    # to two focused passes. Each response is conservatively recovered, then
+    # receives only the explicitly safe palette-shape normalization, before
+    # the full structural and semantic gates are rerun.
     if semantic_errors and callable(semantic_repair_method):
+        pending_structural_errors: list[str] = []
         for attempt_number in range(1, max_semantic_repair_attempts + 1):
             error_lines = [
                 f"{issue['code']}: {issue['message']} (fields: {', '.join(issue['fields'])})"
                 for issue in semantic_errors
             ]
+            error_lines.extend(
+                f"STRUCTURAL CONTRACT: {error}" for error in pending_structural_errors
+            )
             attempt_record: dict[str, Any] = {
                 "attempt": attempt_number,
                 "input_semantic_errors": error_lines,
@@ -253,7 +291,7 @@ def plan_opportunity(
                     planner_input,
                     semantic_candidate_output,
                     error_lines,
-                    max_new_tokens=max_new_tokens,
+                    max_new_tokens=max(max_new_tokens, 2200),
                 )
                 if not isinstance(repaired_output, str):
                     repaired_output = str(repaired_output)
@@ -261,19 +299,18 @@ def plan_opportunity(
                 _write_text(repair_path, repaired_output + "\n")
                 attempt_record["output_sha256"] = _sha256_text(repaired_output)
 
-                # Apply the same conservative JSON recovery to semantic-repair
-                # responses as to the initial model output. This only extracts
-                # a complete contract-valid object; it never fills missing data
-                # or weakens the semantic gate.
-                repaired_recovery = recover_planner_output(repaired_output)
+                repaired_recovery = recover_planner_candidate(repaired_output)
                 if repaired_recovery is not None:
-                    repaired_candidate_output = repaired_recovery.json_text
+                    normalized = normalize_visual_plan_schema_shapes(repaired_recovery.json_text)
+                    repaired_candidate_output = normalized.json_text
                     attempt_record["output_recovery"] = {
                         "status": "recovered",
                         "strategy": repaired_recovery.strategy,
                         "candidate_count": repaired_recovery.candidate_count,
                         "selected_positions": list(repaired_recovery.selected_positions),
                     }
+                    if normalized.normalizations:
+                        attempt_record["schema_normalizations"] = list(normalized.normalizations)
                     _write_text(
                         artifact_dir / f"planner_output_semantic_repair_{attempt_number}_normalized.json",
                         repaired_candidate_output + "\n",
@@ -287,12 +324,18 @@ def plan_opportunity(
                         "selected_positions": [],
                     }
 
+                # Feed the latest candidate into the next pass even when it is
+                # still structurally invalid, together with exact type errors.
+                semantic_candidate_output = repaired_candidate_output
                 structural_errors = validate_visual_plan(repaired_candidate_output)
                 attempt_record["structural_validation_errors"] = structural_errors
                 if structural_errors:
+                    attempt_record["accepted"] = False
+                    pending_structural_errors = structural_errors
                     semantic_repair_attempts.append(attempt_record)
                     continue
 
+                pending_structural_errors = []
                 repaired_plan = json.loads(repaired_candidate_output)
                 repaired_plan_path = artifact_dir / f"visual_plan_candidate_semantic_repair_{attempt_number}.json"
                 _write_json(repaired_plan_path, repaired_plan)
@@ -309,7 +352,9 @@ def plan_opportunity(
                 semantic_issues = repaired_issues
                 semantic_errors = repaired_errors
                 if not semantic_errors:
-                    accepted_output = repaired_output
+                    # Accept the normalized, validated candidate—not the raw
+                    # model text that may contain wrappers or a coerced palette.
+                    accepted_output = repaired_candidate_output
                     _write_text(
                         artifact_dir / "planner_output_semantically_accepted.txt",
                         accepted_output + "\n",
@@ -320,6 +365,7 @@ def plan_opportunity(
                     "type": type(exc).__name__,
                     "message": str(exc),
                 }
+                attempt_record["accepted"] = False
                 semantic_repair_attempts.append(attempt_record)
 
     semantic_warnings = [issue for issue in semantic_issues if issue["severity"] == "warning"]
@@ -330,6 +376,7 @@ def plan_opportunity(
         "max_attempts": max_semantic_repair_attempts,
         "attempts": semantic_repair_attempts,
         "recovered": bool(semantic_repair_attempts) and not semantic_errors,
+        "final_structural_validation_errors": pending_structural_errors if semantic_repair_attempts else [],
     }
     _write_json(
         artifact_dir / "semantic_validation.json",

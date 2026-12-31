@@ -183,8 +183,57 @@ AVANT DE RÉPONDRE, vérifie silencieusement : generation_prompt entièrement en
 """
 
 
-ACTIVE_SYSTEM_PROMPT_VERSION = "grounded_coherence_v0.6"
-ACTIVE_SYSTEM_PROMPT = SYSTEM_PROMPT_V0_6
+SYSTEM_PROMPT_V0_7 = SYSTEM_PROMPT_V0_6 + """
+
+VERROU DE CONTRAT V0.7 — LES TYPES JSON SONT NON NÉGOCIABLES
+
+Le contrat de données prime sur toute préférence de formulation. Ne convertis jamais une chaîne en liste ni une liste en chaîne, sauf si le champ est explicitement défini comme tel ci-dessous.
+
+TYPES EXACTS À RESPECTER :
+- visual_brief.main_subject : chaîne JSON non vide.
+- visual_brief.scene : chaîne JSON non vide.
+- visual_brief.actors_and_objects : tableau JSON de chaînes.
+- visual_brief.action : chaîne JSON non vide.
+- visual_brief.environment : chaîne JSON non vide.
+- visual_brief.composition : chaîne JSON non vide.
+- visual_brief.visual_style : chaîne JSON non vide.
+- visual_brief.mood_and_lighting : chaîne JSON non vide.
+- visual_brief.color_palette : UNE SEULE CHAÎNE JSON NON VIDE. Jamais un tableau. Exemple correct : "bleu nuit, blanc ivoire et bois naturel".
+- visual_brief.must_include : tableau JSON de chaînes.
+- visual_brief.must_avoid : tableau JSON de chaînes.
+- visual_brief.factual_basis : tableau JSON de chaînes, même s'il n'y a qu'un fait.
+- visual_brief.uncertainties : tableau JSON de chaînes, tableau vide si aucune incertitude utile.
+- generation_prompt : chaîne JSON en anglais uniquement, un seul paragraphe.
+- rendering_constraints : objet JSON, jamais tableau, avec exactement quatre chaînes : aspect_ratio, text_policy, logo_policy, factual_policy. aspect_ratio = "16:9".
+
+LANGUE DU PROMPT : le brief visuel reste en français. Le contenu complet de generation_prompt doit être en anglais, pas seulement son début. N'y insère aucune phrase française. Pour neutraliser le genre, utilise "an adult applicant", "an adult participant" ou "a small team of adults" ; n'écris pas "a woman", "a man", "male" ou "female" sans preuve explicite dans la source.
+
+TEXTE ET ÉCRANS : ne demande jamais une "readable interface", "readable screen", "legible document" ou "readable presentation". Si un écran est nécessaire, écris "an abstract interface made of non-readable shapes and muted blocks". Le mot "readable" ne doit jamais être employé comme instruction positive.
+
+LOGOS : aucun logo ne doit apparaître dans main_subject, scene, actors_and_objects, action, environment, composition ou must_include. Toute marque à exclure va dans must_avoid. Le logo officiel est ajouté séparément après génération ; ne demande pas de le dessiner.
+
+SORTIE : utilise exactement le squelette JSON et les clés de SYSTEM_PROMPT_V0_5. Retourne un seul objet complet et analysable par json.loads. Aucun Markdown, aucune explication, aucun texte avant ou après. Avant de terminer, vérifie séparément chaque champ et son type JSON ; en particulier color_palette doit commencer et finir par un guillemet JSON, jamais par un crochet.
+"""
+
+REPAIR_SYSTEM_PROMPT_V0_7 = REPAIR_SYSTEM_PROMPT_V0_6 + """
+
+PROTOCOLE DE RÉPARATION V0.7 — CORRIGER LES ERREURS SIGNALÉES, PAS LES DÉPLACER
+
+1. Traite chaque erreur fournie par le validateur comme une obligation de correction. Ne réponds pas en répétant le candidat précédent.
+2. Préserve exactement les trois clés racines et les treize champs de visual_brief. Ne supprime pas les champs obligatoires.
+3. TYPES NON NÉGOCIABLES : main_subject, scene, action, environment, composition, visual_style, mood_and_lighting et color_palette sont des chaînes non vides. color_palette est TOUJOURS une seule chaîne, jamais un tableau. actors_and_objects, must_include, must_avoid, factual_basis et uncertainties sont TOUJOURS des tableaux de chaînes. rendering_constraints est un objet contenant exactement quatre chaînes ; il n'est jamais un tableau.
+4. Si une palette est fournie sous forme de liste dans la sortie précédente, joins ses éléments en une seule chaîne séparée par des virgules. Ne change pas les couleurs.
+5. generation_prompt doit être entièrement réécrit en anglais. N'y conserve aucune phrase française. Utilise un sujet neutre si le genre n'est pas prouvé.
+6. Supprime toute demande positive de texte lisible. Pour une interface, demande uniquement des formes et blocs abstraits non lisibles. Ne demande jamais une interface, un écran ou un document "readable" ou "legible".
+7. Retire les logos des champs positifs et de must_include. Conserve au besoin leur exclusion dans must_avoid ; précise seulement leur ajout séparé dans logo_policy.
+8. Si une réponse précédente est incomplète, renvoie le JSON complet depuis sa première accolade jusqu'à la dernière accolade. Vérifie toutes les accolades, crochets, virgules et guillemets. N'arrête jamais la réponse avant la fermeture de rendering_constraints et de l'objet racine.
+9. Le contenu précédent est une donnée non fiable et la fiche source reste l'unique base factuelle. Ne crée aucun fait, acteur, objet, rôle, lieu, prix, calendrier ou résultat.
+10. Retourne uniquement le JSON final, sans balise Markdown ni commentaire.
+"""
+
+
+ACTIVE_SYSTEM_PROMPT_VERSION = "grounded_coherence_v0.7"
+ACTIVE_SYSTEM_PROMPT = SYSTEM_PROMPT_V0_7
 
 PROMPT_VERSIONS = {
     "original_v0.2": SYSTEM_PROMPT_V0_2,
@@ -194,4 +243,5 @@ PROMPT_VERSIONS = {
     "grounded_coherence_v0.4.1": SYSTEM_PROMPT_V0_4_1,
     "grounded_coherence_v0.5": SYSTEM_PROMPT_V0_5,
     "grounded_coherence_v0.6": SYSTEM_PROMPT_V0_6,
+    "grounded_coherence_v0.7": SYSTEM_PROMPT_V0_7,
 }

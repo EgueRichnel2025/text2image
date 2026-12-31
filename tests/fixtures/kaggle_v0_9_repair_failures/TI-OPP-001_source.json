@@ -1,0 +1,18 @@
+{
+  "opportunity_id": "TI-OPP-001",
+  "source": "EventLink",
+  "source_reference": "https://bourses.enseignementsuperieur.gouv.bj/banque-islamique-de-developpement-bid-appel-a-candidatures-pour-les-bourses-detudes-2027-2028/",
+  "title": "Bourses d’études de la Banque islamique de développement 2027–2028",
+  "description": "La Banque islamique de développement ouvre ses programmes de bourses pour l’année académique 2027–2028 aux ressortissants de ses pays membres, dont le Bénin. Les programmes annoncés couvrent les études de licence et la formation technique et professionnelle, le master ès sciences, ainsi que les études doctorales et recherches postdoctorales en hautes technologies. La candidature se fait en ligne sur le portail officiel de la BID.",
+  "category": "Bourse",
+  "organizer": "Banque islamique de développement (BID)",
+  "location": "Candidats des pays membres, dont le Bénin ; études selon programme",
+  "start_date": null,
+  "deadline": "2027-01-08",
+  "target_audience": "Ressortissants des pays membres de la BID ; candidats à la licence, formation technique et professionnelle, master, doctorat ou recherche postdoctorale selon les critères de chaque programme.",
+  "language": "fr",
+  "split": "pilot",
+  "collection_date": "2026-12-27",
+  "notes": "Appel officiellement relayé par les ministères béninois. Vérifier les conditions détaillées par programme sur https://www.isdb.org/scholarships. Ne pas présenter cette bourse comme une prise en charge identique pour tous les niveaux.",
+  "application_status": "open"
+}

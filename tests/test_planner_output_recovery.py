@@ -1,7 +1,11 @@
 import json
 import unittest
 
-from text2image.planner.output_recovery import recover_planner_output
+from text2image.planner.output_recovery import (
+    normalize_visual_plan_schema_shapes,
+    recover_planner_candidate,
+    recover_planner_output,
+)
 from text2image.planner.contracts import validate_visual_plan
 
 
@@ -83,6 +87,50 @@ class PlannerOutputRecoveryTests(unittest.TestCase):
         plan = valid_plan()
         plan["unverified_extra"] = "do not silently remove me"
         self.assertIsNone(recover_planner_output(json.dumps(plan, ensure_ascii=False)))
+
+
+    def test_recovers_truncated_json_by_appending_only_missing_final_brace(self):
+        raw = json.dumps(valid_plan(), ensure_ascii=False)[:-1]
+        recovered = recover_planner_candidate(raw)
+        self.assertIsNotNone(recovered)
+        self.assertEqual(recovered.strategy, "closed_missing_trailing_containers")
+        self.assertEqual(validate_visual_plan(recovered.json_text), [])
+        self.assertEqual(json.loads(recovered.json_text), valid_plan())
+
+    def test_refuses_to_complete_unterminated_strings_or_missing_values(self):
+        valid = json.dumps(valid_plan(), ensure_ascii=False)
+        unterminated_string = valid[:-3] + '"unfinished'
+        malformed_plan = valid_plan()
+        malformed_plan["visual_brief"]["color_palette"] = None
+        missing_value = json.dumps(malformed_plan, ensure_ascii=False).replace(
+            '"color_palette": null', '"color_palette":'
+        )[:-1]
+        self.assertIsNone(recover_planner_candidate(unterminated_string))
+        self.assertIsNone(recover_planner_candidate(missing_value))
+
+    def test_extracts_complete_object_with_wrong_palette_shape_for_safe_normalization(self):
+        plan = valid_plan()
+        plan["visual_brief"]["color_palette"] = ["bleu nuit", "blanc ivoire", "bois naturel"]
+        recovered = recover_planner_candidate(json.dumps(plan, ensure_ascii=False))
+        self.assertIsNotNone(recovered)
+        self.assertEqual(recovered.strategy, "extracted_complete_contract_object")
+        normalized = normalize_visual_plan_schema_shapes(recovered.json_text)
+        parsed = json.loads(normalized.json_text)
+        self.assertEqual(parsed["visual_brief"]["color_palette"], "bleu nuit, blanc ivoire, bois naturel")
+        self.assertEqual(
+            normalized.normalizations,
+            ("visual_brief.color_palette:list[str]->string_joined_with_comma",),
+        )
+        self.assertEqual(validate_visual_plan(normalized.json_text), [])
+
+    def test_does_not_normalize_palette_list_containing_non_strings(self):
+        plan = valid_plan()
+        plan["visual_brief"]["color_palette"] = ["bleu nuit", {"unknown": "value"}]
+        recovered = recover_planner_candidate(json.dumps(plan, ensure_ascii=False))
+        self.assertIsNotNone(recovered)
+        normalized = normalize_visual_plan_schema_shapes(recovered.json_text)
+        self.assertEqual(normalized.normalizations, ())
+        self.assertTrue(validate_visual_plan(normalized.json_text))
 
 
 if __name__ == "__main__":
