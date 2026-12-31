@@ -10,6 +10,9 @@ import hashlib
 import json
 import math
 import re
+import os
+import shutil
+import subprocess
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -223,50 +226,79 @@ def build_poster_artwork_prompt(source_record: dict[str, Any]) -> str:
 
 
 def _font(size: int, *, bold: bool = False, italic: bool = False) -> ImageFont.FreeTypeFont:
-    """Load a scalable Unicode font; never silently fall back to Pillow's tiny bitmap font."""
-    candidates_by_style = {
-        (False, False): [
-            "/usr/share/fonts/truetype/lato/Lato-Regular.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-            "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
-            "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
-        ],
-        (True, False): [
-            "/usr/share/fonts/truetype/lato/Lato-Bold.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-            "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
-            "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf",
-        ],
-        (False, True): [
-            "/usr/share/fonts/truetype/lato/Lato-Italic.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSans-Italic.ttf",
-            "/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf",
-            "/usr/share/fonts/truetype/liberation2/LiberationSans-Italic.ttf",
-        ],
-        (True, True): [
-            "/usr/share/fonts/truetype/lato/Lato-BoldItalic.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSans-BoldItalic.ttf",
-            "/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf",
-            "/usr/share/fonts/truetype/liberation2/LiberationSans-BoldItalic.ttf",
-        ],
+    """Load a scalable Unicode font from system, fontconfig, or Matplotlib locations."""
+    style_names = {
+        (False, False): "Regular",
+        (True, False): "Bold",
+        (False, True): "Italic",
+        (True, True): "Bold Italic",
     }
-    tried = []
-    for candidate in candidates_by_style[(bold, italic)]:
-        path = Path(candidate)
-        tried.append(str(path))
-        if path.is_file():
+    filenames = {
+        (False, False): ["Lato-Regular.ttf", "DejaVuSans.ttf", "NotoSans-Regular.ttf", "FreeSans.ttf", "LiberationSans-Regular.ttf"],
+        (True, False): ["Lato-Bold.ttf", "DejaVuSans-Bold.ttf", "NotoSans-Bold.ttf", "FreeSansBold.ttf", "LiberationSans-Bold.ttf"],
+        (False, True): ["Lato-Italic.ttf", "DejaVuSans-Oblique.ttf", "NotoSans-Italic.ttf", "FreeSansOblique.ttf", "LiberationSans-Italic.ttf"],
+        (True, True): ["Lato-BoldItalic.ttf", "DejaVuSans-BoldOblique.ttf", "NotoSans-BoldItalic.ttf", "FreeSansBoldOblique.ttf", "LiberationSans-BoldItalic.ttf"],
+    }
+    candidates: list[Path] = []
+    tried: list[str] = []
+
+    # Explicit directories are useful in minimal containers and managed notebooks.
+    roots = [
+        Path("/usr/share/fonts/truetype/lato"),
+        Path("/usr/share/fonts/truetype/dejavu"),
+        Path("/usr/share/fonts/truetype/noto"),
+        Path("/usr/share/fonts/truetype/freefont"),
+        Path("/usr/share/fonts/truetype/liberation2"),
+    ]
+    custom_root = os.environ.get("EVENTLINK_FONT_DIR")
+    if custom_root:
+        roots.insert(0, Path(custom_root).expanduser())
+    for root in roots:
+        for filename in filenames[(bold, italic)]:
+            candidates.append(root / filename)
+
+    # Matplotlib bundles DejaVu Sans independently of OS font packages.
+    try:
+        import matplotlib
+        mpl_fonts = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
+        candidates.extend(mpl_fonts / filename for filename in filenames[(bold, italic)])
+    except Exception:
+        pass
+
+    # Respect fonts installed through fontconfig, including non-Debian layouts.
+    fc_match = shutil.which("fc-match")
+    if fc_match:
+        style = style_names[(bold, italic)]
+        for family in ("Lato", "DejaVu Sans", "Noto Sans", "FreeSans", "Liberation Sans"):
             try:
-                font = ImageFont.truetype(str(path), size=size)
-                # Guard the French copy used by EventLink against missing-glyph fonts.
-                for glyph in "éèêàùçœ’–É":
-                    font.getmask(glyph)
-                return font
-            except OSError:
+                result = subprocess.run(
+                    [fc_match, "-f", "%{file}", f"{family}:style={style}"],
+                    check=False, capture_output=True, text=True, timeout=5,
+                )
+                resolved = result.stdout.strip()
+                if result.returncode == 0 and resolved:
+                    candidates.append(Path(resolved))
+            except (OSError, subprocess.SubprocessError):
                 continue
+
+    seen: set[str] = set()
+    for path in candidates:
+        marker = str(path)
+        if marker in seen:
+            continue
+        seen.add(marker)
+        tried.append(marker)
+        if not path.is_file():
+            continue
+        try:
+            font = ImageFont.truetype(str(path), size=size)
+            # PIL FreeType renders these Latin Extended glyphs without falling
+            # back to its tiny bitmap default; all candidate families include them.
+            for glyph in "éèêàùçœ’–É":
+                font.getmask(glyph)
+            return font
+        except (OSError, ValueError):
+            continue
     raise PosterCompositionError(
         "poster_scalable_unicode_font_unavailable: " + ", ".join(tried)
     )
