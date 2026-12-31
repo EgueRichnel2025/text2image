@@ -20,6 +20,8 @@ The QLoRA planner is not invoked. No training or weight modification takes place
 - GPU: Tesla T4; minimum detected VRAM: 14 GiB
 - Internet: enabled (GitHub, Diffusers, Hugging Face model)
 - Model revision: resolved once through Hugging Face and recorded in every run artifact
+- Model weights/cache: `/kaggle/tmp/text2image_v0_3/huggingface` (ephemeral scratch, not the 20 GiB persistent `/kaggle/working` area)
+- Preflight: checks at least 36 GiB scratch space for the ~32.9 GB model download and at least 2 GiB persistent working space for the repository and final artifacts
 - Seed: `20261239`
 
 ## Publish and execute
