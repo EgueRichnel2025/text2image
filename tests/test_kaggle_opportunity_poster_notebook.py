@@ -37,7 +37,7 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn(MODULE.EXPECTED_COMMIT, code)
         self.assertEqual(
             MODULE.EXPECTED_COMMIT,
-            "00f7f2efa8945f0ce0f6f23e251758fa00a0b3c1",
+            "078ce117cdead6ff9f55d49fef279b8bc0b3fc4f",
         )
 
     def test_notebook_uses_t4_safe_offload_and_allocator_configuration(self):
@@ -68,6 +68,8 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn('run_record = {', code)
         self.assertIn('source_record_sha256 = preview_metadata.get("source_record_sha256")', code)
         self.assertLess(code.index('PYTORCH_CUDA_ALLOC_CONF'), code.index('import torch'))
+        self.assertIn('scripts/environment/ensure_poster_fonts.py', code)
+        self.assertLess(code.index('ensure_poster_fonts.py'), code.index('MODEL_REVISION = model_info'))
 
     def test_kernel_metadata_is_private_t4_gpu_with_internet(self):
         metadata = json.loads(

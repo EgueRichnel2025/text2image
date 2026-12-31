@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 NOTEBOOK_DIR = ROOT / "notebooks/kaggle/generation/v0_3_0"
 NOTEBOOK_NAME = "Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb"
-EXPECTED_COMMIT = "00f7f2efa8945f0ce0f6f23e251758fa00a0b3c1"
+EXPECTED_COMMIT = "078ce117cdead6ff9f55d49fef279b8bc0b3fc4f"
 
 
 def markdown(source: str) -> dict:
@@ -135,6 +135,17 @@ repo_commit = subprocess.check_output(
 if repo_commit != EXPECTED_COMMIT:
     raise RuntimeError(f"Commit dépôt inattendu : {{repo_commit}}")
 print("Text2Image repository commit:", repo_commit)
+
+# Kaggle images may contain no system fonts. Validate/install all four scalable
+# Unicode styles before model downloads or any poster composition is attempted.
+font_preflight = subprocess.run(
+    [sys.executable, str(REPO_DIR / "scripts/environment/ensure_poster_fonts.py")],
+    cwd=REPO_DIR,
+    check=True,
+    capture_output=True,
+    text=True,
+)
+print(font_preflight.stdout)
 sys.path.insert(0, str(REPO_DIR / "src"))
 """
         ),

@@ -4,7 +4,7 @@
 
 Run one complete `TI-OPP-009` poster-preview pipeline on a Kaggle Tesla T4:
 
-1. Clone Text2Image at the exact inference-fix commit `00f7f2efa8945f0ce0f6f23e251758fa00a0b3c1` (based on the merged poster compositor and Kaggle scratch-cache fix).
+1. Clone Text2Image at the exact inference-fix commit `078ce117cdead6ff9f55d49fef279b8bc0b3fc4f` (based on the merged poster compositor and Kaggle scratch-cache fix).
 2. Load the pilot source record and compose a layout-only preview to bind the source, artwork prompt and official application icon.
 3. Generate one text-free 1024×576 background with `Tongyi-MAI/Z-Image-Turbo`.
 4. Validate the generated-artwork sidecar and compose the final 1600×900 poster with exact source copy and the verified EventLink application-icon signature.
@@ -21,7 +21,7 @@ The QLoRA planner is not invoked. No training or weight modification takes place
 - Precision on T4: BF16 only after a real CUDA probe (matmul, LayerNorm and scaled-dot-product attention) returns finite values; FP32 fallback when the BF16 kernel probe fails. FP16 is disabled for this baseline because Z-Image can overflow and produce all-black outputs on Turing/Volta devices.
 - Inference memory strategy: sequential, layer-level CPU offload; slower than model-level offload but avoids keeping the full transformer on the 14.56 GiB GPU
 - Output sanity gate: reject a generated PNG with near-zero channel range/variance before writing the image sidecar; compositor independently rejects degenerate or black source artwork
-- Typography: use scalable Unicode-capable Lato/DejaVu/Noto/FreeSans/Liberation fonts; never fall back to Pillow's tiny bitmap font, and fail closed if no suitable font is installed
+- Typography: run `scripts/environment/ensure_poster_fonts.py` before model download; detect system/fontconfig/Matplotlib fonts, otherwise install `fonts-lato` and `fonts-dejavu-core`, then verify regular, bold, italic and bold-italic variants. Never fall back to Pillow's tiny bitmap font.
 - Internet: enabled (GitHub, Diffusers, Hugging Face model)
 - Model revision: resolved once through Hugging Face and recorded in every run artifact
 - Model weights/cache: `/kaggle/tmp/text2image_v0_3/huggingface` (ephemeral scratch, not the 20 GiB persistent `/kaggle/working` area)
@@ -33,7 +33,7 @@ The QLoRA planner is not invoked. No training or weight modification takes place
 
 The earlier T4 run in the downloaded ZIP produced a fully black 1024×576 PNG (all three channel extrema were `(0, 0)`, standard deviation `0.0`). This was traced to our FP16 choice: the official Z-Image issue tracker documents FP16 overflow/NaN latents on Turing/Volta GPUs. The corrected runner therefore uses BF16 when PyTorch reports it available, otherwise FP32; it never silently chooses FP16.
 
-A generated image must pass a non-degenerate RGB range/variance check before its sidecar is written. The poster compositor repeats the check, so black or flat external artwork cannot enter the final poster. The compositor also requires a scalable Unicode font and records its typography gate; Pillow's bitmap fallback is prohibited.
+A generated image must pass a non-degenerate RGB range/variance check before its sidecar is written. The poster compositor repeats the check, so black or flat external artwork cannot enter the final poster. The notebook now runs a font preflight before model download and before the layout preview. It searches system, fontconfig and Matplotlib font directories; if no complete family is available, it installs Lato and DejaVu Sans from the OS package repositories and rechecks all four styles. The compositor records the actual font file and prohibits Pillow's bitmap fallback.
 
 
 ## Publish and execute
