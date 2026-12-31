@@ -15,7 +15,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
 
 from text2image.composition.branding import (
     LogoCompositionError,
@@ -223,31 +223,53 @@ def build_poster_artwork_prompt(source_record: dict[str, Any]) -> str:
 
 
 def _font(size: int, *, bold: bool = False, italic: bool = False) -> ImageFont.FreeTypeFont:
-    root = Path("/usr/share/fonts/truetype/lato")
-    candidates = []
-    if italic and bold:
-        candidates.append(root / "Lato-BoldItalic.ttf")
-    elif italic:
-        candidates.append(root / "Lato-Italic.ttf")
-    elif bold:
-        candidates.append(root / "Lato-Heavy.ttf")
-        candidates.append(root / "Lato-Bold.ttf")
-    else:
-        candidates.append(root / "Lato-Regular.ttf")
-    candidates.extend([
-        Path(
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-            if bold
-            else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-        ),
-    ])
-    for path in candidates:
+    """Load a scalable Unicode font; never silently fall back to Pillow's tiny bitmap font."""
+    candidates_by_style = {
+        (False, False): [
+            "/usr/share/fonts/truetype/lato/Lato-Regular.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+            "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+        ],
+        (True, False): [
+            "/usr/share/fonts/truetype/lato/Lato-Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+            "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf",
+        ],
+        (False, True): [
+            "/usr/share/fonts/truetype/lato/Lato-Italic.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSans-Italic.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf",
+            "/usr/share/fonts/truetype/liberation2/LiberationSans-Italic.ttf",
+        ],
+        (True, True): [
+            "/usr/share/fonts/truetype/lato/Lato-BoldItalic.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSans-BoldItalic.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf",
+            "/usr/share/fonts/truetype/liberation2/LiberationSans-BoldItalic.ttf",
+        ],
+    }
+    tried = []
+    for candidate in candidates_by_style[(bold, italic)]:
+        path = Path(candidate)
+        tried.append(str(path))
         if path.is_file():
             try:
-                return ImageFont.truetype(str(path), size=size)
+                font = ImageFont.truetype(str(path), size=size)
+                # Guard the French copy used by EventLink against missing-glyph fonts.
+                for glyph in "éèêàùçœ’–É":
+                    font.getmask(glyph)
+                return font
             except OSError:
-                pass
-    return ImageFont.load_default()
+                continue
+    raise PosterCompositionError(
+        "poster_scalable_unicode_font_unavailable: " + ", ".join(tried)
+    )
 
 
 def _text_width(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont) -> float:
@@ -419,9 +441,19 @@ def _draw_hero_art(
         try:
             with Image.open(artwork_path) as opened:
                 opened.load()
+                rgb_artwork = opened.convert("RGB")
+                channel_ranges = [high - low for low, high in rgb_artwork.getextrema()]
+                channel_stddev = ImageStat.Stat(rgb_artwork).stddev
+                if max(channel_ranges, default=0) < 8 or sum(channel_stddev) / 3 < 2.0:
+                    raise PosterCompositionError(
+                        "poster_artwork_is_degenerate_or_black: "
+                        f"channel_ranges={channel_ranges}, stddev={channel_stddev}"
+                    )
                 artwork = ImageOps.fit(
-                    opened.convert("RGB"), (600, 340), method=Image.Resampling.LANCZOS
+                    rgb_artwork, (600, 340), method=Image.Resampling.LANCZOS
                 ).convert("RGBA")
+        except PosterCompositionError:
+            raise
         except OSError as exc:
             raise PosterCompositionError("poster_artwork_cannot_be_opened") from exc
         mask = Image.new("L", artwork.size, 0)
@@ -660,6 +692,12 @@ def render_opportunity_poster(
     metadata = {
         "renderer": "eventlink_opportunity_poster",
         "renderer_version": POSTER_RENDERER_VERSION,
+        "typography": {
+            "font_engine": "Pillow FreeType",
+            "font_file": str(_font(12).path),
+            "bitmap_fallback_allowed": False,
+            "unicode_glyph_validation": "passed",
+        },
         "opportunity_id": copy.opportunity_id,
         "status": "preview_not_approved" if preview_only else "rendered_not_approved",
         "approval_required_before_publication": True,

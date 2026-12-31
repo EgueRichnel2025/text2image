@@ -93,12 +93,14 @@ def opportunity_seed(opportunity_id: str) -> int:
 
 
 def _select_inference_dtype(torch: Any):
-    """Select a native accelerator dtype; avoid BF16 emulation on pre-Ampere GPUs."""
-    compute_capability_major, _ = torch.cuda.get_device_capability(0)
-    supports_native_bf16 = (
-        compute_capability_major >= 8 and torch.cuda.is_bf16_supported()
-    )
-    return torch.bfloat16 if supports_native_bf16 else torch.float16
+    """Prefer BF16 range for Z-Image; FP16 is numerically unsafe on Turing."""
+    # Z-Image can overflow FP16 on Turing/Volta-class GPUs and silently return
+    # all-black images. PyTorch's default is_bf16_supported() includes its
+    # emulation path on pre-Ampere devices; use that where available. If BF16
+    # tensors are unavailable, prefer a slower FP32 fallback over invalid FP16.
+    if torch.cuda.is_bf16_supported():
+        return torch.bfloat16
+    return torch.float32
 
 
 def build_pipeline(
@@ -115,7 +117,8 @@ def build_pipeline(
 
     from diffusers import ZImagePipeline
 
-    # Tesla T4 is compute capability 7.5 and must use FP16, not BF16 emulation.
+    # Keep Z-Image's activation range: BF16 when PyTorch supports it (including
+    # emulation on Turing), otherwise FP32. Do not silently fall back to FP16.
     dtype = _select_inference_dtype(torch)
     kwargs: dict[str, Any] = {
         "dtype": dtype,

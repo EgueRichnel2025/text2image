@@ -108,7 +108,7 @@ def main() -> int:
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     import torch
-    from PIL import Image
+    from PIL import Image, ImageStat
 
     pipe, dtype_name = build_pipeline(
         torch, args.revision, sequential_cpu_offload=True
@@ -133,6 +133,15 @@ def main() -> int:
             raise RuntimeError("z_image_output_is_not_a_pillow_image")
         if artwork.size != (args.width, args.height):
             raise RuntimeError("z_image_output_dimensions_do_not_match_request")
+        rgb_artwork = artwork.convert("RGB")
+        channel_ranges = [high - low for low, high in rgb_artwork.getextrema()]
+        channel_stddev = ImageStat.Stat(rgb_artwork).stddev
+        if max(channel_ranges, default=0) < 8 or sum(channel_stddev) / 3 < 2.0:
+            raise RuntimeError(
+                "z_image_returned_degenerate_or_black_image: "
+                f"channel_ranges={channel_ranges}, stddev={channel_stddev}; "
+                "the artwork is rejected and will not be composited"
+            )
         temporary = output_path.with_suffix(output_path.suffix + ".tmp.png")
         artwork.save(temporary, format="PNG")
         temporary.replace(output_path)
@@ -154,6 +163,7 @@ def main() -> int:
             "guidance_scale": DEFAULT_GUIDANCE,
             "dtype": dtype_name,
             "cpu_offload_mode": "sequential",
+            "image_quality_gate": "passed_non_degenerate_rgb",
             "gpu_name": torch.cuda.get_device_name(0),
             "peak_gpu_memory_gib": round(torch.cuda.max_memory_allocated(0) / 1024**3, 3),
             "elapsed_seconds": round(elapsed, 3),
