@@ -131,6 +131,19 @@ class GeneratePosterArtworkTests(unittest.TestCase):
         )["source_record_sha256"]
         self.assertEqual(metadata["source_record_sha256"], expected_source_hash)
         self.assertIn("artwork_prompt_sha256", metadata)
+        self.assertEqual(metadata["cpu_offload_mode"], "sequential")
+
+
+    def test_poster_generation_requests_sequential_cpu_offload(self):
+        module = load_module()
+        observed = {}
+
+        def fake_builder(*args, **kwargs):
+            observed.update(kwargs)
+            return FakePipeline(), "test-dtype"
+
+        self.run_cli(module, build_pipeline=fake_builder)
+        self.assertIs(observed.get("sequential_cpu_offload"), True)
 
     def test_modified_prompt_is_rejected_before_gpu_loading(self):
         module = load_module()
@@ -139,7 +152,7 @@ class GeneratePosterArtworkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "artwork_prompt_hash_mismatch"):
             self.run_cli(
                 module,
-                build_pipeline=lambda *_args: self.fail(
+                build_pipeline=lambda *_args, **_kwargs: self.fail(
                     "GPU pipeline must not load"
                 ),
             )
@@ -152,7 +165,7 @@ class GeneratePosterArtworkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "poster_metadata_must_be_preview_not_approved"):
             self.run_cli(
                 module,
-                build_pipeline=lambda *_args: self.fail(
+                build_pipeline=lambda *_args, **_kwargs: self.fail(
                     "GPU pipeline must not load"
                 ),
             )
@@ -163,7 +176,7 @@ class GeneratePosterArtworkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "poster_image_hash_mismatch"):
             self.run_cli(
                 module,
-                build_pipeline=lambda *_args: self.fail("GPU pipeline must not load"),
+                build_pipeline=lambda *_args, **_kwargs: self.fail("GPU pipeline must not load"),
             )
 
     def test_output_cannot_overwrite_source_poster(self):
@@ -187,10 +200,41 @@ class GeneratePosterArtworkTests(unittest.TestCase):
         with self.assertRaisesRegex(FileExistsError, "artwork_output_exists"):
             self.run_cli(
                 module,
-                build_pipeline=lambda *_args: self.fail(
+                build_pipeline=lambda *_args, **_kwargs: self.fail(
                     "GPU pipeline must not load"
                 ),
             )
+
+
+class ZImageDtypeSelectionTests(unittest.TestCase):
+    def load_base_module(self):
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts/generation/generate_zimage_turbo.py"
+        )
+        spec = importlib.util.spec_from_file_location("text2image_zimage_loader_test", script)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_tesla_t4_uses_fp16_even_if_torch_reports_bf16_emulation(self):
+        module = self.load_base_module()
+        cuda = SimpleNamespace(
+            get_device_capability=lambda _device: (7, 5),
+            is_bf16_supported=lambda: True,
+        )
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16")
+        self.assertEqual(module._select_inference_dtype(torch), "fp16")
+
+    def test_ampere_gpu_uses_bf16_when_natively_supported(self):
+        module = self.load_base_module()
+        cuda = SimpleNamespace(
+            get_device_capability=lambda _device: (8, 0),
+            is_bf16_supported=lambda: True,
+        )
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16")
+        self.assertEqual(module._select_inference_dtype(torch), "bf16")
 
 
 if __name__ == "__main__":
