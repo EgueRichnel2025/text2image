@@ -1,0 +1,55 @@
+# Kaggle GPU run — EventLink opportunity poster v0.3
+
+## Objective
+
+Run one complete `TI-OPP-009` poster-preview pipeline on a Kaggle Tesla T4:
+
+1. Clone Text2Image at the exact merge commit `bc30d99e317481a5337a781a9b55b23370050510`.
+2. Load the pilot source record and compose a layout-only preview to bind the source, artwork prompt and official application icon.
+3. Generate one text-free 1024×576 background with `Tongyi-MAI/Z-Image-Turbo`.
+4. Validate the generated-artwork sidecar and compose the final 1600×900 poster with exact source copy and the verified EventLink application-icon signature.
+5. Validate file hashes and dimensions, then create a ZIP archive for review.
+
+The QLoRA planner is not invoked. No training or weight modification takes place.
+
+## Kaggle kernel
+
+- Slug: `habiregue/text2image-eventlink-opportunity-poster-v0-3`
+- Notebook: `notebooks/kaggle/generation/v0_3_0/Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb`
+- Metadata: `notebooks/kaggle/generation/v0_3_0/kernel-metadata.json`
+- GPU: Tesla T4; minimum detected VRAM: 14 GiB
+- Internet: enabled (GitHub, Diffusers, Hugging Face model)
+- Model revision: resolved once through Hugging Face and recorded in every run artifact
+- Seed: `20261239`
+
+## Publish and execute
+
+From the repository root:
+
+```bash
+kaggle kernels push -p notebooks/kaggle/generation/v0_3_0 --no-run
+kaggle kernels push -p notebooks/kaggle/generation/v0_3_0
+```
+
+The first command publishes without starting a GPU job; the second launches the run.
+
+## Expected output
+
+Kaggle writes `/kaggle/working/text2image_eventlink_opportunity_poster_v0_3.zip`, containing:
+
+- layout-only poster preview PNG, metadata sidecar and `.artwork_prompt.txt`;
+- raw Z-Image-Turbo artwork PNG and sidecar;
+- final EventLink poster PNG and sidecar;
+- `run_metadata.json` recording model, commit, GPU, source, prompt, artwork, poster and brand hashes.
+
+Download the archive with:
+
+```bash
+kaggle kernels output \\
+  habiregue/text2image-eventlink-opportunity-poster-v0-3 \\
+  -p ~/Téléchargements/text2image-poster-v0_3 --force
+```
+
+## Review gate
+
+The output remains `preview_not_approved` and `publication_allowed=false`. A successful GPU run does not approve the source facts or the visual. Review the artwork for relevance, invented physical details, pseudo-text, composition and crop; review the full poster copy and legibility; then separately verify the underlying opportunity facts. Do not publish directly from this notebook.

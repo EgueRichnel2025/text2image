@@ -1,0 +1,16 @@
+{
+  "id": "habiregue/text2image-eventlink-opportunity-poster-v0-3",
+  "title": "Text2Image EventLink Opportunity Poster V0 3",
+  "code_file": "Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

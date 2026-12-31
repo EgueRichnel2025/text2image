@@ -1,0 +1,82 @@
+from __future__ import annotations
+
+import importlib.util
+import json
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+GENERATOR = ROOT / "scripts/notebooks/create_kaggle_opportunity_poster_notebook_v0_3.py"
+SPEC = importlib.util.spec_from_file_location("poster_notebook_generator", GENERATOR)
+assert SPEC and SPEC.loader
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
+    def test_generated_notebook_has_valid_python_cells(self):
+        notebook = MODULE.notebook()
+        self.assertEqual(notebook["nbformat"], 4)
+        self.assertEqual(len(notebook["cells"]), 13)
+        cell_ids = [cell.get("id") for cell in notebook["cells"]]
+        self.assertEqual(len(cell_ids), len(set(cell_ids)))
+        self.assertTrue(all(cell_ids))
+        code_cells = [
+            cell for cell in notebook["cells"] if cell["cell_type"] == "code"
+        ]
+        self.assertEqual(len(code_cells), 7)
+        for index, cell in enumerate(code_cells):
+            compile("".join(cell["source"]), f"poster-notebook-cell-{index}", "exec")
+
+    def test_notebook_is_pinned_to_merged_poster_compositor_commit(self):
+        code = "\n".join(
+            "".join(cell.get("source", []))
+            for cell in MODULE.notebook()["cells"]
+        )
+        self.assertIn(MODULE.EXPECTED_COMMIT, code)
+        self.assertEqual(
+            MODULE.EXPECTED_COMMIT,
+            "bc30d99e317481a5337a781a9b55b23370050510",
+        )
+
+    def test_kernel_metadata_is_private_t4_gpu_with_internet(self):
+        metadata = json.loads(
+            (ROOT / "notebooks/kaggle/generation/v0_3_0/kernel-metadata.json").read_text()
+        )
+        self.assertEqual(
+            metadata["id"],
+            "habiregue/text2image-eventlink-opportunity-poster-v0-3",
+        )
+        self.assertEqual(metadata["is_private"], "true")
+        self.assertEqual(metadata["enable_gpu"], "true")
+        self.assertEqual(metadata["enable_internet"], "true")
+        self.assertEqual(metadata["machine_shape"], "NvidiaTeslaT4")
+
+    def test_notebook_only_runs_preview_pipeline(self):
+        code = "\n".join(
+            "".join(cell.get("source", []))
+            for cell in MODULE.notebook()["cells"]
+        )
+        self.assertIn('OPPORTUNITY_ID = "TI-OPP-009"', code)
+        self.assertIn('"--seed", "20261239"', code)
+        self.assertIn('"--revision", MODEL_REVISION', code)
+        self.assertIn('"publication_allowed": False', code)
+        self.assertNotIn("trainer.train(", code)
+        self.assertNotIn("SFTTrainer(", code)
+        self.assertNotIn("PeftModel.from_pretrained", code)
+
+    def test_documented_run_uses_exact_kernel_slug(self):
+        document = (
+            ROOT / "docs/composition/KAGGLE_OPPORTUNITY_POSTER_V0.3.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            "habiregue/text2image-eventlink-opportunity-poster-v0-3",
+            document,
+        )
+        self.assertIn("--no-run", document)
+        self.assertIn("preview_not_approved", document)
+
+
+if __name__ == "__main__":
+    unittest.main()
