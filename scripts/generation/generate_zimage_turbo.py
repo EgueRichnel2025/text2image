@@ -92,7 +92,21 @@ def opportunity_seed(opportunity_id: str) -> int:
     return 20261227 + suffix
 
 
-def build_pipeline(torch: Any, revision: str | None = None) -> tuple[Any, str]:
+def _select_inference_dtype(torch: Any):
+    """Select a native accelerator dtype; avoid BF16 emulation on pre-Ampere GPUs."""
+    compute_capability_major, _ = torch.cuda.get_device_capability(0)
+    supports_native_bf16 = (
+        compute_capability_major >= 8 and torch.cuda.is_bf16_supported()
+    )
+    return torch.bfloat16 if supports_native_bf16 else torch.float16
+
+
+def build_pipeline(
+    torch: Any,
+    revision: str | None = None,
+    *,
+    sequential_cpu_offload: bool = False,
+) -> tuple[Any, str]:
     if not torch.cuda.is_available():
         raise RuntimeError(
             "A CUDA GPU is required for this baseline. The local MX550 2GB is not suitable; "
@@ -101,9 +115,10 @@ def build_pipeline(torch: Any, revision: str | None = None) -> tuple[Any, str]:
 
     from diffusers import ZImagePipeline
 
-    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    # Tesla T4 is compute capability 7.5 and must use FP16, not BF16 emulation.
+    dtype = _select_inference_dtype(torch)
     kwargs: dict[str, Any] = {
-        "torch_dtype": dtype,
+        "dtype": dtype,
         "low_cpu_mem_usage": False,
     }
     if revision:
@@ -111,8 +126,16 @@ def build_pipeline(torch: Any, revision: str | None = None) -> tuple[Any, str]:
 
     print(f"Loading {MODEL_ID} with dtype={dtype} on {torch.cuda.get_device_name(0)}")
     pipe = ZImagePipeline.from_pretrained(MODEL_ID, **kwargs)
-    # Recommended by the official model card for memory-constrained devices.
-    pipe.enable_model_cpu_offload()
+    # Model-level offload keeps the active transformer entirely on the GPU.
+    # The large Z-Image transformer can exceed a 16 GiB T4 once activations
+    # are allocated, so the poster path can opt into leaf-level sequential
+    # offload. It is slower, but keeps only the currently executing layers on GPU.
+    if sequential_cpu_offload:
+        print("CPU offload mode: sequential (layer-level)")
+        pipe.enable_sequential_cpu_offload()
+    else:
+        print("CPU offload mode: model-level")
+        pipe.enable_model_cpu_offload()
     pipe.set_progress_bar_config(disable=False)
     return pipe, str(dtype)
 

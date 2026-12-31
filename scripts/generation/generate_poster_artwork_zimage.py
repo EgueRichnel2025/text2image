@@ -110,7 +110,9 @@ def main() -> int:
     import torch
     from PIL import Image
 
-    pipe, dtype_name = build_pipeline(torch, args.revision)
+    pipe, dtype_name = build_pipeline(
+        torch, args.revision, sequential_cpu_offload=True
+    )
     started = time.perf_counter()
     try:
         generator = torch.Generator(device="cuda").manual_seed(args.seed)
@@ -151,6 +153,7 @@ def main() -> int:
             "num_inference_steps": DEFAULT_STEPS,
             "guidance_scale": DEFAULT_GUIDANCE,
             "dtype": dtype_name,
+            "cpu_offload_mode": "sequential",
             "gpu_name": torch.cuda.get_device_name(0),
             "peak_gpu_memory_gib": round(torch.cuda.max_memory_allocated(0) / 1024**3, 3),
             "elapsed_seconds": round(elapsed, 3),

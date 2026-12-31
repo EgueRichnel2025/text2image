@@ -37,8 +37,29 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn(MODULE.EXPECTED_COMMIT, code)
         self.assertEqual(
             MODULE.EXPECTED_COMMIT,
-            "bc30d99e317481a5337a781a9b55b23370050510",
+            "c67690f60b95e36b692b8630c844eafd8a2a968e",
         )
+
+    def test_notebook_uses_t4_safe_offload_and_allocator_configuration(self):
+        notebook = MODULE.notebook()
+        code_cells = [
+            "".join(cell["source"])
+            for cell in notebook["cells"]
+            if cell["cell_type"] == "code"
+        ]
+        code = "\n".join(code_cells)
+        self.assertIn('os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")', code)
+        self.assertIn('"--revision", MODEL_REVISION', code)
+        self.assertIn('"cpu_offload_mode": artwork_metadata["cpu_offload_mode"]', code)
+        self.assertIn('"cpu_offload_mode"', code)
+        self.assertIn('f"{OPPORTUNITY_ID}_layout_preview.png"', code)
+        self.assertIn('f"{OPPORTUNITY_ID}_artwork.png"', code)
+        self.assertIn('f"{OPPORTUNITY_ID}_eventlink_poster.png"', code)
+        self.assertNotIn("{{OPPORTUNITY_ID}}", code)
+        self.assertNotIn("{{key:", code)
+        self.assertIn('run_record = {', code)
+        self.assertIn('source_record_sha256 = preview_metadata.get("source_record_sha256")', code)
+        self.assertLess(code.index('PYTORCH_CUDA_ALLOC_CONF'), code.index('import torch'))
 
     def test_kernel_metadata_is_private_t4_gpu_with_internet(self):
         metadata = json.loads(
