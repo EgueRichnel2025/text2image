@@ -4,7 +4,7 @@
 
 Run one complete `TI-OPP-009` poster-preview pipeline on a Kaggle Tesla T4:
 
-1. Clone Text2Image at the exact merge commit `bc30d99e317481a5337a781a9b55b23370050510`.
+1. Clone Text2Image at the exact inference-fix commit `c67690f60b95e36b692b8630c844eafd8a2a968e` (based on the merged poster compositor and Kaggle scratch-cache fix).
 2. Load the pilot source record and compose a layout-only preview to bind the source, artwork prompt and official application icon.
 3. Generate one text-free 1024×576 background with `Tongyi-MAI/Z-Image-Turbo`.
 4. Validate the generated-artwork sidecar and compose the final 1600×900 poster with exact source copy and the verified EventLink application-icon signature.
@@ -18,10 +18,13 @@ The QLoRA planner is not invoked. No training or weight modification takes place
 - Notebook: `notebooks/kaggle/generation/v0_3_0/Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb`
 - Metadata: `notebooks/kaggle/generation/v0_3_0/kernel-metadata.json`
 - GPU: Tesla T4; minimum detected VRAM: 14 GiB
+- Precision on T4: FP16 (compute capability 7.5; no native BF16)
+- Inference memory strategy: sequential, layer-level CPU offload; slower than model-level offload but avoids keeping the full transformer on the 14.56 GiB GPU
 - Internet: enabled (GitHub, Diffusers, Hugging Face model)
 - Model revision: resolved once through Hugging Face and recorded in every run artifact
 - Model weights/cache: `/kaggle/tmp/text2image_v0_3/huggingface` (ephemeral scratch, not the 20 GiB persistent `/kaggle/working` area)
 - Preflight: checks at least 36 GiB scratch space for the ~32.9 GB model download and at least 2 GiB persistent working space for the repository and final artifacts
+- CUDA allocator: `expandable_segments:True` (configured before importing PyTorch)
 - Seed: `20261239`
 
 ## Publish and execute

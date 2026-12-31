@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 NOTEBOOK_DIR = ROOT / "notebooks/kaggle/generation/v0_3_0"
 NOTEBOOK_NAME = "Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb"
-EXPECTED_COMMIT = "bc30d99e317481a5337a781a9b55b23370050510"
+EXPECTED_COMMIT = "c67690f60b95e36b692b8630c844eafd8a2a968e"
 
 
 def markdown(source: str) -> dict:
@@ -38,7 +38,7 @@ def notebook() -> dict:
 
 **Fiche de développement :** `TI-OPP-009` (hackathon). Cette exécution est une prévisualisation de recherche ; elle ne valide ni les faits de la fiche ni la qualité finale et n'autorise aucune publication.
 
-**Modèle :** `Tongyi-MAI/Z-Image-Turbo`, sans entraînement, sans changement de poids, 1024×576, 9 étapes du pipeline (8 forwards DiT), guidance 0.0. L'adaptateur QLoRA n'est pas utilisé dans cette génération.
+**Modèle :** `Tongyi-MAI/Z-Image-Turbo`, sans entraînement, sans changement de poids, 1024×576, 9 étapes du pipeline (8 forwards DiT), guidance 0.0. Sur Tesla T4, l'inférence utilise FP16 et le déchargement séquentiel des couches vers le CPU pour limiter la VRAM. L'adaptateur QLoRA n'est pas utilisé dans cette génération.
 """
         ),
         code(
@@ -54,6 +54,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+# Must be configured before the first CUDA allocator initialization.
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 import torch
 
 print("Python:", sys.version)
@@ -139,7 +141,7 @@ sys.path.insert(0, str(REPO_DIR / "src"))
         markdown(
             """## 1. Dépendances et révision du modèle
 
-On conserve le PyTorch CUDA fourni par Kaggle. Le modèle officiel indique d'utiliser Diffusers avec `ZImagePipeline` ; on installe Diffusers depuis son dépôt et on résout une révision Hugging Face exacte avant le rendu.
+On conserve le PyTorch CUDA fourni par Kaggle. Le script sélectionne FP16 pour la Tesla T4 (compute capability 7.5), et utilise `enable_sequential_cpu_offload()` afin de ne pas garder tout le transformer sur le GPU. Cette stratégie réduit fortement la VRAM au prix d'une génération plus lente. On résout une révision Hugging Face exacte avant le rendu.
 """
         ),
         code(
@@ -203,7 +205,8 @@ preview_metadata_path = preview_path.with_suffix(".json")
 prompt_path = preview_path.with_suffix(".artwork_prompt.txt")
 if preview_metadata["status"] != "preview_not_approved":
     raise RuntimeError("Le gabarit doit rester non approuvé.")
-if preview_metadata["source_record_sha256"] != preview_metadata["source_record_sha256"]:
+source_record_sha256 = preview_metadata.get("source_record_sha256")
+if not isinstance(source_record_sha256, str) or len(source_record_sha256) != 64:
     raise RuntimeError("Empreinte source invalide.")
 print("Opportunity:", OPPORTUNITY_ID)
 print("Preview:", preview_path)
@@ -245,7 +248,7 @@ if artwork_sha256 != artwork_metadata.get("output_sha256"):
 if artwork_metadata.get("model_revision") != MODEL_REVISION:
     raise RuntimeError("La révision Z-Image exécutée ne correspond pas à la révision épinglée.")
 print("Artwork SHA256:", artwork_sha256)
-print("Generation:", {{key: artwork_metadata.get(key) for key in ["model_id", "model_revision", "seed", "width", "height", "num_inference_steps", "gpu_name", "peak_gpu_memory_gib", "elapsed_seconds"]}})
+print("Generation:", {{key: artwork_metadata.get(key) for key in ["model_id", "model_revision", "seed", "width", "height", "num_inference_steps", "cpu_offload_mode", "gpu_name", "peak_gpu_memory_gib", "elapsed_seconds"]}})
 """
         ),
         markdown(
@@ -316,6 +319,7 @@ run_record = {{
     "repository_commit": repo_commit,
     "model_id": artwork_metadata["model_id"],
     "model_revision": MODEL_REVISION,
+    "cpu_offload_mode": artwork_metadata["cpu_offload_mode"],
     "seed": artwork_metadata["seed"],
     "gpu_name": gpu_name,
     "gpu_vram_gib": round(gpu_vram_gib, 3),
@@ -367,6 +371,10 @@ display(FileLink(archive_path.name, result_html_prefix="Archive ZIP : "))
         ),
     ]
     for index, cell in enumerate(cells):
+        if cell["cell_type"] == "code":
+            source = "".join(cell["source"])
+            source = source.replace("{{", "{").replace("}}", "}")
+            cell["source"] = source.splitlines(keepends=True)
         cell["id"] = f"poster-v03-{index:02d}"
     return {
         "cells": cells,
