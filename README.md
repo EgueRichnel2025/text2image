@@ -1,8 +1,8 @@
 # Text2Image
 
-Pipeline de planification visuelle et de génération d’images pour les opportunités EventLink.
+Pipeline de conception d’affiches promotionnelles professionnelles et de génération de visuels pour les opportunités EventLink.
 
-Text2Image transforme une fiche d’opportunité (bourse, formation, hackathon, stage, prix, etc.) en une illustration éditoriale contextualisée, au format paysage 16:9. Le projet sépare la compréhension et la planification visuelle du moteur qui rend les pixels.
+Text2Image transforme une fiche d’opportunité (bourse, formation, hackathon, stage, prix, etc.) en une affiche promotionnelle au format paysage 16:9. L’affiche présente autant d’informations vérifiées que possible, avec une direction artistique adaptée au contenu. Aucun objet visuel (personne, ordinateur, ampoule, code, etc.) n’est obligatoire.
 
 ## État technique
 
@@ -21,32 +21,76 @@ Le modèle reste expérimental. Le corpus est petit et la conformité JSON ne pr
 ## Architecture fonctionnelle
 
 ~~~text
-Fiche EventLink
+Fiche EventLink et sources officielles
     |
     v
-Données sources et normalisation
+Normalisation + liste blanche des faits affichables
     |
-    v
-Visual planner — Qwen3-1.7B + adaptateur QLoRA
-    |
-    v
-Brief visuel structuré (JSON, français)
-    |
-    v
-Contrôles de schéma et de fidélité factuelle
-    |
-    v
-Prompt engineering (prompt image en anglais)
-    |
-    v
-Z-Image-Turbo — rendu 16:9
-    |
-    v
-Compositing déterministe éventuel
-    |
-    v
-Évaluation structurelle, factuelle et visuelle
+    +-------------------------------+
+    |                               |
+    v                               v
+Texte exact de l’affiche       Brief artistique sans texte
+    |                               |
+    |                               v
+    |                         Z-Image-Turbo
+    |                         image de fond uniquement
+    |                               |
+    +---------------+---------------+
+                    v
+       Composition déterministe Pillow
+       typographie + blocs + visuel
+                    |
+                    v
+       Contrôles de provenance / débordement
+                    |
+                    v
+       Revue factuelle + revue visuelle
+                    |
+                    v
+             Publication EventLink
 ~~~
+
+Le planner Qwen3-1.7B + QLoRA v0.2.1 reste conservé dans le dépôt pour les expériences de planification. La première version de l’affiche ne lui délègue ni les faits publics ni les textes finaux.
+
+## Composition d’affiches promotionnelles (prototype v0.1)
+
+Un premier moteur déterministe est disponible dans `src/text2image/composition/opportunity_poster.py`. Il conserve le planner QLoRA et Z-Image-Turbo existants, mais sépare strictement le contenu textuel exact du visuel d’arrière-plan.
+
+- Les textes publics proviennent d’une liste blanche de champs source explicites : titre, catégorie, organisateur, description et informations optionnelles (public, éligibilité, domaines, durée, format, lieu, dates, avantages, récompenses, modalités, etc.).
+- Les notes internes, dates de collecte, états techniques et sorties du planner ne sont jamais affichés.
+- La description complète doit tenir sur l’affiche. Si le titre, une information ou la mise en page ne tient pas sans couper le contenu, le rendu échoue au lieu de supprimer silencieusement une donnée.
+- Le sidecar conserve les valeurs exactes du titre, de la catégorie, de l’organisateur, de la description et des informations affichées, ainsi que les empreintes SHA-256 de la fiche source, du poster, du prompt artistique et de l’icône officielle.
+- Le brief artistique `.artwork_prompt.txt` demande un visuel réaliste et éditorial, sans texte et sans imposer de personnes, d’ordinateur ou d’objet cliché.
+- `scripts/generation/generate_poster_artwork_zimage.py` peut utiliser ce brief avec le Z-Image-Turbo existant pour générer un fond d’affiche sans texte. Cette commande exige CUDA et ne produit qu’un aperçu non approuvé. La génération GPU réelle n’a pas encore été exécutée sur cette branche ; les tests du CLI utilisent un pipeline simulé.
+- Le compositeur ajoute les textes avec des polices réelles et appose la véritable icône carrée EventLink après vérification de son fichier de provenance et de son SHA-256. Un artwork externe sans sidecar est marqué non vérifié ; un sidecar incohérent bloque le rendu.
+- Les fichiers existants ne sont jamais remplacés sans l’option explicite `--overwrite`. Le prototype ne publie rien : les revues factuelle et visuelle restent obligatoires.
+
+Exemple de prévisualisation :
+
+~~~bash
+PYTHONPATH=src python scripts/composition/render_opportunity_poster.py \
+  --source-json data/benchmark/opportunities_pilot_v0.1.json \
+  --opportunity-id TI-OPP-009 \
+  --output outputs/posters/TI-OPP-009.png
+~~~
+
+Pour compléter le visuel, Z-Image-Turbo peut générer le fond sans texte à partir du brief lié à l’aperçu :
+
+~~~bash
+python scripts/generation/generate_poster_artwork_zimage.py \
+  --poster-metadata outputs/posters/TI-OPP-009.json \
+  --prompt-file outputs/posters/TI-OPP-009.artwork_prompt.txt \
+  --output outputs/artwork/TI-OPP-009.png
+
+PYTHONPATH=src python scripts/composition/render_opportunity_poster.py \
+  --source-json data/benchmark/opportunities_pilot_v0.1.json \
+  --opportunity-id TI-OPP-009 \
+  --artwork outputs/artwork/TI-OPP-009.png \
+  --output outputs/posters/TI-OPP-009.png \
+  --overwrite
+~~~
+
+Le guide et les limites de cette première tranche sont documentés dans `docs/composition/OPPORTUNITY_POSTER_V0.1.md`. L’intégration au pipeline de production après approbation factuelle est une étape distincte ; ce CLI reste un outil de prévisualisation.
 
 ## Installation locale
 

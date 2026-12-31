@@ -1,0 +1,342 @@
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image
+
+from text2image.composition.opportunity_poster import (
+    PosterCompositionError,
+    build_poster_copy,
+    build_poster_artwork_prompt,
+    _sha256_text,
+    render_opportunity_poster,
+)
+
+
+def sample_source() -> dict:
+    return {
+        "opportunity_id": "TI-POSTER-TEST",
+        "title": "AI Solution Makers Hackathon – janvier et février 2027",
+        "description": (
+            "Hackathon virtuel de 72 heures autour de cinq axes techniques. "
+            "Les participants travaillent seuls ou en équipe de quatre personnes maximum. "
+            "Une session unique est prévue du 6 au 8 janvier 2027."
+        ),
+        "category": "Hackathon",
+        "organizer": "AI Solution Makers",
+        "location": "En ligne ; participation internationale",
+        "target_audience": "Développeurs, chercheurs et équipes interdisciplinaires.",
+        "source_reference": "https://example.org/hackathon",
+        "start_date": "2027-01-06",
+        "deadline": None,
+        "notes": "INTERNAL NOTE MUST NEVER APPEAR ON THE POSTER",
+        "collection_date": "2026-12-27",
+        "application_status": "open_rolling",
+        "domains": ["Intelligence artificielle", "Automatisation"],
+        "duration": "72 heures",
+        "format": "En ligne",
+    }
+
+
+class OpportunityPosterCopyTests(unittest.TestCase):
+    def test_copy_uses_explicit_public_fields_and_excludes_internal_metadata(self):
+        copy = build_poster_copy(sample_source())
+        keys = [field.key for field in copy.details]
+        self.assertIn("target_audience", keys)
+        self.assertIn("domains", keys)
+        self.assertIn("duration", keys)
+        self.assertIn("format", keys)
+        self.assertNotIn("notes", keys)
+        self.assertNotIn("collection_date", keys)
+        self.assertNotIn("application_status", keys)
+        self.assertNotIn("source_reference", keys)
+        self.assertNotIn("INTERNAL NOTE", " ".join(field.value for field in copy.details))
+
+    def test_iso_dates_are_formatted_without_changing_the_date(self):
+        copy = build_poster_copy(sample_source())
+        start = next(field for field in copy.details if field.key == "start_date")
+        self.assertEqual(start.value, "6 janvier 2027")
+
+    def test_list_facts_are_joined_deterministically(self):
+        copy = build_poster_copy(sample_source())
+        domains = next(field for field in copy.details if field.key == "domains")
+        self.assertEqual(domains.value, "Intelligence artificielle · Automatisation")
+
+    def test_invalid_optional_fact_type_is_rejected(self):
+        source = sample_source()
+        source["eligibility"] = {"age": "18+"}
+        with self.assertRaisesRegex(
+            PosterCompositionError,
+            "source_field_eligibility_must_be_string",
+        ):
+            build_poster_copy(source)
+
+    def test_invalid_iso_date_is_rejected(self):
+        source = sample_source()
+        source["start_date"] = "2027-02-31"
+        with self.assertRaisesRegex(PosterCompositionError, "source_contains_invalid_iso_date"):
+            build_poster_copy(source)
+
+    def test_artwork_prompt_uses_source_context_without_forcing_cliches(self):
+        source = sample_source()
+        prompt = build_poster_artwork_prompt(source)
+        self.assertIn(source["title"], prompt)
+        self.assertIn(source["description"], prompt)
+        self.assertNotIn(source["notes"], prompt)
+        self.assertIn("A human subject is optional, never mandatory", prompt)
+        self.assertIn("A computer, laptop", prompt)
+        self.assertIn("no text, no letters, no numbers", prompt.lower())
+
+    def test_multi_session_schedule_does_not_show_one_date_as_the_only_start(self):
+        source = sample_source()
+        source["description"] = (
+            "Deux sessions sont proposées du 6 au 8 janvier 2027 "
+            "et du 5 au 7 février 2027."
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            metadata = render_opportunity_poster(
+                source, Path(tmp) / "poster.png"
+            )
+            self.assertNotIn(
+                "start_date",
+                [field["key"] for field in metadata["rendered_source_fields"]],
+            )
+            self.assertEqual(
+                metadata["omitted_source_fields"],
+                [{
+                    "key": "start_date",
+                    "reason": "source_description_contains_multiple_date_ranges",
+                }],
+            )
+
+    def test_missing_optional_facts_are_not_fabricated(self):
+        source = sample_source()
+        source["start_date"] = None
+        source["deadline"] = None
+        copy = build_poster_copy(source)
+        keys = {field.key for field in copy.details}
+        self.assertNotIn("start_date", keys)
+        self.assertNotIn("deadline", keys)
+
+
+class OpportunityPosterRenderTests(unittest.TestCase):
+    def test_render_creates_auditable_16_9_preview_with_full_description(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "poster.png"
+            metadata = render_opportunity_poster(sample_source(), output)
+            self.assertTrue(output.is_file())
+            with Image.open(output) as rendered:
+                self.assertEqual(rendered.size, (1600, 900))
+            self.assertEqual(metadata["status"], "preview_not_approved")
+            self.assertEqual(
+                metadata["always_rendered_source_values"]["description"],
+                sample_source()["description"],
+            )
+            self.assertTrue(metadata["approval_required_before_publication"])
+            self.assertFalse(metadata["description_truncated_with_ellipsis"])
+            self.assertEqual(metadata["detail_values_truncated_with_ellipsis"], [])
+            self.assertEqual(
+                hashlib.sha256(output.read_bytes()).hexdigest(), metadata["output_sha256"]
+            )
+            sidecar = json.loads(output.with_suffix(".json").read_text(encoding="utf-8"))
+            self.assertEqual(sidecar["source_record_sha256"], metadata["source_record_sha256"])
+            self.assertEqual(sidecar["status"], "preview_not_approved")
+            self.assertEqual(sidecar["brand_usage"], "application_icon_signature")
+            self.assertEqual(sidecar["brand_position"], "bottom-right")
+            self.assertEqual(
+                sidecar["brand_asset"]["asset_type"], "application_icon_signature"
+            )
+            self.assertEqual(
+                sidecar["brand_asset"]["usage"], "application_icon_signature"
+            )
+            prompt_path = output.with_suffix(".artwork_prompt.txt")
+            self.assertTrue(prompt_path.is_file())
+            prompt_text = prompt_path.read_text(encoding="utf-8").rstrip("\n")
+            prompt_hash = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+            self.assertEqual(prompt_hash, metadata["artwork_prompt_sha256"])
+
+    def test_all_current_pilot_records_render_without_text_clipping(self):
+        repository_root = Path(__file__).resolve().parents[1]
+        dataset = json.loads(
+            (repository_root / "data/benchmark/opportunities_pilot_v0.1.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for source in dataset:
+                with self.subTest(opportunity_id=source["opportunity_id"]):
+                    metadata = render_opportunity_poster(
+                        source, Path(tmp) / f"{source['opportunity_id']}.png"
+                    )
+                    self.assertFalse(metadata["description_truncated_with_ellipsis"])
+                    self.assertEqual(metadata["detail_values_truncated_with_ellipsis"], [])
+
+    def test_existing_outputs_are_not_overwritten_without_explicit_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "poster.png"
+            output.write_bytes(b"keep-existing-output")
+            with self.assertRaisesRegex(
+                FileExistsError, "poster_output_exists_use_overwrite_to_replace"
+            ):
+                render_opportunity_poster(sample_source(), output)
+            self.assertEqual(output.read_bytes(), b"keep-existing-output")
+
+            metadata = render_opportunity_poster(
+                sample_source(), output, overwrite=True
+            )
+            self.assertEqual(metadata["status"], "preview_not_approved")
+
+    def test_output_cannot_overwrite_its_own_artwork_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "poster.png"
+            Image.new("RGB", (1024, 576), (25, 70, 110)).save(output)
+            with self.assertRaisesRegex(
+                PosterCompositionError,
+                "poster_output_must_not_overwrite_its_artwork_input",
+            ):
+                render_opportunity_poster(
+                    sample_source(), output, artwork_path=output, overwrite=True
+                )
+
+    def test_long_title_fails_instead_of_being_cropped(self):
+        source = sample_source()
+        source["title"] = "Opportunity title " * 30
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "poster.png"
+            with self.assertRaisesRegex(PosterCompositionError, "poster_title_does_not_fit"):
+                render_opportunity_poster(source, output)
+            self.assertFalse(output.exists())
+
+    def test_long_description_fails_instead_of_silently_dropping_facts(self):
+        source = sample_source()
+        source["description"] = "Verified information " * 180
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "poster.png"
+            with self.assertRaisesRegex(
+                PosterCompositionError,
+                "poster_description_and_details_do_not_fit_without_truncation",
+            ):
+                render_opportunity_poster(source, output)
+            self.assertFalse(output.exists())
+
+    def test_optional_text_free_artwork_is_composited_and_hashed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            artwork = root / "artwork.png"
+            Image.new("RGB", (1024, 576), (25, 70, 110)).save(artwork)
+            output = root / "poster.png"
+            source = sample_source()
+            source_json = json.dumps(
+                source, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            artwork_prompt = build_poster_artwork_prompt(source)
+            artwork_metadata = {
+                "artifact_type": "eventlink_poster_text_free_artwork_preview",
+                "status": "artwork_preview_not_approved",
+                "publication_allowed": False,
+                "opportunity_id": source["opportunity_id"],
+                "source_record_sha256": _sha256_text(source_json),
+                "artwork_prompt_sha256": _sha256_text(artwork_prompt),
+                "output_path": str(artwork.resolve()),
+                "output_sha256": hashlib.sha256(artwork.read_bytes()).hexdigest(),
+                "poster_metadata_sha256": "a" * 64,
+            }
+            artwork.with_suffix(".json").write_text(
+                json.dumps(artwork_metadata), encoding="utf-8"
+            )
+            metadata = render_opportunity_poster(
+                source, output, artwork_path=artwork
+            )
+            self.assertEqual(
+                metadata["artwork_sha256"], hashlib.sha256(artwork.read_bytes()).hexdigest()
+            )
+            self.assertEqual(metadata["visual_artwork"], "supplied_text_free_image")
+            self.assertTrue(metadata["artwork_provenance_verified"])
+            self.assertEqual(
+                metadata["artwork_origin_poster_metadata_sha256"], "a" * 64
+            )
+            with Image.open(output) as poster:
+                self.assertEqual(poster.size, (1600, 900))
+
+    def test_artwork_from_another_opportunity_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            artwork = root / "artwork.png"
+            Image.new("RGB", (1024, 576), (25, 70, 110)).save(artwork)
+            metadata = {
+                "artifact_type": "eventlink_poster_text_free_artwork_preview",
+                "status": "artwork_preview_not_approved",
+                "publication_allowed": False,
+                "opportunity_id": "SOME-OTHER-OPPORTUNITY",
+                "source_record_sha256": "0" * 64,
+                "artwork_prompt_sha256": "0" * 64,
+                "output_path": str(artwork.resolve()),
+                "output_sha256": hashlib.sha256(artwork.read_bytes()).hexdigest(),
+            }
+            artwork.with_suffix(".json").write_text(
+                json.dumps(metadata), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(PosterCompositionError, "artwork_opportunity_id_mismatch"):
+                render_opportunity_poster(
+                    sample_source(), root / "poster.png", artwork_path=artwork
+                )
+
+    def test_untracked_external_artwork_is_marked_unverified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            artwork = root / "manual-artwork.png"
+            Image.new("RGB", (1024, 576), (25, 70, 110)).save(artwork)
+            metadata = render_opportunity_poster(
+                sample_source(), root / "poster.png", artwork_path=artwork
+            )
+            self.assertFalse(metadata["artwork_provenance_verified"])
+
+    def test_missing_artwork_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(PosterCompositionError, "poster_artwork_file_missing"):
+                render_opportunity_poster(
+                    sample_source(), Path(tmp) / "poster.png", artwork_path=Path(tmp) / "absent.png"
+                )
+
+
+class OpportunityPosterCliTests(unittest.TestCase):
+    def test_cli_forwards_optional_artwork(self):
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts/composition/render_opportunity_poster.py"
+        )
+        spec = importlib.util.spec_from_file_location("text2image_poster_cli_test", script)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.json"
+            source.write_text(json.dumps(sample_source()), encoding="utf-8")
+            output = Path(tmp) / "output.png"
+            artwork = Path(tmp) / "artwork.png"
+            argv = [
+                "render_opportunity_poster.py", "--source-json", str(source),
+                "--output", str(output), "--artwork", str(artwork),
+            ]
+            with patch.object(sys, "argv", argv):
+                with patch.object(
+                    module,
+                    "render_opportunity_poster",
+                    return_value={"status": "preview_not_approved"},
+                ) as render:
+                    self.assertEqual(module.main(), 0)
+            render.assert_called_once_with(
+                json.loads(source.read_text(encoding="utf-8")), output,
+                preview_only=True, artwork_path=artwork, overwrite=False,
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
