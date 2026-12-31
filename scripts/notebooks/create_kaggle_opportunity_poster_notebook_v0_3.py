@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 NOTEBOOK_DIR = ROOT / "notebooks/kaggle/generation/v0_3_0"
 NOTEBOOK_NAME = "Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb"
-EXPECTED_COMMIT = "c67690f60b95e36b692b8630c844eafd8a2a968e"
+EXPECTED_COMMIT = "8b5c2c4d312d54f17880d3900840796eec81fab2"
 
 
 def markdown(source: str) -> dict:
@@ -38,7 +38,7 @@ def notebook() -> dict:
 
 **Fiche de développement :** `TI-OPP-009` (hackathon). Cette exécution est une prévisualisation de recherche ; elle ne valide ni les faits de la fiche ni la qualité finale et n'autorise aucune publication.
 
-**Modèle :** `Tongyi-MAI/Z-Image-Turbo`, sans entraînement, sans changement de poids, 1024×576, 9 étapes du pipeline (8 forwards DiT), guidance 0.0. Sur Tesla T4, l'inférence utilise FP16 et le déchargement séquentiel des couches vers le CPU pour limiter la VRAM. L'adaptateur QLoRA n'est pas utilisé dans cette génération.
+**Modèle :** `Tongyi-MAI/Z-Image-Turbo`, sans entraînement, sans changement de poids, 1024×576, 9 étapes du pipeline (8 forwards DiT), guidance 0.0. La T4 utilise BF16 lorsque PyTorch le déclare disponible (y compris son chemin d'émulation) afin d'éviter l'instabilité numérique FP16 ; sinon le script choisit FP32. Le déchargement séquentiel des couches vers le CPU limite la VRAM. Toute image noire ou quasi uniforme est rejetée avant composition. L'adaptateur QLoRA n'est pas utilisé dans cette génération.
 """
         ),
         code(
@@ -141,7 +141,7 @@ sys.path.insert(0, str(REPO_DIR / "src"))
         markdown(
             """## 1. Dépendances et révision du modèle
 
-On conserve le PyTorch CUDA fourni par Kaggle. Le script sélectionne FP16 pour la Tesla T4 (compute capability 7.5), et utilise `enable_sequential_cpu_offload()` afin de ne pas garder tout le transformer sur le GPU. Cette stratégie réduit fortement la VRAM au prix d'une génération plus lente. On résout une révision Hugging Face exacte avant le rendu.
+On conserve le PyTorch CUDA fourni par Kaggle. Le script préfère BF16 si `torch.cuda.is_bf16_supported()` le permet (sur T4, cela peut passer par l'émulation PyTorch) et utilise FP32 en dernier recours ; il n'utilise pas FP16, connu pour produire des latents NaN et des images noires sur certaines architectures Turing/Volta. `enable_sequential_cpu_offload()` garde seulement les couches nécessaires sur le GPU. L'image générée doit aussi franchir un contrôle de variance/couleurs avant qu'un sidecar soit écrit. On résout une révision Hugging Face exacte avant le rendu.
 """
         ),
         code(
@@ -248,7 +248,7 @@ if artwork_sha256 != artwork_metadata.get("output_sha256"):
 if artwork_metadata.get("model_revision") != MODEL_REVISION:
     raise RuntimeError("La révision Z-Image exécutée ne correspond pas à la révision épinglée.")
 print("Artwork SHA256:", artwork_sha256)
-print("Generation:", {{key: artwork_metadata.get(key) for key in ["model_id", "model_revision", "seed", "width", "height", "num_inference_steps", "cpu_offload_mode", "gpu_name", "peak_gpu_memory_gib", "elapsed_seconds"]}})
+print("Generation:", {{key: artwork_metadata.get(key) for key in ["model_id", "model_revision", "seed", "width", "height", "num_inference_steps", "dtype", "cpu_offload_mode", "image_quality_gate", "gpu_name", "peak_gpu_memory_gib", "elapsed_seconds"]}})
 """
         ),
         markdown(
@@ -320,6 +320,8 @@ run_record = {{
     "model_id": artwork_metadata["model_id"],
     "model_revision": MODEL_REVISION,
     "cpu_offload_mode": artwork_metadata["cpu_offload_mode"],
+    "dtype": artwork_metadata["dtype"],
+    "image_quality_gate": artwork_metadata["image_quality_gate"],
     "seed": artwork_metadata["seed"],
     "gpu_name": gpu_name,
     "gpu_vram_gib": round(gpu_vram_gib, 3),

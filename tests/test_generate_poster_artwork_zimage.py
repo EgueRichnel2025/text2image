@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from text2image.composition.opportunity_poster import render_opportunity_poster
 
@@ -66,12 +66,17 @@ class FakeCuda:
 
 
 class FakePipeline:
-    def __init__(self):
+    def __init__(self, *, black: bool = False):
         self.calls = []
+        self.black = black
 
     def __call__(self, **kwargs):
         self.calls.append(kwargs)
-        return SimpleNamespace(images=[Image.new("RGB", (1024, 576), (15, 35, 65))])
+        image = Image.new("RGB", (1024, 576), (0, 0, 0) if self.black else (15, 35, 65))
+        if not self.black:
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((512, 0, 1023, 575), fill=(220, 95, 45))
+        return SimpleNamespace(images=[image])
 
 
 class GeneratePosterArtworkTests(unittest.TestCase):
@@ -132,7 +137,19 @@ class GeneratePosterArtworkTests(unittest.TestCase):
         self.assertEqual(metadata["source_record_sha256"], expected_source_hash)
         self.assertIn("artwork_prompt_sha256", metadata)
         self.assertEqual(metadata["cpu_offload_mode"], "sequential")
+        self.assertEqual(metadata["image_quality_gate"], "passed_non_degenerate_rgb")
 
+
+    def test_black_generated_artwork_is_rejected_before_writing_png_or_sidecar(self):
+        module = load_module()
+
+        def black_builder(*_args, **_kwargs):
+            return FakePipeline(black=True), "test-dtype"
+
+        with self.assertRaisesRegex(RuntimeError, "z_image_returned_degenerate_or_black_image"):
+            self.run_cli(module, build_pipeline=black_builder)
+        self.assertFalse(self.output.exists())
+        self.assertFalse(self.output.with_suffix(".json").exists())
 
     def test_poster_generation_requests_sequential_cpu_offload(self):
         module = load_module()
@@ -218,14 +235,23 @@ class ZImageDtypeSelectionTests(unittest.TestCase):
         spec.loader.exec_module(module)
         return module
 
-    def test_tesla_t4_uses_fp16_even_if_torch_reports_bf16_emulation(self):
+    def test_tesla_t4_uses_bf16_emulation_instead_of_unstable_fp16(self):
         module = self.load_base_module()
         cuda = SimpleNamespace(
             get_device_capability=lambda _device: (7, 5),
             is_bf16_supported=lambda: True,
         )
-        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16")
-        self.assertEqual(module._select_inference_dtype(torch), "fp16")
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16", float32="fp32")
+        self.assertEqual(module._select_inference_dtype(torch), "bf16")
+
+    def test_gpu_without_bf16_uses_fp32_not_fp16(self):
+        module = self.load_base_module()
+        cuda = SimpleNamespace(
+            get_device_capability=lambda _device: (7, 0),
+            is_bf16_supported=lambda: False,
+        )
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16", float32="fp32")
+        self.assertEqual(module._select_inference_dtype(torch), "fp32")
 
     def test_ampere_gpu_uses_bf16_when_natively_supported(self):
         module = self.load_base_module()
@@ -233,7 +259,7 @@ class ZImageDtypeSelectionTests(unittest.TestCase):
             get_device_capability=lambda _device: (8, 0),
             is_bf16_supported=lambda: True,
         )
-        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16")
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16", float32="fp32")
         self.assertEqual(module._select_inference_dtype(torch), "bf16")
 
 

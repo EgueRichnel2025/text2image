@@ -37,7 +37,7 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn(MODULE.EXPECTED_COMMIT, code)
         self.assertEqual(
             MODULE.EXPECTED_COMMIT,
-            "c67690f60b95e36b692b8630c844eafd8a2a968e",
+            "8b5c2c4d312d54f17880d3900840796eec81fab2",
         )
 
     def test_notebook_uses_t4_safe_offload_and_allocator_configuration(self):
@@ -51,7 +51,12 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn('os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")', code)
         self.assertIn('"--revision", MODEL_REVISION', code)
         self.assertIn('"cpu_offload_mode": artwork_metadata["cpu_offload_mode"]', code)
-        self.assertIn('"cpu_offload_mode"', code)
+        self.assertIn('"dtype": artwork_metadata["dtype"]', code)
+        self.assertIn('"image_quality_gate": artwork_metadata["image_quality_gate"]', code)
+        self.assertIn('"image_quality_gate"', code)
+        self.assertIn('"image_quality_gate": artwork_metadata["image_quality_gate"]', code)
+        self.assertNotIn("torch.float16", code)
+        self.assertNotIn("sélectionne FP16", code)
         self.assertIn('f"{OPPORTUNITY_ID}_layout_preview.png"', code)
         self.assertIn('f"{OPPORTUNITY_ID}_artwork.png"', code)
         self.assertIn('f"{OPPORTUNITY_ID}_eventlink_poster.png"', code)

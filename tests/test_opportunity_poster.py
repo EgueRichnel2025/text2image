@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from text2image.composition.opportunity_poster import (
     PosterCompositionError,
@@ -17,7 +17,14 @@ from text2image.composition.opportunity_poster import (
     build_poster_artwork_prompt,
     _sha256_text,
     render_opportunity_poster,
+    _font,
 )
+
+
+def write_non_degenerate_artwork(path: Path) -> None:
+    image = Image.new("RGB", (1024, 576), (25, 70, 110))
+    ImageDraw.Draw(image).rectangle((512, 0, 1023, 575), fill=(210, 105, 45))
+    image.save(path)
 
 
 def sample_source() -> dict:
@@ -178,6 +185,17 @@ class OpportunityPosterRenderTests(unittest.TestCase):
                     self.assertFalse(metadata["description_truncated_with_ellipsis"])
                     self.assertEqual(metadata["detail_values_truncated_with_ellipsis"], [])
 
+    def test_font_loader_fails_closed_instead_of_using_tiny_bitmap_fallback(self):
+        with (
+            patch("text2image.composition.opportunity_poster.Path.is_file", return_value=False),
+            patch("text2image.composition.opportunity_poster.ImageFont.load_default") as bitmap_fallback,
+        ):
+            with self.assertRaisesRegex(
+                PosterCompositionError, "poster_scalable_unicode_font_unavailable"
+            ):
+                _font(24)
+        bitmap_fallback.assert_not_called()
+
     def test_existing_outputs_are_not_overwritten_without_explicit_flag(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "poster.png"
@@ -226,11 +244,24 @@ class OpportunityPosterRenderTests(unittest.TestCase):
                 render_opportunity_poster(source, output)
             self.assertFalse(output.exists())
 
+    def test_solid_black_artwork_is_rejected_before_composition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            artwork = root / "black.png"
+            Image.new("RGB", (1024, 576), (0, 0, 0)).save(artwork)
+            with self.assertRaisesRegex(
+                PosterCompositionError, "poster_artwork_is_degenerate_or_black"
+            ):
+                render_opportunity_poster(
+                    sample_source(), root / "poster.png", artwork_path=artwork
+                )
+            self.assertFalse((root / "poster.png").exists())
+
     def test_optional_text_free_artwork_is_composited_and_hashed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             artwork = root / "artwork.png"
-            Image.new("RGB", (1024, 576), (25, 70, 110)).save(artwork)
+            write_non_degenerate_artwork(artwork)
             output = root / "poster.png"
             source = sample_source()
             source_json = json.dumps(
@@ -269,7 +300,7 @@ class OpportunityPosterRenderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             artwork = root / "artwork.png"
-            Image.new("RGB", (1024, 576), (25, 70, 110)).save(artwork)
+            write_non_degenerate_artwork(artwork)
             metadata = {
                 "artifact_type": "eventlink_poster_text_free_artwork_preview",
                 "status": "artwork_preview_not_approved",
@@ -292,7 +323,7 @@ class OpportunityPosterRenderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             artwork = root / "manual-artwork.png"
-            Image.new("RGB", (1024, 576), (25, 70, 110)).save(artwork)
+            write_non_degenerate_artwork(artwork)
             metadata = render_opportunity_poster(
                 sample_source(), root / "poster.png", artwork_path=artwork
             )
