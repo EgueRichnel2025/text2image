@@ -92,6 +92,8 @@ PYTHONPATH=src python scripts/composition/render_opportunity_poster.py \
 
 Le guide et les limites de cette première tranche sont documentés dans `docs/composition/OPPORTUNITY_POSTER_V0.1.md`. L’intégration au pipeline de production après approbation factuelle est une étape distincte ; ce CLI reste un outil de prévisualisation.
 
+Le run GPU complet du premier poster EventLink est préparé dans `notebooks/kaggle/generation/v0_3_0/`. Son protocole, ses sorties attendues et ses contrôles de revue sont documentés dans `docs/composition/KAGGLE_OPPORTUNITY_POSTER_V0.3.md`.
+
 ## Installation locale
 
 Python 3.10 ou plus récent est requis.
