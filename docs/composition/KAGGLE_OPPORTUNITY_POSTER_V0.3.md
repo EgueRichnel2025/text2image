@@ -4,7 +4,7 @@
 
 Run one complete `TI-OPP-009` poster-preview pipeline on a Kaggle Tesla T4:
 
-1. Clone Text2Image at the exact inference-fix commit `c67690f60b95e36b692b8630c844eafd8a2a968e` (based on the merged poster compositor and Kaggle scratch-cache fix).
+1. Clone Text2Image at the exact inference-fix commit `8b5c2c4d312d54f17880d3900840796eec81fab2` (based on the merged poster compositor and Kaggle scratch-cache fix).
 2. Load the pilot source record and compose a layout-only preview to bind the source, artwork prompt and official application icon.
 3. Generate one text-free 1024×576 background with `Tongyi-MAI/Z-Image-Turbo`.
 4. Validate the generated-artwork sidecar and compose the final 1600×900 poster with exact source copy and the verified EventLink application-icon signature.
@@ -18,14 +18,23 @@ The QLoRA planner is not invoked. No training or weight modification takes place
 - Notebook: `notebooks/kaggle/generation/v0_3_0/Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb`
 - Metadata: `notebooks/kaggle/generation/v0_3_0/kernel-metadata.json`
 - GPU: Tesla T4; minimum detected VRAM: 14 GiB
-- Precision on T4: FP16 (compute capability 7.5; no native BF16)
+- Precision on T4: BF16 when `torch.cuda.is_bf16_supported()` reports support (PyTorch may emulate BF16 on Turing); FP32 fallback if BF16 tensors are unavailable. FP16 is deliberately avoided because Z-Image can overflow and produce all-black outputs on Turing/Volta devices.
 - Inference memory strategy: sequential, layer-level CPU offload; slower than model-level offload but avoids keeping the full transformer on the 14.56 GiB GPU
+- Output sanity gate: reject a generated PNG with near-zero channel range/variance before writing the image sidecar; compositor independently rejects degenerate or black source artwork
+- Typography: use scalable Unicode-capable Lato/DejaVu/Noto/FreeSans/Liberation fonts; never fall back to Pillow's tiny bitmap font, and fail closed if no suitable font is installed
 - Internet: enabled (GitHub, Diffusers, Hugging Face model)
 - Model revision: resolved once through Hugging Face and recorded in every run artifact
 - Model weights/cache: `/kaggle/tmp/text2image_v0_3/huggingface` (ephemeral scratch, not the 20 GiB persistent `/kaggle/working` area)
 - Preflight: checks at least 36 GiB scratch space for the ~32.9 GB model download and at least 2 GiB persistent working space for the repository and final artifacts
 - CUDA allocator: `expandable_segments:True` (configured before importing PyTorch)
 - Seed: `20261239`
+
+## Numerical and visual rejection gates
+
+The earlier T4 run in the downloaded ZIP produced a fully black 1024×576 PNG (all three channel extrema were `(0, 0)`, standard deviation `0.0`). This was traced to our FP16 choice: the official Z-Image issue tracker documents FP16 overflow/NaN latents on Turing/Volta GPUs. The corrected runner therefore uses BF16 when PyTorch reports it available, otherwise FP32; it never silently chooses FP16.
+
+A generated image must pass a non-degenerate RGB range/variance check before its sidecar is written. The poster compositor repeats the check, so black or flat external artwork cannot enter the final poster. The compositor also requires a scalable Unicode font and records its typography gate; Pillow's bitmap fallback is prohibited.
+
 
 ## Publish and execute
 
