@@ -1,0 +1,18 @@
+{
+  "opportunity_id": "TI-OPP-009",
+  "source": "EventLink",
+  "source_reference": "https://aisolutionmakers.com/",
+  "title": "AI Solution Makers Hackathon – éditions janvier et février 2027",
+  "description": "AI Solution Makers organise un hackathon virtuel de 72 heures autour de cinq axes techniques. Les participants travaillent seuls ou en équipe de quatre personnes maximum sur un problème concret, construisent une démonstration et la présentent à un panel. Deux sessions sont annoncées : du 6 au 8 janvier 2027 et du 5 au 7 février 2027. Les candidatures sont acceptées au fil de l’eau jusqu’à ce que les places soient remplies.",
+  "category": "Hackathon",
+  "organizer": "AI Solution Makers",
+  "location": "En ligne ; participation annoncée worldwide",
+  "start_date": "2027-01-06",
+  "deadline": null,
+  "target_audience": "Développeurs, chercheurs, professionnels et équipes interdisciplinaires ; participation individuelle ou en équipe jusqu’à quatre personnes.",
+  "language": "fr",
+  "split": "pilot",
+  "collection_date": "2026-12-27",
+  "notes": "La page n’indique pas de date limite fixe : candidatures rolling jusqu’à remplissage. Deux dates distinctes sont proposées. Ne pas inventer de frais ou de prix.",
+  "application_status": "open_rolling"
+}

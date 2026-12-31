@@ -1,3 +1,10 @@
+## Unreleased — semantic recovery v0.7
+
+- Add `grounded_coherence_v0.7` with an explicit immutable JSON type contract and a dedicated strict repair prompt.
+- Make semantic repair iterative (maximum two passes) and feed the latest candidate plus exact structural/semantic failures into the next pass.
+- Add conservative JSON recovery for objects missing only final closing delimiters and lossless `color_palette` list-to-string normalization; all candidates still pass structural and semantic validation.
+- Add Kaggle v0.10 inference notebook to re-evaluate the three previously blocked development records without retraining or holdout access.
+
 ## Unreleased
 
 - Fix Kaggle v0.9 dependency constraints: Transformers 5.27.1 requires `huggingface-hub>=2.4.0,<3.0`; Pillow is constrained to `>=10.0.1,<13.0`.

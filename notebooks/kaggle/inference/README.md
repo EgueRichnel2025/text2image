@@ -169,3 +169,24 @@ Génération et soumission après fusion :
 python3 scripts/notebooks/create_kaggle_inference_notebook_v0_9.py
 kaggle kernels push -p notebooks/kaggle/inference/v0_9_0 --no-run
 ```
+
+
+## Récupération sémantique renforcée — notebook v0.10
+
+Location: `v0_10_0/`
+
+Ce notebook valide le prompt `grounded_coherence_v0.7` et le nouveau chemin de récupération après les trois échecs enregistrés en v0.9. Qwen3-1.7B et l'adaptateur QLoRA v0.2.1 restent inchangés.
+
+- Jusqu'à deux passes de réparation sémantique ciblées, chacune entièrement revalidée.
+- Récupération de l'objet JSON complet si seul un délimiteur final manque ; aucune valeur n'est inventée.
+- Conversion sans perte de `color_palette` de liste de chaînes en chaîne, conformément au contrat ; autres erreurs de types bloquantes.
+- Prompt v0.7 : types explicites, anglais exclusivement dans `generation_prompt`, aucun logo ou texte lisible demandé.
+- Même lot de développement (TI-OPP-001, 004, 009), sans entraînement ni holdout.
+- Archive `text2image_semantic_recovery_v0_10_artifacts.zip` vérifiée automatiquement.
+
+Génération et soumission après fusion :
+
+```bash
+python3 scripts/notebooks/create_kaggle_inference_notebook_v0_10.py
+kaggle kernels push -p notebooks/kaggle/inference/v0_10_0 --no-run
+```

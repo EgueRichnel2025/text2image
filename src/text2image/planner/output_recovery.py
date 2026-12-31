@@ -23,6 +23,7 @@ class OutputRecoveryResult:
     strategy: str
     candidate_count: int
     selected_positions: tuple[int, ...]
+    normalizations: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -144,3 +145,135 @@ def recover_planner_output(raw_output: str) -> OutputRecoveryResult | None:
             selected_positions=positions,
         )
     return None
+
+
+
+def _close_only_missing_trailing_containers(raw_output: str) -> str | None:
+    """Close a JSON object only when its content is otherwise a valid prefix.
+
+    This conservative recovery appends only matching `}` / `]` delimiters.
+    It never closes an unterminated string, adds a comma/value, or edits any
+    existing character. The result must parse and have the exact root contract.
+    """
+    text = raw_output.strip()
+    if not text.startswith("{"):
+        return None
+
+    stack: list[str] = []
+    in_string = False
+    escaped = False
+    pairs = {"}": "{", "]": "["}
+    for character in text:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                in_string = False
+            continue
+        if character == '"':
+            in_string = True
+        elif character in "{[":
+            stack.append(character)
+        elif character in "}]":
+            if not stack or stack[-1] != pairs[character]:
+                return None
+            stack.pop()
+
+    if in_string or escaped or not stack or len(stack) > 4:
+        return None
+    completed = text + "".join("}" if opening == "{" else "]" for opening in reversed(stack))
+    try:
+        value = json.loads(completed)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(value, dict) or set(value) != TOP_LEVEL_KEYS:
+        return None
+    return completed
+
+
+def recover_planner_candidate(raw_output: str) -> OutputRecoveryResult | None:
+    """Recover one complete planner object, even when a known field type is wrong.
+
+    Unlike :func:`recover_planner_output`, this function does not require the
+    nested plan to pass the full contract yet. It only accepts a unique object
+    with the exact three root keys. The caller must normalize explicitly safe
+    schema shapes and then run the full structural and semantic validators.
+    """
+    if not isinstance(raw_output, str) or not raw_output.strip():
+        return None
+
+    # Keep the established, stricter extraction/fragment-merging behavior
+    # whenever it already yields a fully contract-valid object.
+    recovered = recover_planner_output(raw_output)
+    if recovered is not None:
+        return recovered
+
+    candidates = _extract_candidates(raw_output)
+    complete = [candidate for candidate in candidates if set(candidate.value) == TOP_LEVEL_KEYS]
+    if complete:
+        distinct: list[dict[str, Any]] = []
+        for candidate in complete:
+            if not any(candidate.value == existing for existing in distinct):
+                distinct.append(candidate.value)
+        if len(distinct) != 1:
+            return None
+        selected = complete[0]
+        prefix = raw_output[:selected.position]
+        suffix = raw_output[selected.end:]
+        wrapped = bool(prefix.strip()) or "```" in prefix
+        trailing = bool(suffix.strip())
+        strategy = "extracted_complete_contract_object"
+        if wrapped and trailing:
+            strategy = "extracted_wrapped_contract_object_with_trailing_content"
+        elif wrapped:
+            strategy = "extracted_wrapped_contract_object"
+        elif trailing:
+            strategy = "extracted_contract_object_with_trailing_content"
+        return OutputRecoveryResult(
+            json_text=json.dumps(selected.value, ensure_ascii=False, indent=2),
+            strategy=strategy,
+            candidate_count=len(candidates),
+            selected_positions=(selected.position,),
+        )
+
+    completed = _close_only_missing_trailing_containers(raw_output)
+    if completed is not None:
+        return OutputRecoveryResult(
+            json_text=json.dumps(json.loads(completed), ensure_ascii=False, indent=2),
+            strategy="closed_missing_trailing_containers",
+            candidate_count=1,
+            selected_positions=(0,),
+        )
+    return None
+
+
+def normalize_visual_plan_schema_shapes(json_text: str) -> OutputRecoveryResult:
+    """Apply only lossless, schema-preserving normalizations to a parsed plan.
+
+    The one supported coercion joins a non-empty list of strings in
+    ``visual_brief.color_palette`` into the contract-required scalar string.
+    This preserves every supplied palette item and does not invent content.
+    All other type mismatches remain visible to the structural validator.
+    """
+    value = json.loads(json_text)
+    normalizations: list[str] = []
+    if isinstance(value, dict):
+        brief = value.get("visual_brief")
+        if isinstance(brief, dict):
+            palette = brief.get("color_palette")
+            if (
+                isinstance(palette, list)
+                and palette
+                and all(isinstance(item, str) and item.strip() for item in palette)
+            ):
+                brief["color_palette"] = ", ".join(item.strip() for item in palette)
+                normalizations.append("visual_brief.color_palette:list[str]->string_joined_with_comma")
+    return OutputRecoveryResult(
+        json_text=json.dumps(value, ensure_ascii=False, indent=2),
+        strategy="schema_shape_normalization" if normalizations else "unchanged",
+        candidate_count=1,
+        selected_positions=(),
+        normalizations=tuple(normalizations),
+    )
