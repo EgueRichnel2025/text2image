@@ -53,6 +53,19 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertEqual(metadata["enable_internet"], "true")
         self.assertEqual(metadata["machine_shape"], "NvidiaTeslaT4")
 
+    def test_large_model_cache_uses_kaggle_scratch_not_persistent_working_disk(self):
+        code = "\n".join(
+            "".join(cell.get("source", []))
+            for cell in MODULE.notebook()["cells"]
+        )
+        self.assertIn('SCRATCH_ROOT = Path("/kaggle/tmp/text2image_v0_3")', code)
+        self.assertIn('os.environ["HF_HUB_CACHE"] = str(HF_HUB_CACHE)', code)
+        self.assertIn('os.environ["HF_XET_CACHE"] = str(HF_XET_CACHE)', code)
+        self.assertIn('shutil.disk_usage(SCRATCH_ROOT).free', code)
+        self.assertIn('if scratch_free_gib < 36.0:', code)
+        self.assertIn('if working_free_gib < 2.0:', code)
+        self.assertNotIn('if free_disk_gib < 36.0:', code)
+
     def test_notebook_only_runs_preview_pipeline(self):
         code = "\n".join(
             "".join(cell.get("source", []))

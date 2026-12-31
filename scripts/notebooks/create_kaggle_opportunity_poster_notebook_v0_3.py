@@ -64,14 +64,48 @@ if not torch.cuda.is_available():
 gpu = torch.cuda.get_device_properties(0)
 gpu_name = gpu.name
 gpu_vram_gib = gpu.total_memory / (1024 ** 3)
-free_disk_gib = shutil.disk_usage("/kaggle/working").free / (1024 ** 3)
 print("GPU:", gpu_name)
 print(f"VRAM: {{gpu_vram_gib:.2f}} GiB")
-print(f"Espace libre /kaggle/working: {{free_disk_gib:.2f}} GiB")
 if gpu_vram_gib < 14.0:
     raise RuntimeError(f"GPU insuffisant : {{gpu_vram_gib:.2f}} GiB ; 14 GiB minimum requis.")
-if free_disk_gib < 36.0:
-    raise RuntimeError(f"Espace disque insuffisant avant téléchargement des poids : {{free_disk_gib:.2f}} GiB libres.")
+
+# Kaggle limite /kaggle/working à 20 GiB persistants. Z-Image-Turbo pèse
+# environ 32.9 GB : ses poids et caches doivent rester sur le scratch éphémère.
+SCRATCH_ROOT = Path("/kaggle/tmp/text2image_v0_3")
+SCRATCH_ROOT.mkdir(parents=True, exist_ok=True)
+HF_CACHE_ROOT = SCRATCH_ROOT / "huggingface"
+HF_HUB_CACHE = HF_CACHE_ROOT / "hub"
+HF_XET_CACHE = HF_CACHE_ROOT / "xet"
+HF_ASSETS_CACHE = HF_CACHE_ROOT / "assets"
+for cache_dir in (HF_HUB_CACHE, HF_XET_CACHE, HF_ASSETS_CACHE):
+    cache_dir.mkdir(parents=True, exist_ok=True)
+os.environ["HF_HOME"] = str(HF_CACHE_ROOT)
+os.environ["HF_HUB_CACHE"] = str(HF_HUB_CACHE)
+os.environ["HUGGINGFACE_HUB_CACHE"] = str(HF_HUB_CACHE)
+os.environ["HF_XET_CACHE"] = str(HF_XET_CACHE)
+os.environ["HF_ASSETS_CACHE"] = str(HF_ASSETS_CACHE)
+os.environ["TRANSFORMERS_CACHE"] = str(HF_HUB_CACHE)
+os.environ["XDG_CACHE_HOME"] = str(SCRATCH_ROOT / "xdg-cache")
+os.environ["TMPDIR"] = str(SCRATCH_ROOT / "tmp")
+Path(os.environ["XDG_CACHE_HOME"]).mkdir(parents=True, exist_ok=True)
+Path(os.environ["TMPDIR"]).mkdir(parents=True, exist_ok=True)
+os.environ["PIP_NO_CACHE_DIR"] = "1"
+
+scratch_free_gib = shutil.disk_usage(SCRATCH_ROOT).free / (1024 ** 3)
+working_free_gib = shutil.disk_usage("/kaggle/working").free / (1024 ** 3)
+print(f"Espace scratch /kaggle/tmp : {{scratch_free_gib:.2f}} GiB")
+print(f"Espace persistant /kaggle/working : {{working_free_gib:.2f}} GiB")
+if scratch_free_gib < 36.0:
+    raise RuntimeError(
+        f"Scratch Kaggle insuffisant : {{scratch_free_gib:.2f}} GiB libres ; "
+        "36 GiB minimum requis pour les poids Z-Image-Turbo et la marge de téléchargement."
+    )
+if working_free_gib < 2.0:
+    raise RuntimeError(
+        f"Espace persistant Kaggle insuffisant : {{working_free_gib:.2f}} GiB libres ; "
+        "2 GiB minimum requis pour le dépôt, les aperçus et l'archive finale."
+    )
+print("Cache du modèle Hugging Face :", os.environ["HF_HUB_CACHE"])
 
 REPO_DIR = Path("/kaggle/working/text2image")
 REPO_URL = "https://github.com/EgueRichnel2025/text2image.git"
