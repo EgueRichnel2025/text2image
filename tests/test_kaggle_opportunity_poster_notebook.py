@@ -37,7 +37,7 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn(MODULE.EXPECTED_COMMIT, code)
         self.assertEqual(
             MODULE.EXPECTED_COMMIT,
-            "8b5c2c4d312d54f17880d3900840796eec81fab2",
+            "00f7f2efa8945f0ce0f6f23e251758fa00a0b3c1",
         )
 
     def test_notebook_uses_t4_safe_offload_and_allocator_configuration(self):
@@ -53,6 +53,9 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn('"cpu_offload_mode": artwork_metadata["cpu_offload_mode"]', code)
         self.assertIn('"dtype": artwork_metadata["dtype"]', code)
         self.assertIn('"image_quality_gate": artwork_metadata["image_quality_gate"]', code)
+        self.assertIn("ImageStat.Stat(artwork_rgb).stddev", code)
+        self.assertIn('poster_sidecar["typography"]["font_file"]', code)
+        self.assertIn('poster_sidecar["detail_values_truncated_with_ellipsis"]', code)
         self.assertIn('"image_quality_gate"', code)
         self.assertIn('"image_quality_gate": artwork_metadata["image_quality_gate"]', code)
         self.assertNotIn("torch.float16", code)

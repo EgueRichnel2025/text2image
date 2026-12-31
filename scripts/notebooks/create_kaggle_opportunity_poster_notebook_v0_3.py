@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 NOTEBOOK_DIR = ROOT / "notebooks/kaggle/generation/v0_3_0"
 NOTEBOOK_NAME = "Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb"
-EXPECTED_COMMIT = "8b5c2c4d312d54f17880d3900840796eec81fab2"
+EXPECTED_COMMIT = "00f7f2efa8945f0ce0f6f23e251758fa00a0b3c1"
 
 
 def markdown(source: str) -> dict:
@@ -38,7 +38,7 @@ def notebook() -> dict:
 
 **Fiche de développement :** `TI-OPP-009` (hackathon). Cette exécution est une prévisualisation de recherche ; elle ne valide ni les faits de la fiche ni la qualité finale et n'autorise aucune publication.
 
-**Modèle :** `Tongyi-MAI/Z-Image-Turbo`, sans entraînement, sans changement de poids, 1024×576, 9 étapes du pipeline (8 forwards DiT), guidance 0.0. La T4 utilise BF16 lorsque PyTorch le déclare disponible (y compris son chemin d'émulation) afin d'éviter l'instabilité numérique FP16 ; sinon le script choisit FP32. Le déchargement séquentiel des couches vers le CPU limite la VRAM. Toute image noire ou quasi uniforme est rejetée avant composition. L'adaptateur QLoRA n'est pas utilisé dans cette génération.
+**Modèle :** `Tongyi-MAI/Z-Image-Turbo`, sans entraînement, sans changement de poids, 1024×576, 9 étapes du pipeline (8 forwards DiT), guidance 0.0. La T4 doit d'abord passer un test CUDA réel BF16 (matmul, LayerNorm et attention) ; si l'émulation ne passe pas, le script choisit FP32. FP16 est interdit sur cette architecture pour cette baseline. Le déchargement séquentiel limite la VRAM. Toute image noire ou quasi uniforme est rejetée avant composition. L'adaptateur QLoRA n'est pas utilisé.
 """
         ),
         code(
@@ -141,7 +141,7 @@ sys.path.insert(0, str(REPO_DIR / "src"))
         markdown(
             """## 1. Dépendances et révision du modèle
 
-On conserve le PyTorch CUDA fourni par Kaggle. Le script préfère BF16 si `torch.cuda.is_bf16_supported()` le permet (sur T4, cela peut passer par l'émulation PyTorch) et utilise FP32 en dernier recours ; il n'utilise pas FP16, connu pour produire des latents NaN et des images noires sur certaines architectures Turing/Volta. `enable_sequential_cpu_offload()` garde seulement les couches nécessaires sur le GPU. L'image générée doit aussi franchir un contrôle de variance/couleurs avant qu'un sidecar soit écrit. On résout une révision Hugging Face exacte avant le rendu.
+On conserve le PyTorch CUDA fourni par Kaggle. Avant de télécharger les poids, le générateur vérifie les vraies opérations CUDA BF16 (multiplication matricielle, LayerNorm et scaled-dot-product attention), et pas seulement la création d'un tenseur BF16. BF16 n'est retenu que si ces opérations s'exécutent et restent finies ; sinon le script utilise FP32. FP16 est proscrit pour Z-Image sur cette T4, car il peut provoquer des latents NaN et des images entièrement noires. Le déchargement séquentiel garde seulement les couches nécessaires sur le GPU. L'image doit franchir des contrôles de pixels avant composition. Une révision Hugging Face exacte est épinglée au run.
 """
         ),
         code(
@@ -174,7 +174,7 @@ Le gabarit sert à lier le prompt artistique à la fiche et au moteur de composi
 """
         ),
         code(
-            """from PIL import Image
+            """from PIL import Image, ImageStat
 from text2image.composition.opportunity_poster import render_opportunity_poster
 
 OPPORTUNITY_ID = "TI-OPP-009"
@@ -296,6 +296,14 @@ with Image.open(artwork_path) as artwork_image:
     artwork_image.load()
     if artwork_image.size != (1024, 576):
         raise RuntimeError(f"Dimensions artwork inattendues : {{artwork_image.size}}")
+    artwork_rgb = artwork_image.convert("RGB")
+    artwork_ranges = [high - low for low, high in artwork_rgb.getextrema()]
+    artwork_stddev = ImageStat.Stat(artwork_rgb).stddev
+    if max(artwork_ranges, default=0) < 8 or sum(artwork_stddev) / 3 < 2.0:
+        raise RuntimeError(
+            f"Le fond généré est noir ou quasi uniforme : ranges={{artwork_ranges}}, "
+            f"stddev={{artwork_stddev}}"
+        )
 with Image.open(final_poster_path) as poster_image:
     poster_image.load()
     if poster_image.size != (1600, 900):
@@ -308,6 +316,15 @@ if poster_sidecar["artwork_sha256"] != sha256_file(artwork_path):
     raise RuntimeError("Le poster final ne référence pas le PNG artwork exact.")
 if poster_sidecar["brand_asset"]["sha256"] != "f2d9bb74629dc0465172e96f7f7af15d1765c3d911bd8f2d01fc8809362a3b21":
     raise RuntimeError("L'empreinte de l'icône carrée EventLink n'est pas celle de l'asset approuvé.")
+if poster_sidecar["title_truncated"] or poster_sidecar["description_truncated_with_ellipsis"]:
+    raise RuntimeError("Le titre ou la description a été tronqué.")
+if poster_sidecar["detail_values_truncated_with_ellipsis"]:
+    raise RuntimeError("Un détail factuel a été tronqué.")
+font_path = Path(poster_sidecar["typography"]["font_file"])
+if not font_path.is_file() or poster_sidecar["typography"]["bitmap_fallback_allowed"]:
+    raise RuntimeError("La police scalable Unicode du poster est absente ou non conforme.")
+if poster_sidecar["typography"]["unicode_glyph_validation"] != "passed":
+    raise RuntimeError("Le contrôle des glyphes Unicode n'a pas été validé.")
 
 run_record = {{
     "schema_version": "1.0",
@@ -322,6 +339,9 @@ run_record = {{
     "cpu_offload_mode": artwork_metadata["cpu_offload_mode"],
     "dtype": artwork_metadata["dtype"],
     "image_quality_gate": artwork_metadata["image_quality_gate"],
+    "artwork_channel_ranges": artwork_ranges,
+    "artwork_channel_stddev": [round(value, 3) for value in artwork_stddev],
+    "typography": poster_sidecar["typography"],
     "seed": artwork_metadata["seed"],
     "gpu_name": gpu_name,
     "gpu_vram_gib": round(gpu_vram_gib, 3),
