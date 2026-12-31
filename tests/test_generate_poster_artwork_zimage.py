@@ -235,32 +235,46 @@ class ZImageDtypeSelectionTests(unittest.TestCase):
         spec.loader.exec_module(module)
         return module
 
-    def test_tesla_t4_uses_bf16_emulation_instead_of_unstable_fp16(self):
-        module = self.load_base_module()
-        cuda = SimpleNamespace(
-            get_device_capability=lambda _device: (7, 5),
-            is_bf16_supported=lambda: True,
-        )
-        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16", float32="fp32")
-        self.assertEqual(module._select_inference_dtype(torch), "bf16")
-
-    def test_gpu_without_bf16_uses_fp32_not_fp16(self):
-        module = self.load_base_module()
-        cuda = SimpleNamespace(
-            get_device_capability=lambda _device: (7, 0),
-            is_bf16_supported=lambda: False,
-        )
-        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16", float32="fp32")
-        self.assertEqual(module._select_inference_dtype(torch), "fp32")
-
-    def test_ampere_gpu_uses_bf16_when_natively_supported(self):
+    def test_ampere_gpu_uses_native_bf16_without_emulation_probe(self):
         module = self.load_base_module()
         cuda = SimpleNamespace(
             get_device_capability=lambda _device: (8, 0),
             is_bf16_supported=lambda: True,
         )
-        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float16="fp16", float32="fp32")
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float32="fp32")
         self.assertEqual(module._select_inference_dtype(torch), "bf16")
+
+    def test_turing_gpu_uses_bf16_only_after_operation_probe(self):
+        module = self.load_base_module()
+        cuda = SimpleNamespace(
+            get_device_capability=lambda _device: (7, 5),
+            is_bf16_supported=lambda: True,
+        )
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float32="fp32")
+        with patch.object(module, "_probe_bf16_inference_kernels", return_value=True) as probe:
+            self.assertEqual(module._select_inference_dtype(torch), "bf16")
+        probe.assert_called_once_with(torch)
+
+    def test_turing_gpu_uses_fp32_if_bf16_probe_fails(self):
+        module = self.load_base_module()
+        cuda = SimpleNamespace(
+            get_device_capability=lambda _device: (7, 5),
+            is_bf16_supported=lambda: True,
+        )
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float32="fp32")
+        with patch.object(module, "_probe_bf16_inference_kernels", side_effect=RuntimeError("kernel unsupported")):
+            self.assertEqual(module._select_inference_dtype(torch), "fp32")
+
+    def test_turing_gpu_uses_fp32_if_bf16_storage_is_not_supported(self):
+        module = self.load_base_module()
+        cuda = SimpleNamespace(
+            get_device_capability=lambda _device: (7, 5),
+            is_bf16_supported=lambda: False,
+        )
+        torch = SimpleNamespace(cuda=cuda, bfloat16="bf16", float32="fp32")
+        with patch.object(module, "_probe_bf16_inference_kernels") as probe:
+            self.assertEqual(module._select_inference_dtype(torch), "fp32")
+        probe.assert_not_called()
 
 
 if __name__ == "__main__":

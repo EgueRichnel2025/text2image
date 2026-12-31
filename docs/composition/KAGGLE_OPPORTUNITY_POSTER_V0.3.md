@@ -4,7 +4,7 @@
 
 Run one complete `TI-OPP-009` poster-preview pipeline on a Kaggle Tesla T4:
 
-1. Clone Text2Image at the exact inference-fix commit `8b5c2c4d312d54f17880d3900840796eec81fab2` (based on the merged poster compositor and Kaggle scratch-cache fix).
+1. Clone Text2Image at the exact inference-fix commit `00f7f2efa8945f0ce0f6f23e251758fa00a0b3c1` (based on the merged poster compositor and Kaggle scratch-cache fix).
 2. Load the pilot source record and compose a layout-only preview to bind the source, artwork prompt and official application icon.
 3. Generate one text-free 1024×576 background with `Tongyi-MAI/Z-Image-Turbo`.
 4. Validate the generated-artwork sidecar and compose the final 1600×900 poster with exact source copy and the verified EventLink application-icon signature.
@@ -18,7 +18,7 @@ The QLoRA planner is not invoked. No training or weight modification takes place
 - Notebook: `notebooks/kaggle/generation/v0_3_0/Text2Image_EventLink_Opportunity_Poster_Kaggle_V0_3.ipynb`
 - Metadata: `notebooks/kaggle/generation/v0_3_0/kernel-metadata.json`
 - GPU: Tesla T4; minimum detected VRAM: 14 GiB
-- Precision on T4: BF16 when `torch.cuda.is_bf16_supported()` reports support (PyTorch may emulate BF16 on Turing); FP32 fallback if BF16 tensors are unavailable. FP16 is deliberately avoided because Z-Image can overflow and produce all-black outputs on Turing/Volta devices.
+- Precision on T4: BF16 only after a real CUDA probe (matmul, LayerNorm and scaled-dot-product attention) returns finite values; FP32 fallback when the BF16 kernel probe fails. FP16 is disabled for this baseline because Z-Image can overflow and produce all-black outputs on Turing/Volta devices.
 - Inference memory strategy: sequential, layer-level CPU offload; slower than model-level offload but avoids keeping the full transformer on the 14.56 GiB GPU
 - Output sanity gate: reject a generated PNG with near-zero channel range/variance before writing the image sidecar; compositor independently rejects degenerate or black source artwork
 - Typography: use scalable Unicode-capable Lato/DejaVu/Noto/FreeSans/Liberation fonts; never fall back to Pillow's tiny bitmap font, and fail closed if no suitable font is installed
