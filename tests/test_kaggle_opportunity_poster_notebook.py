@@ -129,12 +129,23 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
             for cell in notebook["cells"]
             if cell["cell_type"] == "code"
         )
-        self.assertIn("FAIL-CLOSED VISUAL REVIEW", code)
-        self.assertIn("Après inspection de l\'image ci-dessus", code)
-        self.assertIn('visual_decision != "APPROVE_ARTWORK"', code)
-        self.assertLess(code.index('visual_decision != "APPROVE_ARTWORK"'), code.index("final_poster_path ="))
+        self.assertIn("FAIL-CLOSED ART-DIRECTION REVIEW", code)
+        self.assertIn("ARTWORK_REVIEW_CHECKS", code)
+        self.assertIn("source_grounded_concept", code)
+        self.assertIn("no_text_or_pseudo_text", code)
+        self.assertIn("professional_render_finish", code)
+        self.assertIn("artwork_visual_review_record", code)
+        self.assertIn("artwork_review_path.write_text", code)
+        self.assertIn("rejected_archive_path", code)
+        self.assertIn("drive_rejected_archive", code)
+        self.assertIn("rejected_artifacts", code)
+        self.assertIn('"artwork_sha256": artwork_sha256', code)
+        self.assertIn('else "rejected"', code)
+        self.assertIn('visual_decision == "APPROVE_ARTWORK"', code)
+        self.assertLess(code.index("artwork_review_path.write_text"), code.index("final_poster_path ="))
+        self.assertLess(code.index("shutil.copy2(rejected_archive_path"), code.index("final_poster_path ="))
         self.assertIn("Aucun poster final ne sera créé", code)
-        self.assertIn('EXPECTED_COMMIT = "f7eac17c7fe3f5e6b8f65389d653addd108b9121"', code)
+        self.assertIn('EXPECTED_COMMIT = "309df5da494b99a0e6af7bfe779c491d12144bba"', code)
 
     def test_artwork_prompt_forbids_text_bearing_objects_and_collage(self):
         source = (ROOT / "src/text2image/composition/opportunity_poster.py").read_text(encoding="utf-8")
