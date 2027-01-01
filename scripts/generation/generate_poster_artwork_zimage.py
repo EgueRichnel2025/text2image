@@ -34,6 +34,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--height", type=int, default=DEFAULT_HEIGHT)
     parser.add_argument("--seed", type=int, default=20261231)
     parser.add_argument("--revision", help="Optional pinned Hugging Face model revision.")
+    parser.add_argument("--model-id", default=MODEL_ID, help="Hugging Face Diffusers pipeline repository.")
+    parser.add_argument(
+        "--model-placement",
+        choices=("sequential_cpu_offload", "model_cpu_offload"),
+        default="sequential_cpu_offload",
+        help="Offload mode; model-level offload is preferred for the compact 4-bit Colab checkpoint.",
+    )
     parser.add_argument("--overwrite", action="store_true")
     return parser.parse_args()
 
@@ -110,11 +117,31 @@ def main() -> int:
     import torch
     from PIL import Image, ImageStat
 
+    model_id = args.model_id
+    use_sequential_offload = args.model_placement == "sequential_cpu_offload"
+    ram_available_before_gib = None
+    try:
+        with open("/proc/meminfo", "r", encoding="utf-8") as memory_info:
+            for line in memory_info:
+                if line.startswith("MemAvailable:"):
+                    ram_available_before_gib = int(line.split()[1]) / (1024 ** 2)
+                    break
+    except OSError:
+        pass
+    if ram_available_before_gib is not None:
+        print(f"RAM disponible avant chargement du modèle : {ram_available_before_gib:.2f} Gio", flush=True)
+    free_vram_bytes, total_vram_bytes = torch.cuda.mem_get_info(0)
+    print(
+        "VRAM avant chargement du modèle : "
+        f"{free_vram_bytes / 1024**3:.2f} Gio libres / {total_vram_bytes / 1024**3:.2f} Gio",
+        flush=True,
+    )
     pipe, dtype_name = build_pipeline(
         torch,
         args.revision,
-        sequential_cpu_offload=True,
+        sequential_cpu_offload=use_sequential_offload,
         low_cpu_mem_usage=True,
+        model_id=model_id,
     )
     started = time.perf_counter()
     try:
@@ -157,7 +184,7 @@ def main() -> int:
             "source_record_sha256": source_record_sha256,
             "poster_metadata_sha256": _sha256(poster_metadata_path.read_bytes()),
             "artwork_prompt_sha256": prompt_sha256,
-            "model_id": MODEL_ID,
+            "model_id": model_id,
             "model_revision": args.revision or "default-at-run-time",
             "seed": args.seed,
             "width": artwork.width,
@@ -165,7 +192,7 @@ def main() -> int:
             "num_inference_steps": DEFAULT_STEPS,
             "guidance_scale": DEFAULT_GUIDANCE,
             "dtype": dtype_name,
-            "cpu_offload_mode": "sequential",
+            "cpu_offload_mode": "sequential" if use_sequential_offload else "model",
             "image_quality_gate": "passed_non_degenerate_rgb",
             "gpu_name": torch.cuda.get_device_name(0),
             "peak_gpu_memory_gib": round(torch.cuda.max_memory_allocated(0) / 1024**3, 3),

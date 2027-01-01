@@ -52,6 +52,9 @@ class FakeGenerator:
 
 
 class FakeCuda:
+    def mem_get_info(self, device):
+        return (8 * 1024**3, 16 * 1024**3)
+
     def reset_peak_memory_stats(self, device):
         self.reset_device = device
 
@@ -162,6 +165,32 @@ class GeneratePosterArtworkTests(unittest.TestCase):
         self.run_cli(module, build_pipeline=fake_builder)
         self.assertIs(observed.get("sequential_cpu_offload"), True)
         self.assertIs(observed.get("low_cpu_mem_usage"), True)
+
+    def test_compact_checkpoint_can_select_model_level_cpu_offload_and_records_model_id(self):
+        module = load_module()
+        observed = {}
+
+        def fake_builder(*args, **kwargs):
+            observed.update(kwargs)
+            return FakePipeline(), "test-dtype"
+
+        model_id = "unsloth/Z-Image-Turbo-unsloth-bnb-4bit"
+        self.run_cli(
+            module,
+            extra_args=[
+                "--model-id", model_id,
+                "--model-placement", "model_cpu_offload",
+                "--revision", "test-model-revision",
+            ],
+            build_pipeline=fake_builder,
+        )
+        self.assertEqual(observed.get("model_id"), model_id)
+        self.assertIs(observed.get("sequential_cpu_offload"), False)
+        self.assertIs(observed.get("low_cpu_mem_usage"), True)
+        metadata = json.loads(self.output.with_suffix(".json").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["model_id"], model_id)
+        self.assertEqual(metadata["model_revision"], "test-model-revision")
+        self.assertEqual(metadata["cpu_offload_mode"], "model")
 
     def test_modified_prompt_is_rejected_before_gpu_loading(self):
         module = load_module()

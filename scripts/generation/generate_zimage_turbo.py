@@ -140,6 +140,7 @@ def build_pipeline(
     *,
     sequential_cpu_offload: bool = False,
     low_cpu_mem_usage: bool = True,
+    model_id: str = MODEL_ID,
 ) -> tuple[Any, str]:
     if not torch.cuda.is_available():
         raise RuntimeError(
@@ -163,10 +164,10 @@ def build_pipeline(
         kwargs["revision"] = revision
 
     print(
-        f"Loading {MODEL_ID} with dtype={dtype} on {torch.cuda.get_device_name(0)} "
+        f"Loading {model_id} with dtype={dtype} on {torch.cuda.get_device_name(0)} "
         f"(low_cpu_mem_usage={low_cpu_mem_usage}, safetensors=True)"
     )
-    pipe = ZImagePipeline.from_pretrained(MODEL_ID, **kwargs)
+    pipe = ZImagePipeline.from_pretrained(model_id, **kwargs)
     # Model-level offload keeps the active transformer entirely on the GPU.
     # The large Z-Image transformer can exceed a 16 GiB T4 once activations
     # are allocated, so the poster path can opt into leaf-level sequential
