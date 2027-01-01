@@ -139,6 +139,7 @@ def build_pipeline(
     revision: str | None = None,
     *,
     sequential_cpu_offload: bool = False,
+    low_cpu_mem_usage: bool = True,
 ) -> tuple[Any, str]:
     if not torch.cuda.is_available():
         raise RuntimeError(
@@ -151,14 +152,20 @@ def build_pipeline(
     # Keep Z-Image's activation range: BF16 when PyTorch supports it (including
     # emulation on Turing), otherwise FP32. Do not silently fall back to FP16.
     dtype = _select_inference_dtype(torch)
+    # Meta-device initialization + streamed safetensors loading avoids the
+    # extra full-size random model copy that can exhaust Colab host RAM.
     kwargs: dict[str, Any] = {
         "dtype": dtype,
-        "low_cpu_mem_usage": False,
+        "low_cpu_mem_usage": low_cpu_mem_usage,
+        "use_safetensors": True,
     }
     if revision:
         kwargs["revision"] = revision
 
-    print(f"Loading {MODEL_ID} with dtype={dtype} on {torch.cuda.get_device_name(0)}")
+    print(
+        f"Loading {MODEL_ID} with dtype={dtype} on {torch.cuda.get_device_name(0)} "
+        f"(low_cpu_mem_usage={low_cpu_mem_usage}, safetensors=True)"
+    )
     pipe = ZImagePipeline.from_pretrained(MODEL_ID, **kwargs)
     # Model-level offload keeps the active transformer entirely on the GPU.
     # The large Z-Image transformer can exceed a 16 GiB T4 once activations

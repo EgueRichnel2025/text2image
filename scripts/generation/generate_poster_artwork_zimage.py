@@ -111,7 +111,10 @@ def main() -> int:
     from PIL import Image, ImageStat
 
     pipe, dtype_name = build_pipeline(
-        torch, args.revision, sequential_cpu_offload=True
+        torch,
+        args.revision,
+        sequential_cpu_offload=True,
+        low_cpu_mem_usage=True,
     )
     started = time.perf_counter()
     try:
