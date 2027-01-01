@@ -15,6 +15,31 @@ from .review import FactualReviewError, validate_factual_approval
 
 ImageRating = Literal["pass", "partial", "fail"]
 _VALID_RATINGS = {"pass", "partial", "fail"}
+VISUAL_CHECKLIST_VERSION = "eventlink-art-direction-v1.0"
+VISUAL_CHECK_KEYS = (
+    "event_specific_hero",
+    "single_coherent_scene",
+    "clear_visual_hierarchy",
+    "typography_safe_area",
+    "eventlink_category_identity",
+    "no_text_or_pseudo_text",
+    "no_ui_collage_or_text_bearing_props",
+    "poster_typography_legibility",
+    "brand_signature_placement",
+    "professional_render_finish",
+)
+VISUAL_CHECK_DESCRIPTIONS = {
+    "event_specific_hero": "The dominant subject clearly expresses this opportunity's real activity.",
+    "single_coherent_scene": "The image shows one coherent scene, not a collage, grid, or multiple mini-scenes.",
+    "clear_visual_hierarchy": "One hero subject dominates and supporting elements remain limited and subordinate.",
+    "typography_safe_area": "A naturally integrated calm area remains for the later title and short copy.",
+    "eventlink_category_identity": "The official EventLink category color is recognisable without overwhelming the scene.",
+    "no_text_or_pseudo_text": "There is no generated text, pseudo-writing, letters, numbers, logo, watermark, or accidental glyph.",
+    "no_ui_collage_or_text_bearing_props": "There are no distracting screens, dashboards, cards, signs, documents, or other text-bearing props.",
+    "poster_typography_legibility": "On a composed poster, the title and short copy are readable, correctly rendered, unclipped, and well-spaced; on raw artwork, no unintended copy is present.",
+    "brand_signature_placement": "The official EventLink app icon, when composited, is discreet, correctly placed, and does not compete with the event's hero subject; raw artwork has no invented brand mark.",
+    "professional_render_finish": "The composition is balanced and polished, without major distortions, duplication, clutter, or visible artifacts.",
+}
 
 
 class ImageReviewError(ValueError):
@@ -257,12 +282,30 @@ def _snapshot_generated_image(artifact_dir: Path) -> dict[str, Any]:
     }
 
 
+def _validate_visual_checks(value: Any) -> dict[str, bool]:
+    """Require an explicit human PASS/FAIL judgement for every art-direction check."""
+    if not isinstance(value, dict):
+        raise ImageReviewError("visual_checks_must_be_object")
+    missing = sorted(set(VISUAL_CHECK_KEYS) - set(value))
+    extra = sorted(set(value) - set(VISUAL_CHECK_KEYS))
+    if missing:
+        raise ImageReviewError("visual_checks_missing:" + ",".join(missing))
+    if extra:
+        raise ImageReviewError("visual_checks_unknown:" + ",".join(extra))
+    invalid = [key for key in VISUAL_CHECK_KEYS if type(value[key]) is not bool]
+    if invalid:
+        raise ImageReviewError("visual_checks_must_be_boolean:" + ",".join(invalid))
+    return {key: value[key] for key in VISUAL_CHECK_KEYS}
+
+
 def _decision_from_ratings(
-    factual_fidelity: ImageRating, visual_quality: ImageRating
+    factual_fidelity: ImageRating,
+    visual_quality: ImageRating,
+    visual_checks: dict[str, bool],
 ) -> Literal["approved", "needs_revision", "rejected"]:
     if "fail" in {factual_fidelity, visual_quality}:
         return "rejected"
-    if "partial" in {factual_fidelity, visual_quality}:
+    if "partial" in {factual_fidelity, visual_quality} or not all(visual_checks.values()):
         return "needs_revision"
     return "approved"
 
@@ -275,12 +318,13 @@ def record_image_review(
     factual_notes: str,
     visual_quality: ImageRating,
     visual_notes: str,
+    visual_checks: dict[str, bool],
 ) -> dict[str, Any]:
     """Record a human image review without overwriting an earlier decision.
 
-    The final decision is derived from the two independent ratings:
-    any FAIL -> rejected; otherwise any PARTIAL -> needs_revision; both PASS
-    -> approved.
+    Approval requires both ratings to PASS and every explicit art-direction
+    checklist item to be True. A failed checklist item blocks approval and
+    produces needs_revision; a FAIL rating rejects the image.
     """
     if not isinstance(reviewer, str) or not reviewer.strip():
         raise ImageReviewError("reviewer_must_be_nonempty")
@@ -292,6 +336,7 @@ def record_image_review(
         raise ImageReviewError("factual_notes_must_be_nonempty")
     if not isinstance(visual_notes, str) or not visual_notes.strip():
         raise ImageReviewError("visual_notes_must_be_nonempty")
+    validated_visual_checks = _validate_visual_checks(visual_checks)
 
     directory = Path(artifact_dir).expanduser().resolve()
     review_path = directory / "image_review.json"
@@ -299,9 +344,14 @@ def record_image_review(
         raise ImageReviewError("image_review_already_recorded_refusing_to_overwrite")
 
     snapshot = _snapshot_generated_image(directory)
-    decision = _decision_from_ratings(factual_fidelity, visual_quality)
+    decision = _decision_from_ratings(
+        factual_fidelity, visual_quality, validated_visual_checks
+    )
+    failed_visual_checks = [
+        key for key, passed in validated_visual_checks.items() if not passed
+    ]
     review = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "review_type": "post_generation_image_review",
         "decision": decision,
         "reviewer": reviewer.strip(),
@@ -327,12 +377,17 @@ def record_image_review(
             "visual_quality": visual_quality,
             "visual_notes": visual_notes.strip(),
         },
+        "visual_checklist_version": VISUAL_CHECKLIST_VERSION,
+        "visual_checks": validated_visual_checks,
+        "visual_check_descriptions": VISUAL_CHECK_DESCRIPTIONS,
+        "failed_visual_checks": failed_visual_checks,
         "artifact_fingerprints": snapshot["fingerprints"],
         "decision_rule": {
-            "version": "1.0",
-            "fail": "rejected",
-            "partial_without_fail": "needs_revision",
-            "both_pass": "approved",
+            "version": "1.1",
+            "any_fail_rating": "rejected",
+            "any_partial_rating": "needs_revision",
+            "any_failed_visual_check": "needs_revision",
+            "approved_requires_all_ratings_pass_and_all_visual_checks_true": True,
         },
         "pre_generation_factual_reviewer": snapshot["reviewer_factual_approval"],
     }
@@ -349,6 +404,7 @@ def record_image_review(
         "decision": decision,
         "reviewer": review["reviewer"],
         "reviewed_at_utc": review["reviewed_at_utc"],
+        "failed_visual_checks": failed_visual_checks,
     }
     manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
@@ -413,7 +469,26 @@ def validate_image_review(artifact_dir: str | Path) -> dict[str, Any]:
         if reviewed_image.get(key) != snapshot[snapshot_key]:
             raise ImageReviewError(f"reviewed_image_metadata_changed:{key}")
 
-    expected_decision = _decision_from_ratings(factual_rating, visual_rating)
+    if review.get("visual_checklist_version") != VISUAL_CHECKLIST_VERSION:
+        raise ImageReviewError("image_review_visual_checklist_version_mismatch")
+    visual_checks = _validate_visual_checks(review.get("visual_checks"))
+    descriptions = review.get("visual_check_descriptions")
+    if (
+        not isinstance(descriptions, dict)
+        or set(descriptions) != set(VISUAL_CHECK_KEYS)
+        or any(not isinstance(item, str) or not item.strip() for item in descriptions.values())
+    ):
+        raise ImageReviewError("image_review_visual_check_descriptions_invalid")
+    failed_visual_checks = [
+        key for key, passed in visual_checks.items() if not passed
+    ]
+    if review.get("failed_visual_checks") != failed_visual_checks:
+        raise ImageReviewError("image_review_failed_visual_checks_mismatch")
+    if record.get("failed_visual_checks") != failed_visual_checks:
+        raise ImageReviewError("manifest_failed_visual_checks_mismatch")
+    expected_decision = _decision_from_ratings(
+        factual_rating, visual_rating, visual_checks
+    )
     if review.get("decision") != expected_decision or record.get("decision") != expected_decision:
         raise ImageReviewError("image_review_decision_mismatch")
     if record.get("reviewer") != review.get("reviewer"):

@@ -1,0 +1,12 @@
+{
+  "event_specific_hero": false,
+  "single_coherent_scene": false,
+  "clear_visual_hierarchy": false,
+  "typography_safe_area": false,
+  "eventlink_category_identity": false,
+  "no_text_or_pseudo_text": false,
+  "no_ui_collage_or_text_bearing_props": false,
+  "poster_typography_legibility": false,
+  "brand_signature_placement": false,
+  "professional_render_finish": false
+}

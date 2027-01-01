@@ -13,10 +13,12 @@ from text2image.planner.prompts import (
     SYSTEM_PROMPT_V0_6,
     SYSTEM_PROMPT_V0_7,
     SYSTEM_PROMPT_V0_8,
+    SYSTEM_PROMPT_V0_9,
     REPAIR_SYSTEM_PROMPT_V0_4_1,
     REPAIR_SYSTEM_PROMPT_V0_5,
     REPAIR_SYSTEM_PROMPT_V0_6,
     REPAIR_SYSTEM_PROMPT_V0_7,
+    REPAIR_SYSTEM_PROMPT_V0_9,
 )
 
 
@@ -31,11 +33,14 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn("un seul objet JSON valide", SYSTEM_PROMPT_V0_2)
 
     def test_active_prompt_restores_exact_json_object_contract(self):
-        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_8)
-        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "event_specific_campaign_v0.8")
+        self.assertIs(ACTIVE_SYSTEM_PROMPT, SYSTEM_PROMPT_V0_9)
+        self.assertEqual(ACTIVE_SYSTEM_PROMPT_VERSION, "event_specific_art_direction_v0.9")
         self.assertIn("IDENTITÉ EVENTLINK", ACTIVE_SYSTEM_PROMPT)
         self.assertIn("PAS DE STYLE UNIVERSEL", ACTIVE_SYSTEM_PROMPT)
         self.assertIn("SOBRIÉTÉ VISUELLE", ACTIVE_SYSTEM_PROMPT)
+        self.assertIn("PROCESSUS DE DIRECTION ARTISTIQUE V0.9", ACTIVE_SYSTEM_PROMPT)
+        self.assertIn("CONCEPT HÉRO", ACTIVE_SYSTEM_PROMPT)
+        self.assertIn("AUTOCONTRÔLE DU BRIEF", ACTIVE_SYSTEM_PROMPT)
         for required_rule in (
             "ÉTAT DE LA BOURSE OU DE LA SÉLECTION",
             "IDENTITÉ ET DESTINATION",
@@ -73,6 +78,8 @@ class PlannerRuntimeImportTests(unittest.TestCase):
         self.assertIn("grounded_coherence_v0.6", PROMPT_VERSIONS)
         self.assertIn("grounded_coherence_v0.7", PROMPT_VERSIONS)
         self.assertIn("event_specific_campaign_v0.8", PROMPT_VERSIONS)
+        self.assertIn("event_specific_art_direction_v0.9", PROMPT_VERSIONS)
+        self.assertIn("RÉPARATION DE DIRECTION ARTISTIQUE V0.9", REPAIR_SYSTEM_PROMPT_V0_9)
         self.assertIn("color_palette : UNE SEULE CHAÎNE JSON NON VIDE", SYSTEM_PROMPT_V0_7)
         self.assertIn("Jamais un tableau", SYSTEM_PROMPT_V0_7)
         self.assertIn("color_palette est TOUJOURS une seule chaîne", REPAIR_SYSTEM_PROMPT_V0_7)
