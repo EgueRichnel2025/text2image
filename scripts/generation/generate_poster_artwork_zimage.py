@@ -184,6 +184,7 @@ def main() -> int:
             "source_record_sha256": source_record_sha256,
             "poster_metadata_sha256": _sha256(poster_metadata_path.read_bytes()),
             "artwork_prompt_sha256": prompt_sha256,
+            "artwork_prompt_version": poster_metadata.get("artwork_prompt_version"),
             "model_id": model_id,
             "model_revision": args.revision or "default-at-run-time",
             "seed": args.seed,
