@@ -145,7 +145,7 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertLess(code.index("artwork_review_path.write_text"), code.index("final_poster_path ="))
         self.assertLess(code.index("shutil.copy2(rejected_archive_path"), code.index("final_poster_path ="))
         self.assertIn("Aucun poster final ne sera créé", code)
-        self.assertIn('EXPECTED_COMMIT = "8bfbf56f1eecf79a2cdc69817e341542ec49d401"', code)
+        self.assertIn('EXPECTED_COMMIT = "c2c070e098bfa2977f53dee906d896e2d7acd52f"', code)
 
     def test_artwork_prompt_stays_visual_and_avoids_layout_bait(self):
         source = (ROOT / "src/text2image/composition/opportunity_poster.py").read_text(encoding="utf-8")
