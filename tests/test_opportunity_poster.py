@@ -96,11 +96,12 @@ class OpportunityPosterCopyTests(unittest.TestCase):
     def test_artwork_prompt_describes_a_scene_without_leaking_poster_copy(self):
         source = sample_source()
         prompt = build_poster_artwork_prompt(source)
-        self.assertIn("five distinct, precision-made modules", prompt)
-        self.assertIn("prototype", prompt)
+        self.assertIn("human-centred AI innovation campaign", prompt)
+        self.assertIn("tangible, elegant prototype", prompt)
+        self.assertIn("intelligent solution", prompt)
         self.assertIn("amethyst-violet accents", prompt)
-        self.assertIn("single continuous scene", prompt)
-        self.assertIn("no writing or branding", prompt.lower())
+        self.assertIn("one continuous, cinematic scene", prompt)
+        self.assertIn("no text, letters, numbers", prompt.lower())
         self.assertNotIn("screens", prompt.lower())
         self.assertNotIn("dashboard", prompt.lower())
         self.assertNotIn("panel", prompt.lower())
@@ -115,6 +116,28 @@ class OpportunityPosterCopyTests(unittest.TestCase):
         self.assertNotIn("UNTRUSTED_SOURCE_DATA_JSON", prompt)
         self.assertNotIn(source["notes"], prompt)
 
+
+    def test_hackathon_art_direction_is_driven_by_source_activity_not_category_template(self):
+        source = sample_source()
+        prompt = build_poster_artwork_prompt(source)
+        self.assertIn("human-centred AI innovation campaign", prompt)
+        self.assertIn("small diverse team", prompt)
+        self.assertIn("intelligent solution", prompt)
+        self.assertNotIn("five distinct", prompt)
+        self.assertNotIn("sculptural prototype", prompt)
+
+    def test_non_ai_hackathon_does_not_receive_ai_specific_visual_concept(self):
+        source = sample_source()
+        source["title"] = "Climate Solutions Challenge"
+        source["description"] = (
+            "Participants work in teams to design and build a practical water-saving "
+            "demonstration for local communities."
+        )
+        source["domains"] = ["Climate adaptation", "Water conservation"]
+        prompt = build_poster_artwork_prompt(source)
+        self.assertIn("real-world problem", prompt)
+        self.assertNotIn("machine intelligence", prompt)
+        self.assertNotIn("AI innovation", prompt)
 
     def test_hackathon_highlights_are_extracted_only_from_published_facts(self):
         source = {
@@ -371,7 +394,7 @@ class OpportunityPosterRenderTests(unittest.TestCase):
                 metadata["artwork_sha256"], hashlib.sha256(artwork.read_bytes()).hexdigest()
             )
             self.assertEqual(metadata["visual_artwork"], "supplied_text_free_image")
-            self.assertEqual(metadata["artwork_prompt_version"], "semantic_scene_v1.0")
+            self.assertEqual(metadata["artwork_prompt_version"], "source_grounded_campaign_v1.1")
             self.assertTrue(metadata["artwork_provenance_verified"])
             self.assertEqual(
                 metadata["artwork_origin_poster_metadata_sha256"], "a" * 64

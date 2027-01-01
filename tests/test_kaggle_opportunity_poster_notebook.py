@@ -152,14 +152,14 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         start = source.index("def build_poster_artwork_prompt(")
         end = source.index("\n\ndef _font(", start)
         prompt_builder = source[start:end].casefold()
-        self.assertIn("one dominant focal point", prompt_builder)
-        self.assertIn("no writing or branding", prompt_builder)
+        self.assertIn("one unmistakable event-specific idea", prompt_builder)
+        self.assertIn("no text, letters, numbers", prompt_builder)
         self.assertIn("one uninterrupted physical scene", prompt_builder)
         self.assertNotIn("screens", prompt_builder)
         self.assertNotIn("dashboard", prompt_builder)
         self.assertNotIn("panel", prompt_builder)
         self.assertNotIn("collage", prompt_builder)
-        self.assertIn('ARTWORK_PROMPT_VERSION = "semantic_scene_v1.0"', source)
+        self.assertIn('ARTWORK_PROMPT_VERSION = "source_grounded_campaign_v1.1"', source)
 
 
 if __name__ == "__main__":

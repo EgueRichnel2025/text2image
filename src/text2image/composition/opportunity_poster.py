@@ -29,7 +29,7 @@ from text2image.composition.branding import (
 )
 
 POSTER_RENDERER_VERSION = "0.3.0"
-ARTWORK_PROMPT_VERSION = "semantic_scene_v1.0"
+ARTWORK_PROMPT_VERSION = "source_grounded_campaign_v1.1"
 CANVAS_SIZE = (1600, 900)
 
 
@@ -286,7 +286,7 @@ def build_poster_call_to_action(source_record: dict[str, Any]) -> dict[str, str]
 
 
 def build_poster_artwork_prompt(source_record: dict[str, Any]) -> str:
-    """Build a compact visual-scene prompt without leaking poster copy or metadata."""
+    """Build a source-grounded campaign-art prompt without leaking poster copy."""
     from text2image.pipeline.source import normalize_opportunity
 
     source = normalize_opportunity(source_record)
@@ -308,56 +308,95 @@ def build_poster_artwork_prompt(source_record: dict[str, Any]) -> str:
         "a restrained accent color drawn from the event's visual identity",
     )
 
-    # Give the image model a visual subject, not the source record itself.
-    # In particular, do not send titles, organizer names, category labels,
-    # hexadecimal codes, JSON keys, or explanatory prompt headings: the
-    # rejected TI-OPP-009 artwork visibly reproduced those strings as signage.
-    if "hackathon" in category:
+    # Interpret the actual published activity, not merely the EventLink category.
+    # Never forward raw source copy, names, labels, URLs or metadata to the image model.
+    semantic_text = " ".join(
+        str(source.get(key) or "")
+        for key in ("title", "description", "theme", "objectives", "domains", "topics")
+    ).casefold()
+    semantic_text = re.sub(r"[^a-z0-9à-ÿ]+", " ", semantic_text)
+    is_hackathon = "hackathon" in category or "hackathon" in semantic_text
+    is_ai = bool(re.search(
+        r"\b(ai|artificial intelligence|intelligence artificielle|machine learning|"
+        r"apprentissage automatique|deep learning|llm|generative ai|ia)\b",
+        semantic_text,
+    ))
+    is_collaborative = bool(re.search(
+        r"\b(team|teams|équipe|equipes|collabor|participants|participant|"
+        r"ensemble|groupe)\b", semantic_text,
+    ))
+    is_building = bool(re.search(
+        r"\b(build|building|constru|créer|creation|prototype|demonstration|"
+        r"démonstration|develop|dévelop|solution|problème|problem|maker)\w*",
+        semantic_text,
+    ))
+
+    if is_hackathon and is_ai and is_building:
         hero_concept = (
-            "A singular, sculptural prototype at the exact instant its final "
-            "component locks into place: five distinct, precision-made modules "
-            "converge into one elegant working form. Its construction suggests "
-            "rapid applied problem-solving across several technical disciplines, "
-            "without depicting a named product or a specific technology. Set this "
-            "one hero object in an understated contemporary prototyping atelier. "
-            "Use tactile translucent resin, brushed metal and matte ceramic, "
-            "photographed from a low three-quarter angle with crisp studio lighting "
-            "and subtle atmospheric depth."
+            "Create a striking human-centred AI innovation campaign image: the decisive "
+            "moment when a small diverse team of makers brings one intelligent solution "
+            "to life. Show a close, cinematic view of several purposeful hands jointly "
+            "shaping and testing one tangible, elegant prototype, with a restrained "
+            "luminous network of connected points emerging from the prototype as a "
+            "visual metaphor for machine intelligence. The people, their coordinated "
+            "making gesture and the emerging solution form one unmistakable focal "
+            "story. No generic office scene and no arbitrary gears, robots or machinery."
+        )
+    elif is_hackathon and is_building:
+        hero_concept = (
+            "Show the defining act of this maker hackathon: people actively turning one "
+            "real-world problem into a working demonstration. Focus on one memorable "
+            "prototype-in-progress and the human hands shaping it, with only the few "
+            "tools or materials essential to that making action. Make the challenge, "
+            "creative effort and moment of breakthrough immediately legible; do not "
+            "invent a specific product or technical device."
+        )
+    elif is_hackathon and is_collaborative:
+        hero_concept = (
+            "Show one decisive collaborative problem-solving moment from a hackathon: "
+            "a small team intensely working together around one shared challenge, with "
+            "a single tangible idea or prototype as the focal point. Use expressive "
+            "human gestures and a coherent environment, not a generic laptop meeting."
+        )
+    elif is_hackathon:
+        hero_concept = (
+            "Show one visually distinctive, source-compatible moment of a hackathon "
+            "in progress, centred on participants actively tackling a shared challenge. "
+            "Choose a tangible focal action rather than a generic technology symbol."
         )
     elif any(token in category for token in ("formation", "training", "cours", "education")):
         hero_concept = (
-            "One focused, hands-on learning moment: a person carefully transforming "
-            "raw materials into a precise, tangible result. Make the practiced skill "
-            "and the moment of discovery the unmistakable visual subject, in one "
-            "credible learning studio with tactile detail and natural light."
+            "One focused, hands-on learning moment: a person carefully practising the "
+            "specific skill named by the source and transforming it into a tangible "
+            "result, in one credible learning environment."
         )
     elif any(token in category for token in ("bourse", "scholarship", "grant")):
         hero_concept = (
             "One memorable visual metaphor for an educational opportunity: a single "
             "architectural threshold opening from a quiet foreground into a luminous, "
-            "promising space. Keep the image grounded, elegant and human-scale, without "
-            "depicting certificates, books, academic insignia or invented institutions."
+            "promising space. Keep it human-scale and grounded."
         )
     else:
         hero_concept = (
-            "One clearly identifiable central action or object, expressed as a "
-            "single coherent physical scene. Choose a specific, source-compatible "
-            "visual metaphor rather than generic stock imagery, and do not invent "
-            "people, places, products, awards or technologies."
+            "Depict the specific activity and outcome described by the source as one "
+            "memorable, coherent campaign image. Select a concrete focal subject that "
+            "is directly supported by those activities; do not substitute a generic "
+            "category symbol or invent a product, venue, award or technology."
         )
 
     return " ".join(
         [
-            "Create one exceptional, premium editorial artwork as a single continuous scene.",
+            "Create premium, art-directed promotional campaign key art, not a stock illustration.",
+            "Show one unmistakable event-specific idea in one continuous, cinematic scene.",
             hero_concept,
-            f"Use {color_phrase} as a visible accent, balanced with a sophisticated "
-            "supporting palette that suits the subject; avoid a flat monochrome wash.",
-            "Give the scene one dominant focal point, only a few large supporting forms, "
-            "strong depth, deliberate framing and a polished, memorable finish. Let the "
-            "same physical environment flow naturally to all four edges, with atmospheric "
-            "breathing room around the hero object.",
-            "Keep every visible surface completely unmarked, with no writing or branding. "
-            "The image must remain one uninterrupted physical scene.",
+            f"Use {color_phrase} as a visible identity accent, with a sophisticated secondary palette suited to the subject.",
+            "Build a strong visual hierarchy, a memorable silhouette, deliberate camera framing, "
+            "rich material detail and professional light. Keep secondary elements minimal.",
+            "The composition must feel like a distinctive event campaign, not an infographic, "
+            "information sheet, product catalogue or generic technology wallpaper.",
+            "Keep all surfaces entirely free of marks: no text, letters, numbers, pseudo-writing, "
+            "logos, watermarks, signage, labels, digital interfaces or data-display motifs; avoid tiled or repeated scenes. "
+            "One uninterrupted physical scene only.",
         ]
     )
 
