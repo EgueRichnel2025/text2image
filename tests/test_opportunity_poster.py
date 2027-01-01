@@ -101,7 +101,7 @@ class OpportunityPosterCopyTests(unittest.TestCase):
         self.assertNotIn(source["notes"], prompt)
         self.assertIn("commissioned art-directed campaign", prompt)
         self.assertIn("official category color is #8E24AA", prompt)
-        self.assertIn("do not default to the same medium", prompt)
+        self.assertIn("do not reuse a universal", prompt)
         self.assertIn("reserve a naturally integrated, calm area", prompt)
         self.assertIn("no text, letters, numbers", prompt.lower())
         self.assertIn("logos", prompt.lower())

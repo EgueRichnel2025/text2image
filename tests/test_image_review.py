@@ -14,6 +14,8 @@ from text2image.pipeline import (
     validate_image_review,
 )
 
+from text2image.pipeline.image_review import VISUAL_CHECK_DESCRIPTIONS, VISUAL_CHECK_KEYS
+
 
 def sample_source() -> dict:
     return {
@@ -144,6 +146,7 @@ class ImageReviewTests(unittest.TestCase):
             factual_notes="The image does not introduce unsupported opportunity claims.",
             visual_quality=visual,
             visual_notes="The subject is clear and the composition is usable.",
+            visual_checks={key: True for key in VISUAL_CHECK_KEYS},
         )
 
     def test_both_pass_produces_approved_review(self):
@@ -151,6 +154,7 @@ class ImageReviewTests(unittest.TestCase):
         verified = validate_image_review(self.artifact_dir)
         manifest = json.loads((self.artifact_dir / "manifest.json").read_text())
         self.assertEqual(review["decision"], "approved")
+        self.assertEqual(review["visual_check_descriptions"]["no_text_or_pseudo_text"], VISUAL_CHECK_DESCRIPTIONS["no_text_or_pseudo_text"])
         self.assertEqual(verified["image"]["sha256"], review["image"]["sha256"])
         self.assertEqual(manifest["stages"]["image_review"], "approved")
         self.assertEqual(review["image"]["aspect_ratio"], 1.777778)
@@ -164,6 +168,50 @@ class ImageReviewTests(unittest.TestCase):
         review = self.record(factual="fail", visual="pass")
         self.assertEqual(review["decision"], "rejected")
         self.assertEqual(validate_image_review(self.artifact_dir)["decision"], "rejected")
+
+    def test_failed_art_direction_check_blocks_approval(self):
+        checks = {key: True for key in VISUAL_CHECK_KEYS}
+        checks["no_text_or_pseudo_text"] = False
+        review = record_image_review(
+            self.artifact_dir,
+            reviewer="Visual QA",
+            factual_fidelity="pass",
+            factual_notes="No unsupported facts were observed.",
+            visual_quality="pass",
+            visual_notes="The illustration is attractive but contains pseudo-text.",
+            visual_checks=checks,
+        )
+        self.assertEqual(review["decision"], "needs_revision")
+        self.assertEqual(review["failed_visual_checks"], ["no_text_or_pseudo_text"])
+        self.assertEqual(validate_image_review(self.artifact_dir)["decision"], "needs_revision")
+
+    def test_missing_art_direction_check_is_rejected(self):
+        checks = {key: True for key in VISUAL_CHECK_KEYS}
+        checks.pop("typography_safe_area")
+        with self.assertRaisesRegex(ImageReviewError, "visual_checks_missing:typography_safe_area"):
+            record_image_review(
+                self.artifact_dir,
+                reviewer="Visual QA",
+                factual_fidelity="pass",
+                factual_notes="Factual review passed.",
+                visual_quality="pass",
+                visual_notes="Visual review performed.",
+                visual_checks=checks,
+            )
+
+    def test_visual_check_values_must_be_booleans(self):
+        checks = {key: True for key in VISUAL_CHECK_KEYS}
+        checks["event_specific_hero"] = "yes"
+        with self.assertRaisesRegex(ImageReviewError, "visual_checks_must_be_boolean:event_specific_hero"):
+            record_image_review(
+                self.artifact_dir,
+                reviewer="Visual QA",
+                factual_fidelity="pass",
+                factual_notes="Factual review passed.",
+                visual_quality="pass",
+                visual_notes="Visual review performed.",
+                visual_checks=checks,
+            )
 
     def test_review_cannot_be_overwritten(self):
         self.record()

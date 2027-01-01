@@ -23,6 +23,8 @@ from text2image.pipeline import (
     validate_image_review,
 )
 
+from text2image.pipeline.image_review import VISUAL_CHECK_KEYS
+
 
 def sample_source() -> dict:
     return {
@@ -287,6 +289,7 @@ class ApprovedVisualRunTests(unittest.TestCase):
             factual_notes="No unsupported opportunity claims appear in the illustration.",
             visual_quality="pass",
             visual_notes="The composition is clear and the supplied EventLink logo is legible.",
+            visual_checks={key: True for key in VISUAL_CHECK_KEYS},
         )
         self.assertEqual(review["decision"], "approved")
         validated = validate_image_review(self.artifact_dir)
@@ -415,6 +418,7 @@ class ApprovedVisualRunTests(unittest.TestCase):
             factual_notes="The illustration does not claim unsupported facts.",
             visual_quality="pass",
             visual_notes="The image is usable.",
+            visual_checks={key: True for key in VISUAL_CHECK_KEYS},
         )
         with self.assertRaisesRegex(
             ApprovedVisualRunError, "image_review_already_recorded"

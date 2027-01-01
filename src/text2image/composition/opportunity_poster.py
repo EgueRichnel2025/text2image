@@ -313,12 +313,21 @@ def build_poster_artwork_prompt(source_record: dict[str, Any]) -> str:
             "stock illustration, an infographic, or a completed poster."
         ),
         (
-            "First understand the event's real subject, purpose and central activity. Invent "
-            "one memorable visual concept that communicates its essence immediately. Select "
-            "the artistic medium, visual language, materials, atmosphere, lighting and level "
-            "of realism that best fit this event. A refined 3D render, cinematic photography, "
-            "editorial illustration, surreal concept art or another medium may be appropriate; "
-            "do not default to the same medium for every event."
+            "ART-DIRECTOR BRIEF: identify the event's actual central activity and audience, "
+            "then build the image around one specific, memorable visual idea that expresses "
+            "that activity. Do not merely decorate the event title or turn every source detail "
+            "into a prop. The hero subject or gesture must be instantly recognizable; avoid "
+            "the generic person-at-a-laptop cliché unless computer work is genuinely the event's "
+            "central activity. Select a distinct artistic medium, camera angle, framing, materials, "
+            "atmosphere, lighting and level of realism for this event; do not reuse a universal "
+            "3D, neon, dark-background or stock-photo recipe."
+        ),
+        (
+            "CAMPAIGN DESIGN: establish one dominant focal point, no more than two or three "
+            "supporting visual elements, a deliberate foreground/midground/background and a "
+            "clear reading path. The composition must leave a naturally integrated calm area "
+            "for the later title treatment without covering the hero action. Do not create a "
+            "finished text layout, information sheet, infographic or empty rectangular text box."
         ),
         (
             f"EVENTLINK IDENTITY: the canonical category is {identity['category_label']}. "

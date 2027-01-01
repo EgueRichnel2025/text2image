@@ -44,11 +44,21 @@ def parse_args() -> argparse.Namespace:
         required=True,
         help="Explain the visual-quality rating and note defects or required corrections.",
     )
+    parser.add_argument(
+        "--visual-checks-json",
+        type=Path,
+        required=True,
+        help="JSON file containing all mandatory art-direction checks as booleans.",
+    )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    try:
+        visual_checks = json.loads(args.visual_checks_json.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError("visual_checks_json_missing_or_invalid") from exc
     review = record_image_review(
         args.artifact_dir,
         reviewer=args.reviewer,
@@ -56,6 +66,7 @@ def main() -> int:
         factual_notes=args.factual_notes,
         visual_quality=args.visual_quality,
         visual_notes=args.visual_notes,
+        visual_checks=visual_checks,
     )
     print(json.dumps(review, ensure_ascii=False, indent=2))
     print(f"Image review decision: {review['decision']}")

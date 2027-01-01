@@ -24,6 +24,8 @@ from text2image.pipeline import (
     validate_image_review,
 )
 
+from text2image.pipeline.image_review import VISUAL_CHECK_KEYS
+
 
 def sample_source() -> dict:
     return {
@@ -270,6 +272,7 @@ class ApprovedArtifactLogoCompositionTests(unittest.TestCase):
             factual_notes="The image introduces no unsupported opportunity facts.",
             visual_quality="pass",
             visual_notes="The illustration and the official brand mark are clear.",
+            visual_checks={key: True for key in VISUAL_CHECK_KEYS},
         )
         verified = validate_image_review(self.artifact_dir)
         self.assertEqual(review["image"]["path"], str(final_path))
@@ -289,6 +292,7 @@ class ApprovedArtifactLogoCompositionTests(unittest.TestCase):
             factual_notes="No unsupported details.",
             visual_quality="pass",
             visual_notes="Clear composition.",
+            visual_checks={key: True for key in VISUAL_CHECK_KEYS},
         )
         create_logo(self.logo_path)
         self.logo_path.write_bytes(self.logo_path.read_bytes() + b"changed")
