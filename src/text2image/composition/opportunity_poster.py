@@ -344,8 +344,13 @@ def build_poster_artwork_prompt(source_record: dict[str, Any]) -> str:
         (
             "The image is artwork only, not a finished poster. ABSOLUTELY NO text, letters, "
             "numbers, pseudo-writing, captions, dates, slogans, logos, brands, watermarks, "
-            "signage, QR codes, typography or interface elements. Any screen, book, document "
-            "or display must contain only abstract shapes with no marks that resemble writing."
+            "signage, QR codes, typography or interface elements. Do not depict screens, "
+            "monitors, laptops, phones, keyboards with visible legends, dashboards, windows, "
+            "panels, presentation slides, whiteboards, books, papers, documents, badges, "
+            "posters, banners, signs, labels or any other text-bearing object. Never create "
+            "a collage, tiled layout, card grid, split-screen, UI mockup or repeated mini-scenes. "
+            "Use one coherent physical scene and one dominant hero subject. Keep secondary "
+            "elements few, large and clearly subordinate."
         ),
         (
             "Remain faithful to the source. Do not invent named people, demographics, venues, "

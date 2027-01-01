@@ -121,6 +121,27 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn("--no-run", document)
         self.assertIn("preview_not_approved", document)
 
+    def test_colab_notebook_blocks_composition_until_explicit_visual_approval(self):
+        path = ROOT / "notebooks/colab/generation/Text2Image_EventLink_Opportunity_Poster_Colab_V0_3.ipynb"
+        notebook = json.loads(path.read_text(encoding="utf-8"))
+        code = "\n".join(
+            "".join(cell.get("source", []))
+            for cell in notebook["cells"]
+            if cell["cell_type"] == "code"
+        )
+        self.assertIn("FAIL-CLOSED VISUAL REVIEW", code)
+        self.assertIn("Après inspection de l\'image ci-dessus", code)
+        self.assertIn('visual_decision != "APPROVE_ARTWORK"', code)
+        self.assertLess(code.index('visual_decision != "APPROVE_ARTWORK"'), code.index("final_poster_path ="))
+        self.assertIn("Aucun poster final ne sera créé", code)
+        self.assertIn('EXPECTED_COMMIT = "f7eac17c7fe3f5e6b8f65389d653addd108b9121"', code)
+
+    def test_artwork_prompt_forbids_text_bearing_objects_and_collage(self):
+        source = (ROOT / "src/text2image/composition/opportunity_poster.py").read_text(encoding="utf-8")
+        self.assertIn("Do not depict screens", source)
+        self.assertIn("a collage, tiled layout", source)
+        self.assertIn("one dominant hero subject", source)
+
 
 if __name__ == "__main__":
     unittest.main()
