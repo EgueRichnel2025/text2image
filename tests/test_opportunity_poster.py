@@ -15,6 +15,8 @@ from text2image.composition.opportunity_poster import (
     PosterCompositionError,
     build_poster_copy,
     build_poster_artwork_prompt,
+    build_poster_highlights,
+    build_poster_call_to_action,
     _sha256_text,
     render_opportunity_poster,
     _font,
@@ -97,9 +99,50 @@ class OpportunityPosterCopyTests(unittest.TestCase):
         self.assertIn(source["title"], prompt)
         self.assertIn(source["description"], prompt)
         self.assertNotIn(source["notes"], prompt)
-        self.assertIn("A human subject is optional, never mandatory", prompt)
-        self.assertIn("A computer, laptop", prompt)
+        self.assertIn("one single continuous cinematic scene", prompt)
+        self.assertIn("one dominant focal subject", prompt)
+        self.assertIn("no collage", prompt.lower())
         self.assertIn("no text, no letters, no numbers", prompt.lower())
+
+
+    def test_hackathon_highlights_are_extracted_only_from_published_facts(self):
+        source = {
+            "opportunity_id": "TI-OPP-009",
+            "title": "AI Solution Makers Hackathon",
+            "description": (
+                "Hackathon virtuel de 72 heures autour de cinq axes techniques. "
+                "Deux sessions sont annoncées : du 6 au 8 janvier 2027 "
+                "et du 5 au 7 février 2027."
+            ),
+            "category": "Hackathon",
+            "organizer": "AI Solution Makers",
+            "location": "En ligne",
+            "target_audience": "Développeurs et équipes interdisciplinaires.",
+            "source_reference": "https://aisolutionmakers.com/",
+        }
+        highlights = build_poster_highlights(source)
+        self.assertEqual(
+            [(item.value, item.label) for item in highlights],
+            [("72 H", "DURÉE"), ("5", "AXES TECHNIQUES"), ("2", "SESSIONS ANNONCÉES")],
+        )
+
+    def test_rolling_application_cta_uses_official_source_domain_not_fake_form_link(self):
+        source = sample_source()
+        source["description"] = (
+            "Les candidatures sont acceptées au fil de l’eau jusqu’à ce que les places soient remplies."
+        )
+        cta = build_poster_call_to_action(source)
+        self.assertEqual(cta["label"], "CANDIDATURES AU FIL DE L’EAU")
+        self.assertEqual(cta["host"], "example.org")
+        self.assertEqual(cta["url"], "https://example.org/hackathon")
+        self.assertNotIn("QR", cta["label"])
+
+    def test_homepage_cta_is_not_mislabeled_as_application_form(self):
+        source = sample_source()
+        source["description"] = "Un programme de découverte des technologies."
+        cta = build_poster_call_to_action(source)
+        self.assertEqual(cta["label"], "CONSULTER LA SOURCE OFFICIELLE")
+        self.assertEqual(cta["source_label"], "SOURCE OFFICIELLE")
 
     def test_multi_session_schedule_does_not_show_one_date_as_the_only_start(self):
         source = sample_source()
@@ -142,6 +185,7 @@ class OpportunityPosterRenderTests(unittest.TestCase):
             with Image.open(output) as rendered:
                 self.assertEqual(rendered.size, (1600, 900))
             self.assertEqual(metadata["status"], "preview_not_approved")
+            self.assertEqual(metadata["layout_variant"], "editorial_v1")
             self.assertEqual(
                 metadata["always_rendered_source_values"]["description"],
                 sample_source()["description"],
@@ -184,6 +228,28 @@ class OpportunityPosterRenderTests(unittest.TestCase):
                     )
                     self.assertFalse(metadata["description_truncated_with_ellipsis"])
                     self.assertEqual(metadata["detail_values_truncated_with_ellipsis"], [])
+
+    def test_ti_opp_009_uses_highlights_and_a_source_grounded_cta(self):
+        repository_root = Path(__file__).resolve().parents[1]
+        dataset = json.loads(
+            (repository_root / "data/benchmark/opportunities_pilot_v0.1.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        source = next(row for row in dataset if row["opportunity_id"] == "TI-OPP-009")
+        with tempfile.TemporaryDirectory() as tmp:
+            metadata = render_opportunity_poster(source, Path(tmp) / "ti-opp-009.png")
+        self.assertEqual(metadata["layout_variant"], "editorial_highlights_and_cta_v2")
+        self.assertEqual(
+            metadata["rendered_poster_highlights"],
+            [
+                {"value": "72 H", "label": "DURÉE"},
+                {"value": "5", "label": "AXES TECHNIQUES"},
+                {"value": "2", "label": "SESSIONS ANNONCÉES"},
+            ],
+        )
+        self.assertEqual(metadata["call_to_action"]["host"], "aisolutionmakers.com")
+        self.assertEqual(metadata["call_to_action"]["label"], "CANDIDATURES AU FIL DE L’EAU")
 
     def test_font_loader_fails_closed_instead_of_using_tiny_bitmap_fallback(self):
         with (
