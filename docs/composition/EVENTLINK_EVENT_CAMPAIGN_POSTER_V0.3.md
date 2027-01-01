@@ -26,14 +26,9 @@ The category color is a visual identity anchor, not a command to fill the entire
 
 ## Art direction and generation
 
-The artwork prompt includes:
-- The event title, category, organizer, theme/domains/objectives and a bounded description excerpt.
-- The canonical EventLink category and exact HEX color.
-- A stable composition direction shared with the renderer (copy area left / hero right, or the mirrored layout).
-- An instruction to choose the artistic medium, subject treatment, supporting palette, materials and lighting for this event; no universal purple, blue, orange, dark, 3D or photographic style is imposed.
-- A strong campaign key visual with one dominant concept, only a few supporting visual elements and a naturally integrated quiet area for typesetting.
+The artwork prompt uses the source category to select a visual-concept family and the canonical category color to choose a short color description. For example, a hackathon is represented through a single tangible prototype or making action, not through a person-at-a-laptop cliché. The prompt deliberately does not pass the event title, organizer name, category label, hexadecimal color, raw description, JSON, or labelled prompt sections to the image model. The rejected TI-OPP-009 artwork reproduced prompt headings and source labels as visible pseudo-signage, so these text-bearing inputs are excluded.
 
-Z-Image-Turbo creates the artwork only. It must not generate letters, words, numbers, pseudo-writing, logos, watermarks, QR codes, signs or readable interfaces. The title, selected facts and official EventLink app icon are added separately.
+The prompt describes one physical scene in concise natural language. It does not ask the model to draw a typography-safe panel: the deterministic renderer fills the canvas and applies a soft gradient scrim behind the copy area. The text, selected source facts, and official EventLink app icon are added separately by the renderer. This prompt revision is identified as semantic_scene_v1.0; its hash is bound to each artwork sidecar so images from older prompts cannot be reused as current output.
 
 ## Poster composition
 

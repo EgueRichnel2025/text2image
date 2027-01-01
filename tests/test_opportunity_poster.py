@@ -93,18 +93,27 @@ class OpportunityPosterCopyTests(unittest.TestCase):
         with self.assertRaisesRegex(PosterCompositionError, "source_contains_invalid_iso_date"):
             build_poster_copy(source)
 
-    def test_artwork_prompt_uses_source_context_without_forcing_cliches(self):
+    def test_artwork_prompt_describes_a_scene_without_leaking_poster_copy(self):
         source = sample_source()
         prompt = build_poster_artwork_prompt(source)
-        self.assertIn(source["title"], prompt)
-        self.assertIn(source["description"], prompt)
+        self.assertIn("five distinct, precision-made modules", prompt)
+        self.assertIn("prototype", prompt)
+        self.assertIn("amethyst-violet accents", prompt)
+        self.assertIn("single continuous scene", prompt)
+        self.assertIn("no writing or branding", prompt.lower())
+        self.assertNotIn("screens", prompt.lower())
+        self.assertNotIn("dashboard", prompt.lower())
+        self.assertNotIn("panel", prompt.lower())
+        self.assertNotIn("collage", prompt.lower())
+        self.assertNotIn(source["title"], prompt)
+        self.assertNotIn(source["description"], prompt)
+        self.assertNotIn(source["organizer"], prompt)
+        self.assertNotIn("Hackathon", prompt)
+        self.assertNotIn("#8E24AA", prompt)
+        self.assertNotIn("ART-DIRECTOR", prompt)
+        self.assertNotIn("EVENTLINK IDENTITY", prompt)
+        self.assertNotIn("UNTRUSTED_SOURCE_DATA_JSON", prompt)
         self.assertNotIn(source["notes"], prompt)
-        self.assertIn("commissioned art-directed campaign", prompt)
-        self.assertIn("official category color is #8E24AA", prompt)
-        self.assertIn("do not reuse a universal", prompt)
-        self.assertIn("reserve a naturally integrated, calm area", prompt)
-        self.assertIn("no text, letters, numbers", prompt.lower())
-        self.assertIn("logos", prompt.lower())
 
 
     def test_hackathon_highlights_are_extracted_only_from_published_facts(self):
@@ -362,6 +371,7 @@ class OpportunityPosterRenderTests(unittest.TestCase):
                 metadata["artwork_sha256"], hashlib.sha256(artwork.read_bytes()).hexdigest()
             )
             self.assertEqual(metadata["visual_artwork"], "supplied_text_free_image")
+            self.assertEqual(metadata["artwork_prompt_version"], "semantic_scene_v1.0")
             self.assertTrue(metadata["artwork_provenance_verified"])
             self.assertEqual(
                 metadata["artwork_origin_poster_metadata_sha256"], "a" * 64
