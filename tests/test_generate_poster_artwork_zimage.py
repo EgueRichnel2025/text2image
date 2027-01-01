@@ -161,6 +161,7 @@ class GeneratePosterArtworkTests(unittest.TestCase):
 
         self.run_cli(module, build_pipeline=fake_builder)
         self.assertIs(observed.get("sequential_cpu_offload"), True)
+        self.assertIs(observed.get("low_cpu_mem_usage"), True)
 
     def test_modified_prompt_is_rejected_before_gpu_loading(self):
         module = load_module()
