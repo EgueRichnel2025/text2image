@@ -3,7 +3,7 @@
 - colab/training/: training history and v0.2.1 Colab notebook.
 - colab/evaluation/: independent holdout inference (inputs only).
 - colab/inference/: strict-prompt inference experiment.
-- colab/generation/: EventLink opportunity poster generation with Z-Image-Turbo (Google Colab, v0.3, conservative RAM profile: safetensors + low_cpu_mem_usage + sequential CPU offload + RAM/storage preflight).
+- colab/generation/: EventLink opportunity poster generation with Z-Image-Turbo (Google Colab, v0.3, low-RAM profile: Unsloth 4-bit Diffusers checkpoint, one PyTorch runtime only, model-level CPU offload, RAM/VRAM/storage preflight).
 - colab/validation/: Z-Image-Turbo visual validation.
 - kaggle/training/v0_2_1/: saved Kaggle training notebook and its current richnelegue dataset/kernel metadata.
 - kaggle/benchmark/, kaggle/generation/ and kaggle/validation/: benchmark, image-generation and opportunity-specific experiments.
