@@ -1,3 +1,11 @@
+## Unreleased — EventLink event-specific campaign posters v0.3
+
+- Replace the dense information-sheet poster with a sparse, full-bleed 16:9 campaign composition: title, organizer, at most two short facts, optional source-linked CTA and the official EventLink app-icon signature.
+- Mirror the seven canonical EventLink category colors and pass the resolved category/color into both planner input and Z-Image-Turbo artwork prompts.
+- Remove the global category palettes and the fixed hackathon-only visual recipe; the artistic medium, subject concept, supporting palette and lighting are now chosen for each opportunity.
+- Reserve an event-specific typesetting area, keep the generated artwork text/logo-free, and keep long descriptions, eligibility and detailed facts on the EventLink opportunity page.
+- Add category-color, prompt, minimal-copy, full-bleed-rendering and provenance regression tests.
+
 ## Unreleased — semantic recovery v0.7
 
 - Add `grounded_coherence_v0.7` with an explicit immutable JSON type contract and a dedicated strict repair prompt.
