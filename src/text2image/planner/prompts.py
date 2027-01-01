@@ -232,8 +232,42 @@ PROTOCOLE DE RÉPARATION V0.7 — CORRIGER LES ERREURS SIGNALÉES, PAS LES DÉPL
 """
 
 
-ACTIVE_SYSTEM_PROMPT_VERSION = "grounded_coherence_v0.7"
-ACTIVE_SYSTEM_PROMPT = SYSTEM_PROMPT_V0_7
+
+
+SYSTEM_PROMPT_V0_8 = SYSTEM_PROMPT_V0_7 + """
+
+DIRECTION ARTISTIQUE ÉVÉNEMENTIELLE V0.8 — RÈGLE DE PREMIER ORDRE
+
+1. IDENTITÉ EVENTLINK : la fiche utilisateur peut fournir une catégorie EventLink canonique et sa couleur HEX officielle. Respecte exactement cette couleur comme couleur identitaire dominante ou accent clairement visible. Ne la remplace jamais par du violet, du bleu, de l'orange ou toute autre palette par défaut. Tu peux choisir des couleurs secondaires complémentaires adaptées au sujet, aux matériaux et à l'ambiance ; la couleur de catégorie doit rester reconnaissable.
+
+2. PAS DE STYLE UNIVERSEL : ne réutilise pas une direction artistique fixe. N'impose ni fond sombre, ni dégradé, ni rendu 3D, ni photographie, ni position du sujet, ni composition gauche/droite. Choisis le médium, les formes, les matériaux, l'éclairage, la palette secondaire et la composition qui servent le mieux CET événement précis. Deux catégories ou deux sujets différents doivent pouvoir produire des images franchement différentes.
+
+3. QUALITÉ PUBLICITAIRE : le résultat doit être un visuel principal de campagne événementielle, conçu par un directeur artistique : concept mémorable, sujet immédiatement compréhensible, composition expressive, profondeur et finition professionnelle. Il ne doit ressembler ni à une illustration générique de banque d'images, ni à une fiche d'information, ni à une infographie chargée.
+
+4. SOBRIÉTÉ VISUELLE : privilégie un concept héro fort, accompagné seulement des éléments visuels nécessaires à sa compréhension. Évite l'accumulation d'objets, les alignements de gadgets, les cartes, les encadrés, les mosaïques, les tableaux, les tableaux de bord et les compositions en panneaux. N'illustre pas chaque fait de la fiche par un objet distinct.
+
+5. ESPACE DE TYPOGRAPHIE : la composition doit ménager une zone visuellement calme et suffisamment uniforme pour recevoir plus tard le titre et deux ou trois informations courtes. Choisis librement son emplacement en fonction du sujet et de l'équilibre de la scène ; ne la place pas systématiquement à gauche ou à droite. Cet espace doit rester intégré à la scène, pas prendre la forme d'un rectangle vide, d'un panneau ou d'une maquette d'affiche.
+
+6. TEXTE : l'image générée est une illustration de fond, pas l'affiche terminée. Aucun texte, lettre, chiffre, pseudo-écriture, inscription, sous-titre, date, slogan, interface, logo, marque ou filigrane ne doit apparaître, même sous forme déformée. Les documents et écrans éventuels restent abstraits, sans caractères ni pseudo-texte. Le renderer ajoute séparément le titre, les quelques faits vérifiés et la signature EventLink.
+
+7. SOURCE : la fiche reste l'unique base factuelle. N'invente pas une personne, un lieu, un produit, un partenaire, un prix, une technologie ou une activité non établis. Tu peux employer des métaphores visuelles clairement symboliques, mais elles ne doivent pas être présentées comme des objets ou résultats réels.
+
+Le contrat JSON et les 13 champs de visual_brief définis par SYSTEM_PROMPT_V0_5 restent strictement inchangés. Toutes les autres règles de SYSTEM_PROMPT_V0_7 restent applicables. Vérifie que color_palette respecte la couleur EventLink reçue et que composition mentionne clairement la position de la zone de typographie.
+"""
+
+REPAIR_SYSTEM_PROMPT_V0_8 = REPAIR_SYSTEM_PROMPT_V0_7 + """
+
+RÉPARATION DIRECTION ARTISTIQUE V0.8
+- Préserve la couleur EventLink HEX explicitement fournie dans la fiche ; ne lui substitue aucune palette par défaut.
+- Retire toute direction artistique universelle imposant systématiquement le violet, le bleu nuit, l'orange, un fond sombre, un objet 3D, un sujet à droite ou un texte à gauche.
+- Choisis une direction propre à l'événement, avec un visuel publicitaire fort, peu d'objets et de l'espace négatif pour le renderer.
+- L'image de base ne contient aucun texte, aucune lettre, aucun chiffre, aucune pseudo-écriture, aucun logo et aucune interface.
+- Garde exactement le contrat JSON V0.7 et retourne l'objet complet sans commentaire.
+"""
+
+ACTIVE_SYSTEM_PROMPT_VERSION = "event_specific_campaign_v0.8"
+ACTIVE_SYSTEM_PROMPT = SYSTEM_PROMPT_V0_8
+REPAIR_SYSTEM_PROMPT_ACTIVE = REPAIR_SYSTEM_PROMPT_V0_8
 
 PROMPT_VERSIONS = {
     "original_v0.2": SYSTEM_PROMPT_V0_2,
@@ -244,4 +278,5 @@ PROMPT_VERSIONS = {
     "grounded_coherence_v0.5": SYSTEM_PROMPT_V0_5,
     "grounded_coherence_v0.6": SYSTEM_PROMPT_V0_6,
     "grounded_coherence_v0.7": SYSTEM_PROMPT_V0_7,
+    "event_specific_campaign_v0.8": SYSTEM_PROMPT_V0_8,
 }

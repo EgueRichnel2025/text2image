@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from text2image.eventlink_identity import resolve_eventlink_visual_identity
+
 REQUIRED_TEXT_FIELDS = (
     "opportunity_id",
     "title",
@@ -89,8 +91,15 @@ def _display(value: Any) -> str:
 def build_planner_input(record: dict[str, Any]) -> str:
     """Build a source-grounded French input for the visual planner."""
     source = normalize_opportunity(record)
+    identity = resolve_eventlink_visual_identity(source)
     lines = [
         "FICHE SOURCE EVENTLINK — DONNÉES À REPRÉSENTER SANS INVENTION",
+        "",
+        "IDENTITÉ VISUELLE CANONIQUE EVENTLINK",
+        f"Catégorie EventLink : {identity['category_label']} ({identity['category']})",
+        f"Couleur officielle de la catégorie : {identity['category_color_hex']}",
+        "Cette couleur doit rester clairement identifiable dans l'affiche, sans imposer une palette monochrome.",
+        "Les couleurs secondaires doivent être choisies pour servir le thème réel de l'événement.",
         "",
         f"Identifiant : {source['opportunity_id']}",
         f"Titre : {source['title']}",
@@ -116,6 +125,11 @@ def build_planner_input(record: dict[str, Any]) -> str:
         "- Une date absente doit rester inconnue et ne doit pas être dessinée comme une date précise.",
         "- Les notes de contrôle servent à éviter les erreurs; ne les transforme pas en faits promotionnels.",
         "- Représente visuellement le type réel d'opportunité et son action principale.",
+        "- Le code couleur EventLink fourni plus haut est la référence obligatoire ; ne le remplace pas par une palette générique.",
+        "- Crée une affiche publicitaire aérée : un concept visuel fort, peu d'informations visibles, une hiérarchie nette et de l'espace négatif.",
+        "- Le style, les matériaux, la palette secondaire, l'ambiance et la composition doivent être choisis pour cet événement précis, jamais copiés d'un modèle universel.",
+        "- Ne place pas la description complète, les critères d'éligibilité ou les longues listes d'informations dans le visuel.",
+        "- Réserve une zone calme pour la typographie ajoutée séparément ; son emplacement doit être indiqué dans composition.",
         "- Produis le brief en français et generation_prompt en anglais, selon le contrat du modèle.",
         "- Format horizontal 16:9; pas de texte lisible ni de logo inventé dans l'image.",
         "",

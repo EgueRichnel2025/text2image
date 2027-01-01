@@ -99,10 +99,12 @@ class OpportunityPosterCopyTests(unittest.TestCase):
         self.assertIn(source["title"], prompt)
         self.assertIn(source["description"], prompt)
         self.assertNotIn(source["notes"], prompt)
-        self.assertIn("one single continuous cinematic scene", prompt)
-        self.assertIn("one dominant focal subject", prompt)
-        self.assertIn("no collage", prompt.lower())
-        self.assertIn("no text, no letters, no numbers", prompt.lower())
+        self.assertIn("commissioned art-directed campaign", prompt)
+        self.assertIn("official category color is #8E24AA", prompt)
+        self.assertIn("do not default to the same medium", prompt)
+        self.assertIn("reserve a naturally integrated, calm area", prompt)
+        self.assertIn("no text, letters, numbers", prompt.lower())
+        self.assertIn("logos", prompt.lower())
 
 
     def test_hackathon_highlights_are_extracted_only_from_published_facts(self):
@@ -123,7 +125,7 @@ class OpportunityPosterCopyTests(unittest.TestCase):
         highlights = build_poster_highlights(source)
         self.assertEqual(
             [(item.value, item.label) for item in highlights],
-            [("72 H", "DURÉE"), ("5", "AXES TECHNIQUES"), ("2", "SESSIONS ANNONCÉES")],
+            [("72 H", "DURÉE"), ("2", "SESSIONS")],
         )
 
     def test_rolling_application_cta_uses_official_source_domain_not_fake_form_link(self):
@@ -156,7 +158,7 @@ class OpportunityPosterCopyTests(unittest.TestCase):
             )
             self.assertNotIn(
                 "start_date",
-                [field["key"] for field in metadata["rendered_source_fields"]],
+                [field["key"] for field in metadata["available_source_fields_not_printed"]],
             )
             self.assertEqual(
                 metadata["omitted_source_fields"],
@@ -177,7 +179,7 @@ class OpportunityPosterCopyTests(unittest.TestCase):
 
 
 class OpportunityPosterRenderTests(unittest.TestCase):
-    def test_render_creates_auditable_16_9_preview_with_full_description(self):
+    def test_render_creates_sparse_auditable_16_9_campaign_preview(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "poster.png"
             metadata = render_opportunity_poster(sample_source(), output)
@@ -185,11 +187,17 @@ class OpportunityPosterRenderTests(unittest.TestCase):
             with Image.open(output) as rendered:
                 self.assertEqual(rendered.size, (1600, 900))
             self.assertEqual(metadata["status"], "preview_not_approved")
-            self.assertEqual(metadata["layout_variant"], "editorial_v1")
-            self.assertEqual(
-                metadata["always_rendered_source_values"]["description"],
-                sample_source()["description"],
-            )
+            self.assertIn(metadata["layout_variant"], {
+                "campaign_copy_left_hero_right",
+                "campaign_copy_right_hero_left",
+            })
+            self.assertEqual(metadata["renderer_version"], "0.3.0")
+            self.assertEqual(metadata["eventlink_visual_identity"]["category"], "hackathon")
+            self.assertEqual(metadata["eventlink_visual_identity"]["category_color_hex"], "#8E24AA")
+            self.assertFalse(metadata["source_description_rendered"])
+            self.assertNotIn("description", metadata["visible_copy_fields"])
+            self.assertLessEqual(len(metadata["rendered_poster_highlights"]), 2)
+            self.assertNotIn("description", metadata["always_rendered_source_values"])
             self.assertTrue(metadata["approval_required_before_publication"])
             self.assertFalse(metadata["description_truncated_with_ellipsis"])
             self.assertEqual(metadata["detail_values_truncated_with_ellipsis"], [])
@@ -239,13 +247,13 @@ class OpportunityPosterRenderTests(unittest.TestCase):
         source = next(row for row in dataset if row["opportunity_id"] == "TI-OPP-009")
         with tempfile.TemporaryDirectory() as tmp:
             metadata = render_opportunity_poster(source, Path(tmp) / "ti-opp-009.png")
-        self.assertEqual(metadata["layout_variant"], "editorial_highlights_and_cta_v2")
+        self.assertEqual(metadata["layout_variant"], "campaign_copy_left_hero_right")
+        self.assertEqual(metadata["eventlink_visual_identity"]["category_color_hex"], "#8E24AA")
         self.assertEqual(
             metadata["rendered_poster_highlights"],
             [
                 {"value": "72 H", "label": "DURÉE"},
-                {"value": "5", "label": "AXES TECHNIQUES"},
-                {"value": "2", "label": "SESSIONS ANNONCÉES"},
+                {"value": "2", "label": "SESSIONS"},
             ],
         )
         self.assertEqual(metadata["call_to_action"]["host"], "aisolutionmakers.com")
@@ -298,17 +306,16 @@ class OpportunityPosterRenderTests(unittest.TestCase):
                 render_opportunity_poster(source, output)
             self.assertFalse(output.exists())
 
-    def test_long_description_fails_instead_of_silently_dropping_facts(self):
+    def test_long_description_is_kept_off_the_campaign_poster(self):
         source = sample_source()
         source["description"] = "Verified information " * 180
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "poster.png"
-            with self.assertRaisesRegex(
-                PosterCompositionError,
-                "poster_description_and_details_do_not_fit_without_truncation",
-            ):
-                render_opportunity_poster(source, output)
-            self.assertFalse(output.exists())
+            metadata = render_opportunity_poster(source, output)
+            self.assertTrue(output.is_file())
+            self.assertFalse(metadata["source_description_rendered"])
+            self.assertNotIn("description", metadata["visible_copy_fields"])
+            self.assertEqual(metadata["always_rendered_source_values"]["title"], source["title"])
 
     def test_solid_black_artwork_is_rejected_before_composition(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -361,6 +368,12 @@ class OpportunityPosterRenderTests(unittest.TestCase):
             )
             with Image.open(output) as poster:
                 self.assertEqual(poster.size, (1600, 900))
+                # Artwork must be full-bleed, not trapped in the old top-right card.
+                full_bleed_pixel = poster.convert("RGB").getpixel((1000, 700))
+                self.assertGreater(full_bleed_pixel[0], 150)
+                self.assertGreater(full_bleed_pixel[1], 70)
+                self.assertGreater(full_bleed_pixel[2], 25)
+                self.assertGreater(full_bleed_pixel[0], full_bleed_pixel[1] * 1.5)
 
     def test_artwork_from_another_opportunity_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

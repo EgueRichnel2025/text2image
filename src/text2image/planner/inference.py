@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .contracts import require_valid_visual_plan
-from .prompts import ACTIVE_SYSTEM_PROMPT, REPAIR_SYSTEM_PROMPT_V0_7
+from .prompts import ACTIVE_SYSTEM_PROMPT, REPAIR_SYSTEM_PROMPT_ACTIVE
 
 
 @dataclass
@@ -119,7 +119,7 @@ class VisualPlannerRuntime:
         )
         return self._generate_messages(
             [
-                {"role": "system", "content": REPAIR_SYSTEM_PROMPT_V0_7},
+                {"role": "system", "content": REPAIR_SYSTEM_PROMPT_ACTIVE},
                 {"role": "user", "content": repair_input},
             ],
             max_new_tokens=max_new_tokens,
