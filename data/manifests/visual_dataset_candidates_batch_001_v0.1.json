@@ -1,0 +1,184 @@
+{
+  "schema_version": "0.1",
+  "batch_id": "EVENTLINK-VISUAL-CANDIDATES-001",
+  "created_at": "2027-01-02",
+  "status": "candidate_discovery_only",
+  "policy": {
+    "dataset_a_is_diffusion_training_artwork": true,
+    "dataset_b_is_complete_poster_layout_reference": true,
+    "dataset_b_must_not_feed_dataset_a_trainer": true,
+    "no_automatic_rights_approval": true,
+    "no_paid_sources_or_credits": true
+  },
+  "summary": {
+    "dataset_a_approved": 0,
+    "dataset_a_screened_and_not_selected": 2,
+    "dataset_b_candidates_pending_review": 7,
+    "binary_images_downloaded": 0,
+    "binary_images_committed_to_git": 0
+  },
+  "dataset_a_screened": [
+    {
+      "candidate_id": "ELA-0001",
+      "title": "Springtime",
+      "creator": "Jean-Baptiste Carpeaux",
+      "date": "1871",
+      "source_page": "https://www.si.edu/object/springtime:saam_1929.8.395",
+      "rights_label_on_item": "CC0",
+      "use_decision": "not_selected_for_initial_training",
+      "review_status": "rejected_visual_mismatch",
+      "visible_description": "Isolated marble bust on a dark museum-style background.",
+      "decision_reason": "The item has a useful rights label, but its museum sculpture photograph does not match the expressive campaign-key-art target."
+    },
+    {
+      "candidate_id": "ELA-0002",
+      "title": "Landscape with Rainbow",
+      "creator": "Robert S. Duncanson",
+      "date": "1859",
+      "source_page": "https://www.si.edu/object/landscape-rainbow:saam_1983.95.160",
+      "rights_label_on_item": "CC0",
+      "use_decision": "supplementary_reference_only",
+      "review_status": "not_selected_for_initial_training",
+      "visible_description": "Wide historical pastoral landscape painting with rainbow, animals and figures.",
+      "decision_reason": "May help study scenic depth and colour, but is not a designed promotional campaign visual."
+    }
+  ],
+  "dataset_b_candidates": [
+    {
+      "candidate_id": "ELB-0001",
+      "title": "Keeping up with science",
+      "creator": "Shari Weisberg",
+      "date": "1936-1939",
+      "medium": "Colour silkscreen",
+      "source_page": "https://www.loc.gov/pictures/item/98518267/",
+      "reproduction_id": "LC-DIG-ppmsca-86708",
+      "rights_advisory": "No known restrictions on publication",
+      "rights_review_status": "pending",
+      "ai_training_permission": "unknown",
+      "commercial_model_use": "unknown",
+      "cloud_processing_permission": "unknown",
+      "intended_use": "layout_analysis_candidate",
+      "visual_review_status": "official_thumbnail_screened_original_not_reviewed",
+      "note": "Science-education poster; central microscope, book and eye motif."
+    },
+    {
+      "candidate_id": "ELB-0002",
+      "title": "Understanding the arts",
+      "creator": "Shari Weisberg",
+      "date": "1936-1941",
+      "medium": "Colour silkscreen",
+      "source_page": "https://www.loc.gov/pictures/item/98518272/",
+      "rights_advisory": "No known restrictions on publication",
+      "rights_review_status": "pending",
+      "ai_training_permission": "unknown",
+      "commercial_model_use": "unknown",
+      "cloud_processing_permission": "unknown",
+      "intended_use": "layout_analysis_candidate",
+      "visual_review_status": "metadata_screened_original_not_reviewed",
+      "note": "Arts-education poster with abstract print."
+    },
+    {
+      "candidate_id": "ELB-0003",
+      "title": "Photography exhibition: Photographs by the W.P.A. Federal Art Project",
+      "creator": "Anthony Velonis",
+      "date": "1941",
+      "medium": "Colour silkscreen",
+      "source_page": "https://www.loc.gov/item/98507251/",
+      "reproduction_id": "cph.3b48827",
+      "rights_advisory": "No known restrictions on publication",
+      "rights_review_status": "pending",
+      "ai_training_permission": "unknown",
+      "commercial_model_use": "unknown",
+      "cloud_processing_permission": "unknown",
+      "intended_use": "layout_analysis_candidate",
+      "visual_review_status": "metadata_screened_original_not_reviewed",
+      "note": "Photography-exhibition poster; camera and photograph of buildings."
+    },
+    {
+      "candidate_id": "ELB-0004",
+      "title": "Be careful near machinery",
+      "creator": "Robert Lachenmann",
+      "date": "1936-1941",
+      "medium": "Colour woodcut",
+      "source_page": "https://www.loc.gov/item/98518717/",
+      "reproduction_id": "cph.3b48999",
+      "rights_advisory": "No known restrictions on publication",
+      "rights_review_status": "pending",
+      "ai_training_permission": "unknown",
+      "commercial_model_use": "unknown",
+      "cloud_processing_permission": "unknown",
+      "intended_use": "layout_analysis_candidate",
+      "visual_review_status": "official_thumbnail_screened_original_not_reviewed",
+      "note": "Workplace-safety poster with a worker and machinery; retained only for layout study."
+    },
+    {
+      "candidate_id": "ELB-0005",
+      "title": "A book mark would be better!",
+      "creator": "Arlington Gregg",
+      "date": "1936-1940",
+      "medium": "Colour silkscreen",
+      "source_page": "https://www.loc.gov/item/2011645389/",
+      "reproduction_id": "LC-DIG-ppmsca-31264",
+      "rights_advisory": "No known restrictions on publication",
+      "rights_review_status": "pending",
+      "ai_training_permission": "unknown",
+      "commercial_model_use": "unknown",
+      "cloud_processing_permission": "unknown",
+      "intended_use": "layout_analysis_candidate",
+      "visual_review_status": "metadata_screened_original_not_reviewed",
+      "note": "Narrative illustration of a boy ironing a page in a book."
+    },
+    {
+      "candidate_id": "ELB-0006",
+      "title": "Don't gum up a book",
+      "creator": "Arlington Gregg",
+      "date": "1936-1940",
+      "medium": "Colour silkscreen",
+      "source_page": "https://www.loc.gov/pictures/item/2011645391/",
+      "reproduction_id": "LC-DIG-ppmsca-31266",
+      "rights_advisory": "No known restrictions on publication",
+      "rights_review_status": "pending",
+      "ai_training_permission": "unknown",
+      "commercial_model_use": "unknown",
+      "cloud_processing_permission": "unknown",
+      "intended_use": "layout_analysis_candidate",
+      "visual_review_status": "official_thumbnail_screened_original_not_reviewed",
+      "note": "Graphic narrative illustration showing a child walking on a book."
+    },
+    {
+      "candidate_id": "ELB-0007",
+      "title": "Keep Us Flying!",
+      "creator": "Betsy Graves Reyneau",
+      "date": "1943",
+      "source_page": "https://www.si.edu/object/nmaahc_2011.168",
+      "rights_label_on_item": "Public domain (media file); CC0 metadata",
+      "rights_review_status": "pending_third_party_review",
+      "ai_training_permission": "unknown",
+      "commercial_model_use": "pending",
+      "cloud_processing_permission": "unknown",
+      "intended_use": "layout_analysis_candidate",
+      "visual_review_status": "poster_metadata_screened_original_not_reviewed",
+      "note": "Poster featuring an identifiable Tuskegee Airman portrait, headline and call to action. Keep in B only; do not use complete poster as A artwork.",
+      "dataset_a_eligibility": "not_eligible_as_complete_poster"
+    }
+  ],
+  "collection_status": {
+    "candidate_image_files_downloaded": 0,
+    "originals_examined_at_full_resolution": 0,
+    "dataset_a_approved": 0,
+    "dataset_b_approved": 0,
+    "blocked_attempts": [
+      {
+        "service": "Library of Congress item JSON endpoints from connected PC",
+        "result": "HTTP 403",
+        "note": "No image bytes were saved."
+      },
+      {
+        "service": "Smithsonian IDS direct image endpoint from connected PC",
+        "result": "HTTP 404",
+        "note": "No image bytes were saved."
+      }
+    ],
+    "next_step": "Obtain original files through an allowed official download route, then inspect full-resolution images and complete per-item rights reviews before any approval."
+  }
+}
