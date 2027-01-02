@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "image_id": "ELKA-000001",
+  "filename": "ELKA-000001.webp",
+  "sha256": "",
+  "source": {
+    "source_type": "team_owned",
+    "source_page_url": "https://example.org/original-work",
+    "asset_url": null,
+    "creator_or_rightsholder": "Creator / rights holder",
+    "license_name": "Written permission / CC0 / public domain",
+    "license_url": null,
+    "date_verified": "2027-01-02",
+    "permission_evidence_path": "evidence/ELKA-000001/permission.txt",
+    "permission_notes": "Describe exactly which rights were checked."
+  },
+  "rights": {
+    "ai_training_permission": "unknown",
+    "commercial_use_allowed": null,
+    "cloud_processing_allowed": null,
+    "redistribution_allowed": null,
+    "attribution_required": null,
+    "attribution_text": null,
+    "other_restrictions": null,
+    "commercial_use_of_adapted_model_allowed": null
+  },
+  "visual": {
+    "categories": [
+      "hackathon"
+    ],
+    "hero_subject": "Describe the visible main subject",
+    "visible_action": "Describe the visible action",
+    "composition": "Describe focal point, framing and negative space",
+    "medium": "Stylized 3D editorial illustration",
+    "palette_hex": [],
+    "lighting_atmosphere": null,
+    "contains_readable_text": false,
+    "contains_logo_or_watermark": false,
+    "identifiable_person": false,
+    "person_release_status": "not_applicable",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "preprocessing_notes": null
+  },
+  "caption": {
+    "training_caption": "Write a faithful description of the visible image and composition.",
+    "language": "en",
+    "human_verified": false,
+    "reviewer": null,
+    "caption_notes": null
+  },
+  "quality": {
+    "hero_clarity": 0,
+    "event_relevance": 0,
+    "scene_coherence": 0,
+    "campaign_finish": 0,
+    "negative_space": 0,
+    "reviewer": "Not reviewed",
+    "notes": "Scores are 0=fail, 1=partial, 2=pass."
+  },
+  "split": "unassigned",
+  "status": "pending_rights_review",
+  "rejection_reason": null
+}

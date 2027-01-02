@@ -20,7 +20,7 @@ image-generation = [
   "torch>=2.6", "diffusers", "transformers", "accelerate", "safetensors>=0.8.0"
 ]
 composition = ["opencv-python-headless", "matplotlib", "Pillow>=10.0", "numpy>=1.26"]
-dev = ["pytest>=8.0", "ruff>=0.8"]
+dev = ["pytest>=8.0", "ruff>=0.8", "jsonschema>=4.22"]
 
 [tool.setuptools]
 package-dir = { "" = "src" }

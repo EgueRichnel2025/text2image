@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.1",
+  "poster_id": "ELPOST-000001",
+  "filename": "ELPOST-000001.png",
+  "sha256": "",
+  "source": {
+    "source_type": "team_owned",
+    "source_page_url": "https://example.org/original-poster",
+    "asset_url": null,
+    "creator_or_rightsholder": "Creator / rights holder",
+    "license_name": "Written permission / CC0 / public domain",
+    "license_url": null,
+    "date_verified": "2027-01-02",
+    "permission_evidence_path": "evidence/ELPOST-000001/permission.txt",
+    "permission_notes": "Record exact rights and restrictions for this poster."
+  },
+  "rights": {
+    "internal_reference_use_allowed": null,
+    "layout_analysis_allowed": null,
+    "ai_training_permission": "unknown",
+    "commercial_use_allowed": null,
+    "cloud_processing_allowed": null,
+    "commercial_use_of_derived_layout_model_allowed": null,
+    "attribution_required": null,
+    "attribution_text": null,
+    "other_restrictions": null,
+    "evaluation_use_allowed": null
+  },
+  "design": {
+    "categories": [
+      "hackathon"
+    ],
+    "format": "portrait",
+    "aspect_ratio": "2:3",
+    "layout_archetype": "Describe the overall layout pattern",
+    "visual_hierarchy": "Describe the order in which the eye notices the elements",
+    "reading_order": "Describe the intended reading path",
+    "hero_subject": null,
+    "hero_action": null,
+    "palette_hex": [],
+    "typographic_hierarchy": "Describe relative scale and weight, not an assumed font family",
+    "typography_characteristics": null,
+    "contains_text": true,
+    "contains_logo_or_sponsor": true,
+    "text_density": "medium",
+    "negative_space_notes": null,
+    "grid_and_alignment_notes": null,
+    "image_notes": null,
+    "width": 1200,
+    "height": 1800
+  },
+  "annotation": {
+    "layout_description": "Describe the layout structure, visual hierarchy, spacing and reading order without copying poster copy.",
+    "text_regions": [],
+    "human_verified": false,
+    "reviewer": null,
+    "notes": null
+  },
+  "quality": {
+    "hierarchy": 0,
+    "composition": 0,
+    "legibility": 0,
+    "campaign_finish": 0,
+    "reviewer": "Not reviewed",
+    "notes": "Scores: 0=fail, 1=partial, 2=pass."
+  },
+  "intended_use": "reference_only",
+  "split": "unassigned",
+  "status": "pending_rights_review",
+  "rejection_reason": null
+}
