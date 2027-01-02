@@ -11,6 +11,12 @@ benchmark/opportunities_pilot_v0.1.json contains the source opportunity records 
 
 Do not overwrite historical data or adapters. v0.2.2 has not been used for training; a human annotation review and a separate training decision remain required.
 
+## Image generator dataset
+
+The image-generation training corpus is a **separate dataset** from the Visual Planner's text-to-brief pairs. Its curation policy is in `docs/data/IMAGE_GENERATOR_DATASET_V0.1.md`; the manifest schema and starter record are in `data/manifests/image_generator_dataset_v0.1.schema.json` and `data/manifests/image_generator_dataset_v0.1.template.json`.
+
+No approved image-caption training corpus exists yet. Existing files in `data/training/` belong to the Visual Planner and must not be passed to an image-diffusion LoRA trainer. The image generator dataset is maintained outside Git for source-image rights and storage control; Git stores only the schema, policy and audit-ready metadata.
+
 ## Benchmark data
 benchmark/ contains earlier visual briefs and prompt revisions, controlled visual test cases and the independent holdout. The holdout input and reviewer reference are deliberately stored in separate subdirectories.
 
