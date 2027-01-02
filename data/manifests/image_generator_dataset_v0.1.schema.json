@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Text2Image image generator dataset manifest record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "image_id",
+    "filename",
+    "sha256",
+    "source",
+    "rights",
+    "visual",
+    "caption",
+    "quality",
+    "split",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "image_id": {
+      "type": "string",
+      "pattern": "^ELKA-[0-9]{6}$"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_page_url",
+        "creator_or_rightsholder",
+        "date_verified"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "team_owned",
+            "commissioned_with_permission",
+            "cc0",
+            "public_domain"
+          ]
+        },
+        "source_page_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "asset_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "creator_or_rightsholder": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "date_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "permission_evidence_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "permission_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ai_training_permission",
+        "commercial_use_allowed",
+        "cloud_processing_allowed",
+        "redistribution_allowed",
+        "attribution_required",
+        "commercial_use_of_adapted_model_allowed"
+      ],
+      "properties": {
+        "ai_training_permission": {
+          "enum": [
+            "explicit_written_permission",
+            "cc0_verified",
+            "public_domain_verified",
+            "not_permitted",
+            "unknown"
+          ]
+        },
+        "commercial_use_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cloud_processing_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "redistribution_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attribution_required": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attribution_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "other_restrictions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commercial_use_of_adapted_model_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "categories",
+        "hero_subject",
+        "visible_action",
+        "composition",
+        "medium",
+        "contains_readable_text",
+        "contains_logo_or_watermark",
+        "identifiable_person",
+        "width",
+        "height",
+        "aspect_ratio"
+      ],
+      "properties": {
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "hackathon",
+              "event_conference",
+              "training_education",
+              "scholarship_funding",
+              "internship_job",
+              "resource_innovation",
+              "other"
+            ]
+          }
+        },
+        "hero_subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visible_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "medium": {
+          "type": "string",
+          "minLength": 1
+        },
+        "palette_hex": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "lighting_atmosphere": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contains_readable_text": {
+          "type": "boolean"
+        },
+        "contains_logo_or_watermark": {
+          "type": "boolean"
+        },
+        "identifiable_person": {
+          "type": "boolean"
+        },
+        "person_release_status": {
+          "enum": [
+            "not_applicable",
+            "documented",
+            "unknown",
+            "not_required_verified"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "pattern": "^[0-9]+:[0-9]+$"
+        },
+        "preprocessing_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "caption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "training_caption",
+        "language",
+        "human_verified"
+      ],
+      "properties": {
+        "training_caption": {
+          "type": "string",
+          "minLength": 30
+        },
+        "language": {
+          "enum": [
+            "en",
+            "fr"
+          ]
+        },
+        "human_verified": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "caption_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hero_clarity",
+        "event_relevance",
+        "scene_coherence",
+        "campaign_finish",
+        "negative_space",
+        "reviewer",
+        "notes"
+      ],
+      "properties": {
+        "hero_clarity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "event_relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "scene_coherence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "campaign_finish": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "negative_space": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "split": {
+      "enum": [
+        "unassigned",
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pending_rights_review",
+        "pending_visual_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "rejection_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "ai_training_permission": {
+                "enum": [
+                  "explicit_written_permission",
+                  "cc0_verified",
+                  "public_domain_verified"
+                ]
+              },
+              "commercial_use_allowed": {
+                "const": true
+              },
+              "cloud_processing_allowed": {
+                "const": true
+              },
+              "commercial_use_of_adapted_model_allowed": {
+                "const": true
+              }
+            }
+          },
+          "visual": {
+            "properties": {
+              "contains_readable_text": {
+                "const": false
+              },
+              "contains_logo_or_watermark": {
+                "const": false
+              },
+              "identifiable_person": {
+                "const": false
+              }
+            }
+          },
+          "caption": {
+            "properties": {
+              "human_verified": {
+                "const": true
+              }
+            }
+          },
+          "split": {
+            "enum": [
+              "train",
+              "validation",
+              "test"
+            ]
+          },
+          "quality": {
+            "properties": {
+              "hero_clarity": {
+                "const": 2
+              },
+              "event_relevance": {
+                "const": 2
+              },
+              "scene_coherence": {
+                "const": 2
+              },
+              "campaign_finish": {
+                "const": 2
+              },
+              "negative_space": {
+                "const": 2
+              }
+            }
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        }
+      }
+    }
+  ]
+}
