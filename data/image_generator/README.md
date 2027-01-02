@@ -1,9 +1,13 @@
-# Image generator training data
+# Dataset A — Visual Artworks
 
-Les images sources et préparées ne sont pas stockées dans Git. Elles restent dans un espace privé contrôlé, avec leurs preuves de droits. Le dépôt conserve uniquement les règles, schémas et manifestes nécessaires à l'audit.
+Images for fine-tuning the EventLink image diffusion generator.
 
-- Protocole : `docs/data/IMAGE_GENERATOR_DATASET_V0.1.md`
-- Schéma : `data/manifests/image_generator_dataset_v0.1.schema.json`
-- Modèle de fiche : `data/manifests/image_generator_dataset_v0.1.template.json`
+- Include only clean visual artwork / campaign key art without poster copy, logos, watermarks, sponsor marks, QR codes or interface screenshots.
+- Keep one source image per record with a factual visual caption and complete rights evidence.
+- Do not put complete poster designs in this folder. They belong to Dataset B.
+- The only accepted training records are those validated against the A manifest schema and approved for AI training, commercial use of the adapted model and the selected cloud processing.
+- Store source images, processed images and licence evidence outside Git. This folder contains instructions only.
 
-Aucun fichier ne peut être exporté vers l'entraînement tant que son statut n'est pas `approved` et que les autorisations d'entraînement IA, d'usage commercial et de traitement cloud ne sont pas toutes vérifiées.
+Policy: docs/data/VISUAL_DATASETS_EVENTLINK_V0.2.md
+Schema: data/manifests/image_generator_dataset_v0.1.schema.json
+Template: data/manifests/image_generator_dataset_v0.1.template.json
