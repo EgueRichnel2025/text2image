@@ -7,7 +7,7 @@ Statut : candidats à examiner, aucun actif approuvé.
 
 - Dataset A : 0 visuel approuvé pour le fine-tuning.
 - Dataset B : 7 affiches candidates de référence et d'analyse de mise en page.
-- Aucun fichier image binaire téléchargé dans le workspace à ce stade.
+- Mise à jour après le premier repérage : cinq renditions JPEG officielles de la Library of Congress ont depuis été téléchargées dans le workspace privé et examinées visuellement. Aucun binaire n’est committé dans Git.
 - Aucun candidat n'est approuvé pour l'entraînement IA ou pour un transfert vers Kaggle/Colab.
 
 Les vignettes officielles ont servi à un premier tri visuel, et les notices officielles à un premier tri documentaire. Les originaux haute résolution n'ont pas tous été ouverts et examinés. L'état de chaque candidat est donc maintenu en attente.
@@ -99,7 +99,7 @@ Les vignettes officielles ont servi à un premier tri visuel, et les notices off
 1. « No known restrictions on publication » sur une notice LOC ne signifie pas automatiquement CC0 ni autorisation d'entraînement d'un modèle. La Library of Congress avertit qu'elle ne détient pas nécessairement les droits et que l'utilisateur doit vérifier les restrictions éventuelles.
 2. Le statut CC0 ou domaine public affiché par un musée doit être conservé depuis la notice de l'œuvre précise. Les droits de tiers, droits à l'image, marques et autres restrictions doivent rester examinés séparément.
 3. Aucune affiche complète du Dataset B ne doit être fournie au fine-tuning du générateur d'images du Dataset A.
-4. Aucun fichier binaire n'a été téléchargé dans ce lot. Les tentatives de téléchargement direct depuis le PC ont reçu des réponses HTTP 403/404 ; les fichiers originaux doivent être obtenus via une voie autorisée avant toute revue haute résolution.
+4. Les endpoints JSON LOC et IDS Smithsonian ont renvoyé HTTP 403/404 depuis le PC. Une voie officielle directe vers les renditions JPEG tile.loc.gov a ensuite fonctionné pour cinq affiches LOC. Les JPEG téléchargés font 653 à 823 pixels de large et 1024 pixels de haut ; il ne s’agit pas de masters haute résolution. Ils sont stockés uniquement dans le workspace privé et restent en attente de droits.
 5. Les candidats restent des pistes documentaires. La sélection de référence visuelle par l'équipe, la revue des droits et l'autorisation de traitement cloud sont trois validations distinctes.
 
 ## Sources institutionnelles
@@ -109,3 +109,17 @@ Les vignettes officielles ont servi à un premier tri visuel, et les notices off
 - Smithsonian — Keep Us Flying!: https://www.si.edu/object/nmaahc_2011.168
 - Smithsonian — Springtime: https://www.si.edu/object/springtime:saam_1929.8.395
 - Smithsonian — Landscape with Rainbow: https://www.si.edu/object/landscape-rainbow:saam_1983.95.160
+
+## Mise à jour — cinq fichiers JPEG examinés dans le workspace privé
+
+Les cinq renditions JPEG suivantes ont été récupérées depuis les URL officielles tile.loc.gov, examinées visuellement et enregistrées dans le workspace privé sous B_complete_posters/originals. Le téléchargement et l'examen visuel ne valent pas approbation juridique ou entraînement.
+
+| Candidat | Fichier | Dimensions | SHA-256 (préfixe) | Revue visuelle |
+|---|---|---:|---|---|
+| B-001 Keeping up with science | ELB-0001_keeping_up_with_science.jpg | 689 × 1024 | b0ebf08ed7d5 | Œil, microscope et livre forment un symbole unique ; composition géométrique et gamme olive/rose/bleu/noir/blanc. |
+| B-003 Photography exhibition | ELB-0003_photography_exhibition.jpg | 653 × 1024 | 6227afbe463d | Appareil photo et tirage urbain intégrés ; diagonales et texte courbe créent un parcours dynamique. |
+| B-004 Be careful near machinery | ELB-0004_be_careful_near_machinery.jpg | 766 × 1024 | 797b8bfc72fd | Portrait du travailleur superposé aux machines ; grand titre orange et ligne d'ancrage en bas. |
+| B-005 A book mark would be better! | ELB-0005_a_book_mark_would_be_better.jpg | 823 × 1024 | 5a11c9b84301 | Personnage stylisé repassant un livre ; grand champ jaune et titre rouge très dominant. |
+| B-006 Don't gum up a book | ELB-0006_dont_gum_up_a_book.jpg | 803 × 1024 | 8794baab877a | Silhouette d'un enfant sur un livre ouvert ; fond rouge, palette réduite et titrage en pied d'affiche. |
+
+Tous ces fichiers restent des candidats Dataset B. Les droits individuels, la possibilité d'analyse, les conditions de traitement cloud et toute autorisation d'entraînement restent à vérifier. Aucun n'est approuvé pour le Dataset A ou pour un modèle de mise en page.

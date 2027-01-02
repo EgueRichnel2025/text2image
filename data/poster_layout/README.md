@@ -11,3 +11,5 @@ Complete promotional posters for design research, layout annotation, Poster Comp
 Policy: docs/data/VISUAL_DATASETS_EVENTLINK_V0.2.md
 Schema: data/manifests/poster_layout_reference_v0.1.schema.json
 Template: data/manifests/poster_layout_reference_v0.1.template.json
+
+First candidate batch: pending records are stored in manifests/candidates_batch_001.jsonl. Five image renditions are in the private workspace only; this repository does not contain the binary assets. All remain pending rights review.

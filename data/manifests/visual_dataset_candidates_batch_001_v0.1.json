@@ -14,7 +14,7 @@
     "dataset_a_approved": 0,
     "dataset_a_screened_and_not_selected": 2,
     "dataset_b_candidates_pending_review": 7,
-    "binary_images_downloaded": 0,
+    "binary_images_downloaded": 5,
     "binary_images_committed_to_git": 0
   },
   "dataset_a_screened": [
@@ -58,8 +58,19 @@
       "commercial_model_use": "unknown",
       "cloud_processing_permission": "unknown",
       "intended_use": "layout_analysis_candidate",
-      "visual_review_status": "official_thumbnail_screened_original_not_reviewed",
-      "note": "Science-education poster; central microscope, book and eye motif."
+      "visual_review_status": "downloaded_jpeg_rendition_visually_screened",
+      "note": "Science-education poster; central microscope, book and eye motif.",
+      "visual_screen_notes": "Modernist science-education composition: an eye, microscope and open book form a single symbolic hero; high-contrast olive, muted pink, black, blue and white; headline and category word frame the illustration.",
+      "download": {
+        "downloaded": true,
+        "workspace_relative_path": "B_complete_posters/originals/ELB-0001_keeping_up_with_science.jpg",
+        "download_source_url": "https://tile.loc.gov/storage-services/service/pnp/cph/3b40000/3b48000/3b48700/3b48702v.jpg",
+        "width": 689,
+        "height": 1024,
+        "file_size_bytes": 239031,
+        "sha256": "b0ebf08ed7d5cabdbc4bef214b8c2c5f54d8a6d110fdf2536777b3601a51e4c5",
+        "committed_to_git": false
+      }
     },
     {
       "candidate_id": "ELB-0002",
@@ -75,7 +86,11 @@
       "cloud_processing_permission": "unknown",
       "intended_use": "layout_analysis_candidate",
       "visual_review_status": "metadata_screened_original_not_reviewed",
-      "note": "Arts-education poster with abstract print."
+      "note": "Arts-education poster with abstract print.",
+      "download": {
+        "downloaded": false,
+        "committed_to_git": false
+      }
     },
     {
       "candidate_id": "ELB-0003",
@@ -91,8 +106,19 @@
       "commercial_model_use": "unknown",
       "cloud_processing_permission": "unknown",
       "intended_use": "layout_analysis_candidate",
-      "visual_review_status": "metadata_screened_original_not_reviewed",
-      "note": "Photography-exhibition poster; camera and photograph of buildings."
+      "visual_review_status": "downloaded_jpeg_rendition_visually_screened",
+      "note": "Photography-exhibition poster; camera and photograph of buildings.",
+      "visual_screen_notes": "Camera and city photograph form one integrated graphic concept; diagonal photograph, curved/angled type and strong blue-white-black contrast create a dynamic exhibition poster.",
+      "download": {
+        "downloaded": true,
+        "workspace_relative_path": "B_complete_posters/originals/ELB-0003_photography_exhibition.jpg",
+        "download_source_url": "https://tile.loc.gov/storage-services/service/pnp/cph/3b40000/3b48000/3b48800/3b48827v.jpg",
+        "width": 653,
+        "height": 1024,
+        "file_size_bytes": 234705,
+        "sha256": "6227afbe463dee18f7c6e4375d3df51089f1d85a75a8f64a96398c1d563efaa5",
+        "committed_to_git": false
+      }
     },
     {
       "candidate_id": "ELB-0004",
@@ -108,8 +134,19 @@
       "commercial_model_use": "unknown",
       "cloud_processing_permission": "unknown",
       "intended_use": "layout_analysis_candidate",
-      "visual_review_status": "official_thumbnail_screened_original_not_reviewed",
-      "note": "Workplace-safety poster with a worker and machinery; retained only for layout study."
+      "visual_review_status": "downloaded_jpeg_rendition_visually_screened",
+      "note": "Workplace-safety poster with a worker and machinery; retained only for layout study.",
+      "visual_screen_notes": "Worker portrait overlaps a large machinery silhouette; orange headline cuts diagonally across the hero and a compact bottom line anchors the message.",
+      "download": {
+        "downloaded": true,
+        "workspace_relative_path": "B_complete_posters/originals/ELB-0004_be_careful_near_machinery.jpg",
+        "download_source_url": "https://tile.loc.gov/storage-services/service/pnp/cph/3b40000/3b48000/3b48900/3b48999v.jpg",
+        "width": 766,
+        "height": 1024,
+        "file_size_bytes": 273297,
+        "sha256": "797b8bfc72fd153c881027d5009631b30b79327078da0b666ecabd64c67cad07",
+        "committed_to_git": false
+      }
     },
     {
       "candidate_id": "ELB-0005",
@@ -125,8 +162,19 @@
       "commercial_model_use": "unknown",
       "cloud_processing_permission": "unknown",
       "intended_use": "layout_analysis_candidate",
-      "visual_review_status": "metadata_screened_original_not_reviewed",
-      "note": "Narrative illustration of a boy ironing a page in a book."
+      "visual_review_status": "downloaded_jpeg_rendition_visually_screened",
+      "note": "Narrative illustration of a boy ironing a page in a book.",
+      "visual_screen_notes": "Stylized figure ironing a book creates a surreal narrative hero; large yellow field, sparse blue/red/black forms and oversized red headline establish a clear hierarchy.",
+      "download": {
+        "downloaded": true,
+        "workspace_relative_path": "B_complete_posters/originals/ELB-0005_a_book_mark_would_be_better.jpg",
+        "download_source_url": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/31200/31264v.jpg",
+        "width": 823,
+        "height": 1024,
+        "file_size_bytes": 124127,
+        "sha256": "5a11c9b84301e8752ffc8c9416421d1ece3fda46a386e9545c2163b2d7bf132e",
+        "committed_to_git": false
+      }
     },
     {
       "candidate_id": "ELB-0006",
@@ -142,8 +190,19 @@
       "commercial_model_use": "unknown",
       "cloud_processing_permission": "unknown",
       "intended_use": "layout_analysis_candidate",
-      "visual_review_status": "official_thumbnail_screened_original_not_reviewed",
-      "note": "Graphic narrative illustration showing a child walking on a book."
+      "visual_review_status": "downloaded_jpeg_rendition_visually_screened",
+      "note": "Graphic narrative illustration showing a child walking on a book.",
+      "visual_screen_notes": "Graphic figure walking across an open book; a red field and restrained cream, black and yellow palette carry a strong vertical illustration with headline at the base.",
+      "download": {
+        "downloaded": true,
+        "workspace_relative_path": "B_complete_posters/originals/ELB-0006_dont_gum_up_a_book.jpg",
+        "download_source_url": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/31200/31266v.jpg",
+        "width": 803,
+        "height": 1024,
+        "file_size_bytes": 98394,
+        "sha256": "8794baab877a693f626bc339fa0c3beb6c637dd482102a88212e75bb271d7d62",
+        "committed_to_git": false
+      }
     },
     {
       "candidate_id": "ELB-0007",
@@ -159,11 +218,15 @@
       "intended_use": "layout_analysis_candidate",
       "visual_review_status": "poster_metadata_screened_original_not_reviewed",
       "note": "Poster featuring an identifiable Tuskegee Airman portrait, headline and call to action. Keep in B only; do not use complete poster as A artwork.",
-      "dataset_a_eligibility": "not_eligible_as_complete_poster"
+      "dataset_a_eligibility": "not_eligible_as_complete_poster",
+      "download": {
+        "downloaded": false,
+        "committed_to_git": false
+      }
     }
   ],
   "collection_status": {
-    "candidate_image_files_downloaded": 0,
+    "candidate_image_files_downloaded": 5,
     "originals_examined_at_full_resolution": 0,
     "dataset_a_approved": 0,
     "dataset_b_approved": 0,
@@ -179,6 +242,8 @@
         "note": "No image bytes were saved."
       }
     ],
-    "next_step": "Obtain original files through an allowed official download route, then inspect full-resolution images and complete per-item rights reviews before any approval."
+    "next_step": "Complete per-item rights review and, if appropriate, obtain higher-quality masters; review the two remaining undownloaded candidates. Keep all candidates out of training until approved.",
+    "downloaded_files_visually_screened": 5,
+    "originals_at_full_resolution_examined": 0
   }
 }

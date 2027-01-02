@@ -13,7 +13,7 @@ The project distinguishes two separate corpora. See docs/data/VISUAL_DATASETS_EV
 - Dataset A — Visual Artworks: clean campaign artwork and image-caption data for image-diffusion LoRA. Schema: data/manifests/image_generator_dataset_v0.1.schema.json.
 - Dataset B — Complete Posters: full promotional posters for layout research, Poster Composer benchmarking and only separately authorized layout-model training. Schema: data/manifests/poster_layout_reference_v0.1.schema.json.
 
-The first candidate-screening report is docs/data/CANDIDATE_REVIEW_BATCH_001_2027-01-02.md; its machine-readable register is data/manifests/visual_dataset_candidates_batch_001_v0.1.json. These are candidate records only: no source image has been approved or downloaded in batch 001.
+The first candidate-screening report is docs/data/CANDIDATE_REVIEW_BATCH_001_2027-01-02.md; its machine-readable register is data/manifests/visual_dataset_candidates_batch_001_v0.1.json. Five LOC JPEG candidate renditions are stored outside Git in the private workspace; none is approved for training. Dataset B pending manifest records are in data/poster_layout/manifests/candidates_batch_001.jsonl.
 
 ## Image storage
 
