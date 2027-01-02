@@ -9,6 +9,7 @@
 ## EventLink visual datasets
 
 The project now distinguishes two separate corpora. See docs/data/VISUAL_DATASETS_EVENTLINK_V0.2.md for the agreed policy.
+Free source candidates and their limitations are documented in docs/data/IMAGE_SOURCE_CANDIDATES_V0.1.md. These are discovery leads only; no image is approved without its own rights review.
 
 ### Dataset A — Visual Artworks
 - Purpose: image-caption data for fine-tuning the image diffusion generator.
