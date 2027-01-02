@@ -1,0 +1,673 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Text2Image EventLink complete poster layout reference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "poster_id",
+    "filename",
+    "sha256",
+    "source",
+    "rights",
+    "design",
+    "annotation",
+    "quality",
+    "intended_use",
+    "split",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "poster_id": {
+      "type": "string",
+      "pattern": "^ELPOST-[0-9]{6}$"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_page_url",
+        "creator_or_rightsholder",
+        "date_verified"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "team_owned",
+            "commissioned_with_permission",
+            "cc0",
+            "public_domain",
+            "other_with_explicit_permission"
+          ]
+        },
+        "source_page_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "asset_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "creator_or_rightsholder": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "date_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "permission_evidence_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "permission_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "internal_reference_use_allowed",
+        "layout_analysis_allowed",
+        "ai_training_permission",
+        "commercial_use_allowed",
+        "cloud_processing_allowed",
+        "commercial_use_of_derived_layout_model_allowed",
+        "attribution_required",
+        "evaluation_use_allowed"
+      ],
+      "properties": {
+        "internal_reference_use_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "layout_analysis_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "ai_training_permission": {
+          "enum": [
+            "explicit_written_permission",
+            "cc0_verified",
+            "public_domain_verified",
+            "not_permitted",
+            "unknown"
+          ]
+        },
+        "commercial_use_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cloud_processing_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "commercial_use_of_derived_layout_model_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attribution_required": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attribution_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "other_restrictions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evaluation_use_allowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "categories",
+        "format",
+        "aspect_ratio",
+        "layout_archetype",
+        "visual_hierarchy",
+        "reading_order",
+        "palette_hex",
+        "contains_text",
+        "contains_logo_or_sponsor",
+        "text_density",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "hackathon",
+              "event_conference",
+              "training_education",
+              "scholarship_funding",
+              "internship_job",
+              "resource_innovation",
+              "other"
+            ]
+          }
+        },
+        "format": {
+          "enum": [
+            "portrait",
+            "landscape",
+            "square",
+            "other"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "pattern": "^[0-9]+:[0-9]+$"
+        },
+        "layout_archetype": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visual_hierarchy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reading_order": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hero_subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hero_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "palette_hex": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "typographic_hierarchy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "typography_characteristics": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contains_text": {
+          "type": "boolean"
+        },
+        "contains_logo_or_sponsor": {
+          "type": "boolean"
+        },
+        "text_density": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "not_assessed"
+          ]
+        },
+        "negative_space_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "grid_and_alignment_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layout_description",
+        "text_regions",
+        "human_verified"
+      ],
+      "properties": {
+        "layout_description": {
+          "type": "string",
+          "minLength": 30
+        },
+        "text_regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "bbox_normalized",
+              "reading_order",
+              "prominence",
+              "alignment"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "headline",
+                  "subtitle",
+                  "body",
+                  "date",
+                  "location",
+                  "call_to_action",
+                  "organizer",
+                  "sponsor",
+                  "logo",
+                  "decoration",
+                  "other"
+                ]
+              },
+              "bbox_normalized": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ],
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "reading_order": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "prominence": {
+                "enum": [
+                  "dominant",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "alignment": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right",
+                  "mixed",
+                  "not_clear"
+                ]
+              }
+            }
+          }
+        },
+        "human_verified": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hierarchy",
+        "composition",
+        "legibility",
+        "campaign_finish",
+        "reviewer",
+        "notes"
+      ],
+      "properties": {
+        "hierarchy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "composition": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "legibility": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "campaign_finish": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "intended_use": {
+      "enum": [
+        "reference_only",
+        "layout_analysis",
+        "layout_model_training",
+        "evaluation_only"
+      ]
+    },
+    "split": {
+      "enum": [
+        "unassigned",
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pending_rights_review",
+        "pending_annotation",
+        "approved_reference",
+        "approved_layout_training",
+        "evaluation_only",
+        "rejected"
+      ]
+    },
+    "rejection_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved_reference"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "internal_reference_use_allowed": {
+                "const": true
+              }
+            }
+          },
+          "annotation": {
+            "properties": {
+              "human_verified": {
+                "const": true
+              }
+            }
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "intended_use": {
+            "enum": [
+              "reference_only",
+              "layout_analysis"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved_layout_training"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "intended_use": {
+            "const": "layout_model_training"
+          },
+          "rights": {
+            "properties": {
+              "internal_reference_use_allowed": {
+                "const": true
+              },
+              "layout_analysis_allowed": {
+                "const": true
+              },
+              "ai_training_permission": {
+                "enum": [
+                  "explicit_written_permission",
+                  "cc0_verified",
+                  "public_domain_verified"
+                ]
+              },
+              "commercial_use_allowed": {
+                "const": true
+              },
+              "cloud_processing_allowed": {
+                "const": true
+              },
+              "commercial_use_of_derived_layout_model_allowed": {
+                "const": true
+              }
+            }
+          },
+          "annotation": {
+            "properties": {
+              "human_verified": {
+                "const": true
+              }
+            }
+          },
+          "split": {
+            "enum": [
+              "train",
+              "validation",
+              "test"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "evaluation_only"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "intended_use": {
+            "const": "evaluation_only"
+          },
+          "split": {
+            "const": "test"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "rights": {
+            "properties": {
+              "evaluation_use_allowed": {
+                "const": true
+              }
+            }
+          },
+          "annotation": {
+            "properties": {
+              "human_verified": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved_reference"
+          },
+          "intended_use": {
+            "const": "layout_analysis"
+          }
+        },
+        "required": [
+          "status",
+          "intended_use"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "layout_analysis_allowed": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

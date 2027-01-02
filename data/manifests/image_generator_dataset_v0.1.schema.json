@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Text2Image image generator dataset manifest record",
+  "title": "Dataset A — EventLink visual artworks for image diffusion fine-tuning",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -414,9 +414,6 @@
               },
               "contains_logo_or_watermark": {
                 "const": false
-              },
-              "identifiable_person": {
-                "const": false
               }
             }
           },
@@ -456,6 +453,40 @@
           "sha256": {
             "type": "string",
             "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          },
+          "visual": {
+            "properties": {
+              "identifiable_person": {
+                "const": true
+              }
+            },
+            "required": [
+              "identifiable_person"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "visual"
+        ]
+      },
+      "then": {
+        "properties": {
+          "visual": {
+            "properties": {
+              "person_release_status": {
+                "const": "documented"
+              }
+            }
           }
         }
       }
