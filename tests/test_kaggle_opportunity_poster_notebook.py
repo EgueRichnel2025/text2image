@@ -132,6 +132,7 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertIn("FAIL-CLOSED ART-DIRECTION REVIEW", code)
         self.assertIn("ARTWORK_REVIEW_CHECKS", code)
         self.assertIn("source_grounded_concept", code)
+        self.assertIn("participant_count_respects_source_limit", code)
         self.assertIn("no_text_or_pseudo_text", code)
         self.assertIn("professional_render_finish", code)
         self.assertIn("artwork_visual_review_record", code)
@@ -145,21 +146,19 @@ class KaggleOpportunityPosterNotebookTests(unittest.TestCase):
         self.assertLess(code.index("artwork_review_path.write_text"), code.index("final_poster_path ="))
         self.assertLess(code.index("shutil.copy2(rejected_archive_path"), code.index("final_poster_path ="))
         self.assertIn("Aucun poster final ne sera créé", code)
-        self.assertIn('EXPECTED_COMMIT = "c2c070e098bfa2977f53dee906d896e2d7acd52f"', code)
+        self.assertIn('EXPECTED_COMMIT = "971f7d633832b346b36e8f7f2a13b5cdc4a9448a"', code)
 
     def test_artwork_prompt_stays_visual_and_avoids_layout_bait(self):
         source = (ROOT / "src/text2image/composition/opportunity_poster.py").read_text(encoding="utf-8")
         start = source.index("def build_poster_artwork_prompt(")
         end = source.index("\n\ndef _font(", start)
         prompt_builder = source[start:end].casefold()
-        self.assertIn("one unmistakable event-specific idea", prompt_builder)
-        self.assertIn("no text, letters, numbers", prompt_builder)
-        self.assertIn("one uninterrupted physical scene", prompt_builder)
-        self.assertNotIn("screens", prompt_builder)
-        self.assertNotIn("dashboard", prompt_builder)
-        self.assertNotIn("panel", prompt_builder)
-        self.assertNotIn("collage", prompt_builder)
-        self.assertIn('ARTWORK_PROMPT_VERSION = "source_grounded_campaign_v1.1"', source)
+        self.assertIn("bold sculptural silhouette", prompt_builder)
+        self.assertIn("memorable single focal idea", prompt_builder)
+        self.assertIn("no lettering", prompt_builder)
+        self.assertIn("one solo maker", prompt_builder)
+        self.assertNotIn("five distinct, precision-made modules", prompt_builder)
+        self.assertIn('ARTWORK_PROMPT_VERSION = "source_grounded_campaign_v1.2"', source)
 
 
 if __name__ == "__main__":
